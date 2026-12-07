@@ -4,6 +4,7 @@
  */
 import type { BuildingInstance, EngineResult, EngineSettings } from "./engine/types";
 import { simulate } from "./engine/simulate";
+import { jusquauMax, type ResultatJusquauMax } from "./engine/jusqua-max";
 import type { GameData } from "./game-data/types";
 import type { VerificationItem } from "./verification/priority";
 import type { Detection } from "./vision/types";
@@ -54,6 +55,8 @@ export interface ResultSet {
   withoutPass: EngineResult;
   withPass: EngineResult;
   byBuilders: { builders: number; result: EngineResult }[];
+  /** Temps pour tout maxer jusqu'au dernier HDV du jeu, avec les réglages du joueur. */
+  jusquauMax: ResultatJusquauMax;
 }
 
 export function computeResults(data: GameData, s: Session): ResultSet | null {
@@ -67,5 +70,5 @@ export function computeResults(data: GameData, s: Session): ResultSet | null {
     builders,
     result: builders === s.settings.builders ? main : run({ ...s.settings, builders }),
   }));
-  return { main, withoutPass, withPass, byBuilders };
+  return { main, withoutPass, withPass, byBuilders, jusquauMax: jusquauMax(data, s.townHall, main, s.settings) };
 }

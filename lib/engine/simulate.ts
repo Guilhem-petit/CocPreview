@@ -82,7 +82,8 @@ function scheduleAll(jobs: UpgradeJob[], s: EngineSettings, deps: Map<string, st
       chains.set(j.instanceUid, c);
     }
     const out = scheduleChains([...chains.values()], workersBy[q]);
-    queues[q] = { makespan: out.makespan, work: out.work, lowerBound: out.lowerBound, workers: out.workers, jobs: out.jobs };
+    queues[q] = { makespan: out.makespan, work: out.work, lowerBound: out.lowerBound, criticalPath: out.criticalPath,
+      criticalChain: out.criticalChain, workers: out.workers, jobs: out.jobs };
   }
   return queues;
 }
@@ -241,6 +242,14 @@ export function simulate(data: GameData, townHall: number, instances: BuildingIn
   const tot = byCategory.reduce((a, c) => a + c.totalSeconds, 0);
   const timed = jobs.filter((j) => j.queue !== "none");
 
+  // Goulot : le chemin critique des ouvriers dépasse le travail réparti entre eux.
+  let bottleneck: EngineResult["bottleneck"] = null;
+  const qb = queues.builder;
+  if (qb?.criticalChain && qb.criticalPath > 0 && qb.criticalPath >= qb.work / qb.workers) {
+    const chaine = jobs.filter((j) => j.instanceUid === qb.criticalChain);
+    if (chaine[0]) bottleneck = { buildingId: chaine[0].buildingId, levels: chaine.length, seconds: qb.criticalPath };
+  }
+
   return {
     totalSeconds,
     queues,
@@ -253,6 +262,7 @@ export function simulate(data: GameData, townHall: number, instances: BuildingIn
     assumptions,
     upperBoundSeconds,
     unknownInstances,
+    bottleneck,
     missing,
     overMax,
     dataVersion: data.meta.dataVersion,

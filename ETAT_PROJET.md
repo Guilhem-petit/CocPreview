@@ -1,9 +1,10 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: comptes et direction artistique inspirée de Clash of Clans** — compte
-e-mail + mot de passe, village enregistré automatiquement et rouvert à la connexion ; nouvelle DA
-(parchemin, bois, panneaux violets, boutons dorés, police Lilita One) ; 42 tests, QA 107/107.
+**Dernier commit : feat: temps jusqu'à l'HDV 19 et explication du goulot des ouvriers** —
+deux temps affichés (maxer l'HDV actuel, tout maxer jusqu'à l'HDV 19, avec le détail HDV par
+HDV) ; quand ajouter un ouvrier ne change rien, le site nomme le bâtiment qui bloque ;
+48 tests, QA 116/116.
 
 Avancement global : 80 %
 `[████████████████░░░░]` 80 % (saisie gratuite et comptes complets, IA à essayer avec une clé ;
@@ -79,6 +80,14 @@ calibration, SEO et mot de passe oublié à faire)
 - **QA** — `outils/qa/parcours.mjs`, rapport `outils/qa/RAPPORT_QA.md`, captures
   `outils/qa/captures/` : 107/107 vérifications (voies IA en démo, saisie gratuite, comptes).
 
+- **Temps jusqu'à l'HDV 19** — `lib/engine/jusqua-max.ts` : après le temps pour maxer l'HDV
+  actuel, le site simule chaque HDV suivant (amélioration de l'HDV, puis tout maxer, nouveaux
+  bâtiments au niveau 0) jusqu'au dernier HDV de la base ; tableau « HDV par HDV » avec cumul.
+  Résultats mis en cache par version des données, HDV et réglages (calcul ~0,3 s la première fois).
+- **Goulot des ouvriers** — `simulate()` renvoie `bottleneck` : quand la plus longue chaîne de
+  niveaux d'un même bâtiment (souvent un héros) dépasse le travail total ÷ ouvriers, ajouter un
+  ouvrier ne raccourcit plus rien. Le résultat l'explique en nommant le bâtiment.
+
 ## 🚧 En cours
 - Rien : prochaine étape au choix ci-dessous.
 
@@ -106,6 +115,12 @@ calibration, SEO et mot de passe oublié à faire)
   artificière, rôle exact des ouvriers pour les héros.
 
 ## 📝 Choix faits sans te demander
+- **5 ou 6 ouvriers donnent parfois le même temps : ce n'est pas un bug.** Les niveaux d'un même
+  bâtiment s'enchaînent un par un ; si un héros demande 95 jours d'affilée, aucun ouvrier en plus
+  ne peut finir avant. Le site l'explique désormais au lieu de le cacher.
+- **Temps jusqu'à l'HDV 19** : chaque HDV est supposé maxé avant de passer au suivant (murs
+  exclus) ; mêmes ouvriers, Pass Or et rythme pour tous les HDV ; potions et livres comptés
+  seulement pour l'HDV actuel. Ces hypothèses sont affichées sous le tableau.
 - **Méthode reprise du Projet HG, produit remplacé** : `PROMPT.md` (Projet HG) sert pour la
   méthode (phase 0, agents, rapports) ; le produit suit ton `.txt`, copié dans
   `docs/cahier-initial-clash-progress.txt` et détaillé dans `CAHIER_DES_CHARGES.md`.

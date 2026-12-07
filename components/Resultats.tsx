@@ -36,13 +36,20 @@ export function Resultats({ session, onSettings, onVerifier }: {
   const demo = session.analysis.isDemo;
   const maxB = Math.max(...r.byBuilders.map((b) => b.result.totalSeconds), 1);
   const gainPass = r.withoutPass.totalSeconds - r.withPass.totalSeconds;
+  const jm = r.jusquauMax;
+  const dernier = session.townHall !== null && session.townHall >= jm.targetTownHall;
+  const goulot = main.bottleneck;
+  /** Phrase d'explication quand ajouter des ouvriers ne raccourcit plus le temps. */
+  const texteGoulot = goulot
+    ? `${nom(goulot.buildingId)} a encore ${goulot.levels} niveau${goulot.levels > 1 ? "x" : ""} à faire l'un après l'autre (${formatDuration(goulot.seconds)}) : un bâtiment ne s'améliore qu'un niveau à la fois, donc des ouvriers en plus ne raccourcissent plus le total.`
+    : null;
 
   return (
     <div className="resultats" aria-busy={enCours}>
       <div className="res-grid">
         <div className="stack res-main">
           <section className="card panneau-violet res-hero" aria-labelledby="res-titre">
-            <p className="eyebrow">Temps estimé pour maxer l&apos;HDV {session.townHall}</p>
+            <p className="eyebrow">Pour maxer ton HDV {session.townHall}</p>
             <h2 id="res-titre" className="res-time tabular">
               {main.totalSeconds === 0 && !main.partial ? "Déjà maxé" : formatDuration(main.totalSeconds)}
             </h2>
@@ -63,6 +70,17 @@ export function Resultats({ session, onSettings, onVerifier }: {
                 Fourchette haute : <strong className="tabular">{formatDuration(main.upperBoundSeconds)}</strong> si les
                 niveaux inconnus étaient au niveau 1 et les absents à construire.
               </p>
+            )}
+            {texteGoulot && (
+              <p className="small goulot"><strong>Pourquoi plus d&apos;ouvriers ne change rien :</strong> {texteGoulot}</p>
+            )}
+            {!dernier && (
+              <div className="res-max">
+                <p className="eyebrow">Pour tout maxer jusqu&apos;à l&apos;HDV {jm.targetTownHall}</p>
+                <p className="res-time-2 tabular">{formatDuration(jm.totalSeconds)}</p>
+                <p className="res-date">Fin estimée : <strong>{formatEta(jm.totalSeconds)}</strong></p>
+                {jm.partial && <p className="small">Part de l&apos;HDV actuel incomplète : voir ci-dessous.</p>}
+              </div>
             )}
             <div className="progress-global">
               <div className="score-head"><span>Progression vers le max</span><span className="tabular">{formatPercent(main.progress)}</span></div>
@@ -88,6 +106,32 @@ export function Resultats({ session, onSettings, onVerifier }: {
                 {main.partialReasons.map((x) => <li key={x}>{x}</li>)}
               </ul>
               <button type="button" className="btn btn-sm" onClick={onVerifier}>{manuel ? "Compléter mes niveaux" : "Compléter la vérification"}</button>
+            </section>
+          )}
+
+          {!dernier && (
+            <section className="card stack" aria-labelledby="res-etapes">
+              <h2 id="res-etapes" className="h3">HDV par HDV jusqu&apos;à l&apos;HDV {jm.targetTownHall}</h2>
+              <table className="etapes-table">
+                <caption className="visually-hidden">Temps par étape jusqu&apos;au dernier HDV</caption>
+                <thead>
+                  <tr><th scope="col">HDV</th><th scope="col">Amélioration de l&apos;HDV</th><th scope="col">Tout maxer</th><th scope="col">Cumul</th></tr>
+                </thead>
+                <tbody>
+                  {jm.etapes.reduce<{ e: (typeof jm.etapes)[number]; cumul: number }[]>((acc, e) => {
+                    const prec = acc.at(-1)?.cumul ?? 0;
+                    return [...acc, { e, cumul: prec + e.thUpgradeSeconds + e.maxSeconds }];
+                  }, []).map(({ e, cumul }) => (
+                    <tr key={e.th} className={e.th === session.townHall ? "is-current" : ""}>
+                      <th scope="row">{e.th}{e.th === session.townHall ? " (actuel)" : ""}</th>
+                      <td className="tabular">{e.thUpgradeSeconds > 0 ? formatDuration(e.thUpgradeSeconds) : "—"}</td>
+                      <td className="tabular">{formatDuration(e.maxSeconds)}</td>
+                      <td className="tabular"><strong>{formatDuration(cumul)}</strong></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <ul className="small muted">{jm.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
             </section>
           )}
 
@@ -138,6 +182,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
                 ))}
               </tbody>
             </table>
+            {texteGoulot && <p className="small goulot">{texteGoulot}</p>}
           </section>
 
           {main.longestUpgrades.length > 0 && (

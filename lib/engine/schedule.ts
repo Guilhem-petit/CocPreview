@@ -57,7 +57,12 @@ export function scheduleChains(chains: Chain[], workers: number): ScheduleOutput
     tailMemo.set(id, t);
     return t;
   };
-  const critique = Math.max(0, ...[...byId.keys()].map((id) => somme(byId.get(id)!.steps) + tail(id)));
+  let critique = 0;
+  let critiqueId: string | null = null;
+  for (const id of byId.keys()) {
+    const v = somme(byId.get(id)!.steps) + tail(id);
+    if (v > critique) { critique = v; critiqueId = id; }
+  }
 
   const termine = (id: string) => (nextStep.get(id) ?? 0) >= (byId.get(id)?.steps.length ?? 0);
   /** Instant où la chaîne peut avancer ; null si une dépendance n'est pas encore planifiée. */
@@ -106,5 +111,6 @@ export function scheduleChains(chains: Chain[], workers: number): ScheduleOutput
   }
 
   const makespan = Math.max(0, ...timeline.map((s) => s.end));
-  return { makespan, work, lowerBound: Math.max(critique, work / n), workers: n, jobs, timeline };
+  return { makespan, work, lowerBound: Math.max(critique, work / n), criticalPath: critique, criticalChain: critiqueId,
+    workers: n, jobs, timeline };
 }

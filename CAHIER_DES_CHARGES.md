@@ -90,6 +90,11 @@ de vérifier que ce qui est incertain.
 - Temps restant estimé, date prévisionnelle, HDV, ouvriers, Pass Or, nombre d'améliorations
   restantes, progression globale et par catégorie, améliorations les plus longues,
   comparaison avec / sans Pass Or, simulation à 2, 5 et 6 ouvriers.
+- **Deux temps** (décision du 2026-12-07) : le temps pour maxer l'HDV actuel, puis le temps pour
+  tout maxer jusqu'au dernier HDV de la base (HDV 19 aujourd'hui), avec le détail HDV par HDV
+  (amélioration de l'HDV, tout maxer, cumul) et ses hypothèses.
+- Quand un ouvrier de plus ne raccourcit pas le temps (un bâtiment dont les niveaux s'enchaînent
+  dépasse le reste du travail), le résultat le dit en nommant ce bâtiment.
 - Hypothèses, données manquantes et limites affichées à côté du résultat.
 - Toujours formulé comme une **estimation**, jamais comme une date garantie.
 

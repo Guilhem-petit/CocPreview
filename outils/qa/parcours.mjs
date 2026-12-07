@@ -146,6 +146,10 @@ try {
     await page.getByRole("tab", { name: "Résultats" }).click();
     ok((await page.locator(".res-time").textContent()) === "Déjà maxé", `${largeur}px : village saisi au max → « Déjà maxé »`);
     ok(await page.getByText("Niveaux saisis à la main").isVisible(), `${largeur}px : résultat marqué « saisi à la main »`);
+    ok(/\d/.test((await page.locator(".res-time-2").textContent()) ?? ""), `${largeur}px : temps pour tout maxer jusqu'à l'HDV 19 affiché (${await page.locator(".res-time-2").textContent()})`);
+    ok((await page.locator(".etapes-table tbody tr").count()) === 8, `${largeur}px : détail HDV par HDV (12 → 19)`);
+    ok((await debordement()) <= 0, `${largeur}px : résultats de la saisie sans défilement horizontal`);
+    if (largeur === 375) await page.screenshot({ path: `${OUT}resultats-saisie-${largeur}.jpg`, fullPage: true, type: "jpeg", quality: 80 });
     await page.getByRole("tab", { name: /Mes niveaux/ }).click();
     await page.getByLabel("Canon n° 1 : niveau").selectOption("1");
     await page.getByRole("tab", { name: "Résultats" }).click();

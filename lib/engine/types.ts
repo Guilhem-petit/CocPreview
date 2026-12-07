@@ -62,6 +62,10 @@ export interface QueueResult {
   work: number;
   /** Borne basse théorique : max(chaîne la plus longue, travail ÷ nombre de travailleurs). */
   lowerBound: number;
+  /** Chemin critique : la plus longue suite d'améliorations qui doivent se faire l'une après l'autre. */
+  criticalPath: number;
+  /** Exemplaire (uid) au début de ce chemin critique. */
+  criticalChain: string | null;
   workers: number;
   jobs: number;
 }
@@ -96,6 +100,12 @@ export interface EngineResult {
    */
   upperBoundSeconds?: number;
   unknownInstances: string[];
+  /**
+   * Goulot d'étranglement des ouvriers : présent quand un seul bâtiment (ses niveaux s'enchaînent
+   * un par un) dure plus longtemps que le reste du travail réparti entre les ouvriers. Ajouter des
+   * ouvriers ne raccourcit alors plus le temps.
+   */
+  bottleneck: { buildingId: string; levels: number; seconds: number } | null;
   missing: { buildingId: string; count: number }[];
   /** Instances dont le niveau dépasse le maximum de l'HDV (incohérence à vérifier). */
   overMax: string[];

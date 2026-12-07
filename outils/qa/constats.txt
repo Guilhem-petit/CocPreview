@@ -26,6 +26,9 @@ OK  375px : saisie sans défilement horizontal
 OK  375px : « cases vides au max » remplit tout
 OK  375px : village saisi au max → « Déjà maxé »
 OK  375px : résultat marqué « saisi à la main »
+OK  375px : temps pour tout maxer jusqu'à l'HDV 19 affiché (1258 j 2 h)
+OK  375px : détail HDV par HDV (12 → 19)
+OK  375px : résultats de la saisie sans défilement horizontal
 OK  375px : un canon au niveau 1 → 2 j 22 h
 OK  375px : changer d'HDV met la liste à jour
 OK  375px : les nouveaux exemplaires de l'HDV 13 sont à renseigner
@@ -58,6 +61,9 @@ OK  768px : saisie sans défilement horizontal
 OK  768px : « cases vides au max » remplit tout
 OK  768px : village saisi au max → « Déjà maxé »
 OK  768px : résultat marqué « saisi à la main »
+OK  768px : temps pour tout maxer jusqu'à l'HDV 19 affiché (1258 j 2 h)
+OK  768px : détail HDV par HDV (12 → 19)
+OK  768px : résultats de la saisie sans défilement horizontal
 OK  768px : un canon au niveau 1 → 2 j 22 h
 OK  768px : changer d'HDV met la liste à jour
 OK  768px : les nouveaux exemplaires de l'HDV 13 sont à renseigner
@@ -90,6 +96,9 @@ OK  1280px : saisie sans défilement horizontal
 OK  1280px : « cases vides au max » remplit tout
 OK  1280px : village saisi au max → « Déjà maxé »
 OK  1280px : résultat marqué « saisi à la main »
+OK  1280px : temps pour tout maxer jusqu'à l'HDV 19 affiché (1258 j 2 h)
+OK  1280px : détail HDV par HDV (12 → 19)
+OK  1280px : résultats de la saisie sans défilement horizontal
 OK  1280px : un canon au niveau 1 → 2 j 22 h
 OK  1280px : changer d'HDV met la liste à jour
 OK  1280px : les nouveaux exemplaires de l'HDV 13 sont à renseigner

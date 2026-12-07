@@ -291,3 +291,17 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 .hbar > span { background: var(--brown); }
 .builders-table tr.is-current .hbar > span { background: linear-gradient(180deg, var(--gold-strong), var(--gold-mid)); }
 .lvl-num { color: var(--text-muted); font-weight: 700; }
+
+/* ---------- Jusqu'au dernier HDV, goulot ---------- */
+.res-max { margin-top: 18px; padding-top: 16px; border-top: 2px dashed rgba(28,20,70,.35); }
+.res-time-2 { font: 400 clamp(2rem, 7vw, 3rem)/1.05 var(--font-display); color: #fff; text-shadow: var(--stroke); margin: 0 0 .2em; }
+.goulot { border-left: 4px solid var(--orange); padding: 6px 10px; background: rgba(0,0,0,.12); border-radius: 0 8px 8px 0; }
+.panneau-violet .goulot { background: rgba(255,255,255,.55); }
+.etapes-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.etapes-table th, .etapes-table td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+.etapes-table thead th { font-size: .75rem; color: var(--text-muted); font-weight: 700; }
+.etapes-table tbody th { font: 400 1.05rem/1.1 var(--font-display); white-space: nowrap; }
+.etapes-table tr.is-current th, .etapes-table tr.is-current td { color: var(--gold); }
+.etapes-table td:last-child, .etapes-table th:last-child { text-align: right; }
+.etapes-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) { .etapes-table { font-size: .8rem; } .etapes-table th, .etapes-table td { padding: 8px 3px; } }
