@@ -69,7 +69,9 @@ export class ClaudeVisionProvider implements VisionProvider {
       ? `HDV confirmé par le joueur : ${input.townHallHint}.`
       : "HDV non confirmé : lis-le sur l'image.";
 
-    const response = await this.client.beta.messages.parse({
+    // Diffusion (streaming) obligatoire : une réponse aussi longue dépasserait le délai d'une
+    // requête classique ; finalMessage() rassemble la réponse et la valide avec le schéma Zod.
+    const response = await this.client.beta.messages.stream({
       model: this.model,
       // Un village complet = plus de 100 bâtiments : on laisse de la place pour ne jamais tronquer
       // (seuls les jetons réellement produits sont facturés).
@@ -91,7 +93,7 @@ export class ClaudeVisionProvider implements VisionProvider {
           ],
         },
       ],
-    });
+    }).finalMessage();
 
     if (response.stop_reason === "refusal") {
       throw new VisionError("Le modèle a refusé d'analyser cette image.", "refus");
@@ -132,5 +134,5 @@ export function toVisionError(error: unknown): VisionError {
   if (error instanceof Anthropic.BadRequestError) return new VisionError("Image refusée par le service d'analyse (format ou taille).", "format");
   if (error instanceof Anthropic.APIError) return new VisionError(`Service d'analyse indisponible (${error.status ?? "?"}).`, "service");
   if (error instanceof Anthropic.APIConnectionError) return new VisionError("Service d'analyse injoignable.", "service");
-  return new VisionError("Erreur inattendue pendant l'analyse.", "service");
+  return new VisionError("Erreur inattendue pendant l'analyse (le détail est affiché dans le terminal où tourne le site).", "service");
 }

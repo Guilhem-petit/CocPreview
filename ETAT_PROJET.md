@@ -1,14 +1,10 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: chaque analyse Claude archivée et cadres ajustables, pour entraîner
-le détecteur** — avant les premières analyses payantes : archivage automatique (image + sortie
-brute + coût), zone du village, cadres ajustables ou traçables dans la vérification, coût affiché,
-export des analyses brutes comme exemples, mesure gratuite de Claude. 87 tests, QA 141/141 +
-42/42 sur le détecteur. Commits précédents : restauration de `.env.example` ; détecteur — le site sait analyser une capture avec son propre détecteur (deux réseaux ONNX : bâtiments + type,
-puis niveau), seul ou en renfort de Claude (mode hybride) ; les joueurs peuvent donner leur
-capture vérifiée pour l'entraîner ; export, entraînement (Colab) et mesure/calibration prêts.
-81 tests, QA 141/141 + 30/30 sur le détecteur (paquet de modèles factice).
+**Dernier commit : fix: analyse Claude en diffusion (streaming)** — la limite de réponse portée
+à 32 000 jetons faisait refuser la requête par la bibliothèque Anthropic AVANT l'envoi (« Erreur
+inattendue », rien de facturé) ; l'analyse passe désormais en diffusion. Commit précédent :
+archivage de chaque analyse Claude et cadres ajustables (87 tests, QA 141/141 + 42/42).
 
 Avancement global : 87 %
 `[█████████████████░░░]` 87 % (chaîne du détecteur complète mais pas encore de modèle entraîné :
@@ -172,6 +168,9 @@ il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de p
    Open Graph tirée de la vallée.
 
 ## 🐞 Bugs connus
+- 2026-12-07 : première vraie analyse → « Erreur inattendue » : requête non diffusée avec
+  `max_tokens` 32 000, refusée par le SDK avant envoi (aucun coût). Corrigé (streaming) ;
+  vérifié avec une fausse clé (la requête atteint l'API : 401 attendu).
 - 2026-12-07 : `.env.example` avait été supprimé par un commit manuel ; restauré. Vérifié :
   aucune clé dans l'historique distant, `.env.local` jamais suivi.
 - Aucun bug connu dans le code. Corrigé pendant la QA : le mur était classé « défense » dans
