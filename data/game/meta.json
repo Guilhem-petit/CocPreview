@@ -9,7 +9,7 @@
       "name": "ClashKingInc/ClashKingAssets (assets/static_data/*.json, assets/translations/FR.json et EN.json)",
       "url": "https://github.com/ClashKingInc/ClashKingAssets",
       "consultedAt": "2026-12-07",
-      "covers": "SOURCE PRINCIPALE. Données extraites des CSV du client (bâtiments, pièges, héros, gardiens, table de l'HDV, objets magiques, assistants) et noms officiels FR/EN. Commit main 996a639 (2026-11-23). Données statiques mises à jour pour l'HDV19 le 2026-11-15 (commit 6212ddd), dernière modification le 2026-11-16 (commit 6da8ce8). La version antérieure à l'HDV19 (commit a55aa02, 2026-10-21) a servi à identifier les valeurs modifiées par la mise à jour."
+      "covers": "SOURCE PRINCIPALE. Données extraites des CSV du client (bâtiments, pièges, héros, gardiens, table de l'HDV, objets magiques, assistants) et noms officiels FR/EN. Commit main 996a639 (2026-11-23). Données statiques mises à jour pour l'HDV19 le 2026-11-15 (commit 6212ddd), dernière modification le 2026-11-16 (commit 6da8ce8). La version antérieure à l'HDV19 (commit a55aa02, 2026-10-21) a servi à identifier les valeurs modifiées par la mise à jour. Également troops.json, spells.json, pets.json pour research.json."
     },
     {
       "name": "chiefpansancolt/clash-of-clans-data (data/home, v0.19.1)",
@@ -36,6 +36,7 @@
     "Niveau N de l'HDV : th = N-1 (l'amélioration est lancée depuis l'HDV N-1). Le niveau 17 de l'HDV exige la fusion de l'Aigle artilleur niveau 7 (champ mergeFrom).",
     "Les durées des héros et des gardiens sont décalées d'un cran dans les fichiers du jeu (durée du niveau L vers L+1) ; elles ont été réalignées : seconds = durée pour ATTEINDRE le niveau.",
     "Supercharges : champ optionnel 'supercharge' sur les bâtiments concernés (niveaux supplémentaires sur le niveau max, avec un ouvrier).",
-    "Non modélisés : modules des défenses fabriquées (saisonniers), équipements (forgeron, sans minuteur), gear-up (maître ouvrier de la base des ouvriers), troupes/sorts/familiers (research.json non produit), base des ouvriers et capitale de clan."
+    "Non modélisés : modules des défenses fabriquées (saisonniers), équipements (forgeron, sans minuteur), gear-up (maître ouvrier de la base des ouvriers), base des ouvriers et capitale de clan.",
+    "research.json (troupes, sorts, engins de siège, brigades, familiers) : produit par scripts/build-research-data.py depuis troops.json, spells.json et pets.json de la source principale. upgrade_time y est décalé d'un cran (durée L -> L+1, dernier niveau à 0) : réaligné, contrôlé sur le Barbare, le Sort de foudre et L.A.S.S.I. Le niveau 1 (déblocage par un bâtiment) vaut 0 s. Super troupes et unités saisonnières exclues. Brigades (HDV 19) absentes de la source de contrôle, existence confirmée par la presse (destructoid.com, cocbasedrop.com, novembre 2026)."
   ]
 }

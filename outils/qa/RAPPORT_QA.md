@@ -1,15 +1,15 @@
 # Rapport QA — Clash Progress
 
-**Date : 2026-12-07** · Commit : « feat: temps jusqu'à l'HDV 19 et explication du goulot des ouvriers »
+**Date : 2026-12-07** · Commit : « feat: import par tag joueur, laboratoire et familiers »
 Outil : `outils/qa/parcours.mjs` (Playwright + Chromium), sur le build de production (`next start`),
-sans clé d'API (parcours en démonstration). Captures : `outils/qa/captures/` (JPEG, densité 2).
+sans clé d'API d'analyse (parcours en démonstration), avec un faux serveur de l'API officielle Clash of Clans pour l'import par tag. Captures : `outils/qa/captures/` (JPEG, densité 2).
 
 ```bash
 npm run build
 node outils/qa/parcours.mjs
 ```
 
-## Résultat : 116 / 116 vérifications réussies (35 par largeur à 375, 768, 1280 px + 11 sur les comptes)
+## Résultat : 141 / 141 vérifications réussies (35 par largeur à 375, 768, 1280 px + 25 sur l'import par tag + 11 sur les comptes)
 
 | Vérification | 375 | 768 | 1280 |
 |---|---|---|---|
@@ -44,6 +44,21 @@ node outils/qa/parcours.mjs
 | Changer d'HDV (12 → 13) met la liste à jour, nouveaux exemplaires à renseigner | OK | OK | OK |
 | Aucune erreur dans la console | OK | OK | OK |
 
+## Import par tag joueur (375 et 1280 px, faux serveur de l'API officielle)
+
+| Vérification | 375 | 1280 |
+|---|---|---|
+| Tag mal formé refusé avec une explication (sans appel à l'API) | OK | OK |
+| Tag inconnu → « Aucun joueur avec ce tag » | OK | OK |
+| Tag importé → saisie ouverte directement à l'HDV 15 | OK | OK |
+| Niveaux de la Reine des archères et du Dragon lus dans le profil | OK | OK |
+| Laboratoire coché automatiquement, niveaux marqués « profil » | OK | OK |
+| Les bâtiments restent à saisir (absents de l'API) | OK | OK |
+| Saisie avec le labo sans défilement horizontal | OK | OK |
+| Labo limitant : expliqué, et 5 ou 6 ouvriers donnent le même temps (19 j 12 h) | OK | OK |
+| Aucune erreur dans la page | OK | OK |
+| L'API n'est appelée que pour un tag bien formé (4 appels) | OK | |
+
 ## Comptes (375 px, base en mémoire)
 
 | Vérification | Résultat |
@@ -61,6 +76,9 @@ node outils/qa/parcours.mjs
 | Écriture depuis un autre site refusée (403) | OK |
 
 ## Défauts trouvés pendant la QA (corrigés)
+- Saisie avec le labo à 375 px : 14 px de défilement horizontal (grille sans `minmax(0, 1fr)`,
+  menus de niveau trop larges) → corrigé.
+- Champ du tag joueur sans `type="text"` : fond clair par défaut sur le panneau sombre → corrigé.
 
 0. **Comptes** : l'indicateur affichait « Enregistré sur ton compte ✓ » avant l'envoi réel ;
    il affiche désormais « Enregistrement… » jusqu'à la réponse du serveur.

@@ -10,6 +10,7 @@ import { DEFAULT_SETTINGS } from "./engine/simulate";
 import type { BuildingData, Category, GameData } from "./game-data/types";
 import { countAt, consumedByMerges, maxLevelAt, mergeRecipe, TOWN_HALL_ID } from "./game-data/rules";
 import type { ItemState, Session } from "./session";
+import { synchroniserRecherches } from "./profil";
 
 /** Ordre d'affichage des catégories dans le formulaire. */
 export const ORDRE_CATEGORIES: Category[] = ["defense", "heros", "armee", "ressource", "utilitaire", "piege"];
@@ -46,7 +47,8 @@ export function exemplairesAttendus(data: GameData, th: number, items: ItemState
  * Aligne la liste des exemplaires sur l'HDV : ajoute les manquants (niveau à saisir), retire
  * les surplus, garde les niveaux déjà saisis. Les fusions gardent le nombre choisi (borné).
  */
-export function synchroniser(data: GameData, th: number, items: ItemState[]): ItemState[] {
+export function synchroniser(data: GameData, th: number, items: ItemState[],
+  scope: { lab: boolean; pets: boolean } = { lab: false, pets: false }): ItemState[] {
   const attendus = exemplairesAttendus(data, th, items);
   const out: ItemState[] = [{ uid: "hdv", buildingId: TOWN_HALL_ID, level: th, confirmed: true, manual: true }];
   for (const b of saisissables(data, th)) {
@@ -56,7 +58,9 @@ export function synchroniser(data: GameData, th: number, items: ItemState[]): It
       out.push(existants[k] ?? { uid: `${b.id}:${k + 1}`, buildingId: b.id, level: null, confirmed: false, manual: true });
     }
   }
-  return out;
+  // Troupes, sorts, engins, brigades, familiers : gardés, et ajoutés si le joueur les compte.
+  const recherches = new Set(data.research.map((r) => r.id));
+  return synchroniserRecherches(data, th, [...out, ...items.filter((i) => i.buildingId && recherches.has(i.buildingId))], scope);
 }
 
 /** Lignes du formulaire, groupées par catégorie. */
@@ -102,4 +106,14 @@ export function newManualSession(data: GameData, th: number): Session {
     items: synchroniser(data, th, []),
     settings: structuredClone(DEFAULT_SETTINGS),
   };
+}
+
+/** Cases que le joueur doit remplir : les bâtiments, et les recherches des files qu'il compte. */
+export function aRenseigner(data: GameData, s: Session): ItemState[] {
+  return s.items.filter((i) => {
+    if (!i.buildingId || i.buildingId === TOWN_HALL_ID || i.ignored) return false;
+    const r = data.research.find((x) => x.id === i.buildingId);
+    if (!r) return true;
+    return r.queue === "lab" ? s.settings.scope.lab : s.settings.scope.pets;
+  });
 }

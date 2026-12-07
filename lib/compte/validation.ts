@@ -28,6 +28,7 @@ export const VillageSchema = z.object({
   townHall: z.number().int().min(1).max(GAME_DATA.meta.maxTownHall).nullable(),
   townHallConfirmed: z.boolean(),
   items: z.array(ItemSchema).max(3000),
+  tag: z.string().regex(/^#[0289PYLQGRJCUV]{3,12}$/).optional(),
   settings: z.object({
     builders: z.number().int().min(1).max(GAME_DATA.bonuses.maxBuilders),
     goldPass: z.boolean(),

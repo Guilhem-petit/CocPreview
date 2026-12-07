@@ -2,7 +2,8 @@
 // Démarre `next start` sur un port libre, parcourt accueil → démo → vérification → résultats
 // à 375, 768 et 1280 px, enregistre les captures dans outils/qa/captures/ et arrête le serveur.
 import { spawn } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { createRequire } from "node:module";
 // require() plutôt qu'import : trouve aussi une installation globale de Playwright (NODE_PATH).
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -12,9 +13,36 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const OUT = new URL("./captures/", import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
 
+// Faux serveur de l'API officielle Clash of Clans : un joueur HDV 15, tout au max sauf le
+// Dragon (3 niveaux à faire au labo). Les bâtiments ne sont jamais dans l'API.
+const PORT_API = 3918;
+const TAG_QA = "#2PP8Y0LQ";
+const lireJson = (f) => JSON.parse(readFileSync(new URL(`../../data/game/${f}`, import.meta.url), "utf8"));
+const RECHERCHES = lireJson("research.json");
+const BATIMENTS = lireJson("buildings.json");
+const maxA = (b, th) => Math.max(0, ...b.levels.filter((l) => l.th <= th).map((l) => l.level));
+const PROFIL_QA = {
+  tag: TAG_QA, name: "Joueur QA", townHallLevel: 15,
+  heroes: BATIMENTS.filter((b) => b.category === "heros" && maxA(b, 15) > 0)
+    .map((b) => ({ name: b.nameEn, level: maxA(b, 15), village: "home" })),
+  troops: RECHERCHES.filter((r) => r.group !== "sort" && r.group !== "sort_noir" && maxA(r, 15) > 1)
+    .map((r) => ({ name: r.nameEn, level: r.id === "dragon" ? maxA(r, 15) - 3 : maxA(r, 15), village: "home" })),
+  spells: RECHERCHES.filter((r) => (r.group === "sort" || r.group === "sort_noir") && maxA(r, 15) > 1)
+    .map((r) => ({ name: r.nameEn, level: maxA(r, 15), village: "home" })),
+};
+let appelsApi = 0;
+const fausseApi = createServer((req, res) => {
+  appelsApi++;
+  const bonJeton = req.headers.authorization === "Bearer qa-jeton";
+  const joueur = decodeURIComponent(req.url ?? "") === `/v1/players/${TAG_QA}`;
+  res.writeHead(!bonJeton ? 403 : joueur ? 200 : 404, { "content-type": "application/json" });
+  res.end(JSON.stringify(bonJeton && joueur ? PROFIL_QA : { reason: "notFound" }));
+}).listen(PORT_API, "127.0.0.1");
+
 const serveur = spawn("npx", ["next", "start", "-p", String(PORT), "-H", "127.0.0.1"], {
   stdio: ["ignore", "ignore", "pipe"],
-  env: { ...process.env, ANTHROPIC_API_KEY: "", DATABASE_PATH: ":memory:" },
+  env: { ...process.env, ANTHROPIC_API_KEY: "", DATABASE_PATH: ":memory:",
+    COC_API_TOKEN: "qa-jeton", COC_API_BASE: `http://127.0.0.1:${PORT_API}/v1` },
   detached: true, // groupe de processus : on arrête aussi next-server, pas seulement npx
 });
 serveur.stderr.on("data", (d) => process.stderr.write(d));
@@ -26,6 +54,8 @@ async function attendre() {
   }
   throw new Error("Le serveur ne répond pas");
 }
+
+const debordementDe = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 const constats = [];
 const ok = (cond, msg) => {
@@ -120,7 +150,7 @@ try {
 
     // Rechargement : la session de travail survit.
     await page.reload();
-    ok(await page.getByRole("tab", { name: "Résultats" }).isVisible(), `${largeur}px : la session survit au rechargement`);
+    ok(await page.getByRole("tab", { name: "Résultats" }).waitFor().then(() => true, () => false), `${largeur}px : la session survit au rechargement`);
 
     // Sauvegarde puis nouvelle analyse : la reprise est proposée.
     await page.getByRole("button", { name: "Sauvegarder" }).click();
@@ -164,6 +194,49 @@ try {
     ok(erreurs.length === 0, `${largeur}px : aucune erreur console${erreurs.length ? ` (${erreurs.join(" | ")})` : ""}`);
     await ctx.close();
   }
+
+  // Import par tag joueur (faux serveur de l'API officielle).
+  for (const largeur of [375, 1280]) {
+    const ctx = await browser.newContext({ viewport: { width: largeur, height: 900 }, deviceScaleFactor: 2 });
+    ctx.setDefaultTimeout(10000);
+    const page = await ctx.newPage();
+    const erreurs = [];
+    page.on("pageerror", (e) => erreurs.push(String(e)));
+    await page.goto(BASE);
+    await page.getByRole("tab", { name: /À la main/ }).click();
+    const champ = page.getByLabel("Le plus rapide : ton tag joueur");
+    await champ.fill("#ZZZ");
+    await page.getByRole("button", { name: "Importer" }).click();
+    ok(await page.getByRole("alert").filter({ hasText: "Tag joueur invalide" }).waitFor().then(() => true, () => false), `${largeur}px : tag mal formé refusé avec une explication`);
+    await champ.fill("#8YYQ2LG");
+    await page.getByRole("button", { name: "Importer" }).click();
+    ok(await page.getByRole("alert").filter({ hasText: "Aucun joueur" }).waitFor().then(() => true, () => false), `${largeur}px : tag inconnu → « Aucun joueur avec ce tag »`);
+    await champ.fill("2pp8y0lq");
+    await champ.press("Enter");
+    await page.getByRole("heading", { name: /HDV 15/ }).waitFor();
+    ok(true, `${largeur}px : tag importé → saisie ouverte directement à l'HDV 15`);
+    const reine = await page.getByLabel(/^Reine des archères n° 1 : niveau$/).inputValue();
+    ok(Number(reine) > 0, `${largeur}px : niveau de la Reine des archères lu dans le profil (${reine})`);
+    ok(await page.getByLabel("Compter le laboratoire", { exact: false }).isChecked(), `${largeur}px : laboratoire coché automatiquement`);
+    const dragon = await page.getByLabel("Dragon : niveau", { exact: true }).inputValue();
+    ok(dragon !== "" && Number(dragon) > 0, `${largeur}px : niveau du Dragon lu dans le profil (${dragon})`);
+    ok((await page.locator(".tag-api").count()) > 20, `${largeur}px : les niveaux venus du profil sont marqués « profil »`);
+    ok((await page.locator("select.lvl.is-empty").count()) > 20, `${largeur}px : les bâtiments restent à saisir (pas dans l'API)`);
+    ok((await debordementDe(page)) <= 0, `${largeur}px : saisie avec labo sans défilement horizontal`);
+    if (largeur === 375) await page.screenshot({ path: `${OUT}import-tag-${largeur}.jpg`, fullPage: false, type: "jpeg", quality: 80 });
+    await page.getByRole("button", { name: "Mettre les cases vides au max" }).click();
+    await page.getByRole("tab", { name: "Résultats" }).click();
+    ok(await page.getByText("ne fait qu'une amélioration à la fois").first().waitFor().then(() => true, () => false), `${largeur}px : le labo est désigné comme ce qui fixe la date`);
+    const t5 = await page.locator(".res-time").textContent();
+    await page.getByRole("radio", { name: "6" }).check({ force: true });
+    await page.waitForTimeout(300);
+    const t6 = await page.locator(".res-time").textContent();
+    ok(t5 === t6 && /\d/.test(t5 ?? ""), `${largeur}px : labo limitant → 5 et 6 ouvriers donnent le même temps (${t5})`);
+    if (largeur === 375) await page.screenshot({ path: `${OUT}resultats-labo-${largeur}.jpg`, fullPage: false, type: "jpeg", quality: 80 });
+    ok(erreurs.length === 0, `${largeur}px : aucune erreur dans la page${erreurs.length ? ` (${erreurs.join(" | ")})` : ""}`);
+    await ctx.close();
+  }
+  ok(appelsApi === 4, `import par tag : l'API n'est appelée que pour un tag bien formé (${appelsApi} appels, 4 attendus)`);
 
   // Comptes : création, enregistrement automatique, reconnexion ailleurs, déconnexion, suppression.
   {
@@ -241,5 +314,6 @@ try {
 } finally {
   await browser?.close();
   try { process.kill(-serveur.pid, "SIGTERM"); } catch { /* déjà arrêté */ }
+  fausseApi.close();
 }
 writeFileSync(new URL("./constats.txt", import.meta.url), constats.join("\n") + "\n");

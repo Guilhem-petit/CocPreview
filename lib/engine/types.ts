@@ -106,6 +106,8 @@ export interface EngineResult {
    * ouvriers ne raccourcit alors plus le temps.
    */
   bottleneck: { buildingId: string; levels: number; seconds: number } | null;
+  /** File qui fixe la date de fin (la plus longue), null s'il ne reste rien. */
+  limitingQueue: "builder" | "lab" | "pet" | null;
   missing: { buildingId: string; count: number }[];
   /** Instances dont le niveau dépasse le maximum de l'HDV (incohérence à vérifier). */
   overMax: string[];

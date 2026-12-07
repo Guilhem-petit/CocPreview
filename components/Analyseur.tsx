@@ -18,7 +18,9 @@ import { Verification } from "./Verification";
 import { Resultats } from "./Resultats";
 import { TownHallConfirm } from "./TownHallConfirm";
 import { SaisieManuelle } from "./SaisieManuelle";
-import { newManualSession } from "@/lib/saisie";
+import { aRenseigner, newManualSession, synchroniser } from "@/lib/saisie";
+import { appliquerProfil, type ProfilJoueur } from "@/lib/profil";
+import { ImportTag } from "./ImportTag";
 import { useCompte } from "./CompteProvider";
 
 type Phase = "import" | "analyse" | "travail";
@@ -26,43 +28,20 @@ type Onglet = "verifier" | "resultats";
 /** Deux voies : capture analysée par l'IA (rapide) ou saisie à la main (gratuite). */
 type Voie = "ia" | "manuel";
 
-interface JoueurApi {
-  name: string | null;
-  townHall: number | null;
-  heroes: { buildingId: string; level: number }[];
-}
-
 const MAX_TH = GAME_DATA.meta.maxTownHall;
 
-/** Applique les informations de l'API officielle (HDV, héros) : elles priment sur l'IA. */
-function appliquerJoueur(s: Session, j: JoueurApi | null): Session {
-  if (!j) return s;
-  const items: ItemState[] = [...s.items];
-  for (const h of j.heroes) {
-    const idx = items.findIndex((i) => i.buildingId === h.buildingId && !i.ignored);
-    const maj: ItemState = { uid: items[idx]?.uid ?? `api:${h.buildingId}`, buildingId: h.buildingId, level: h.level,
-      confirmed: true, manual: idx < 0, source: "api" };
-    if (idx >= 0) items[idx] = maj;
-    else items.push(maj);
-  }
-  return { ...s, items, townHall: j.townHall ?? s.townHall, townHallConfirmed: j.townHall !== null || s.townHallConfirmed };
-}
-
-export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boolean }) {
+export function Analyseur({ children, hasAi, hasTagApi = false }: { children: ReactNode; hasAi: boolean; hasTagApi?: boolean }) {
   const [phase, setPhase] = useState<Phase>("import");
   const [onglet, setOnglet] = useState<Onglet>("verifier");
   const [session, setSession] = useState<Session | null>(null);
   const [image, setImage] = useState<PreparedImage | null>(null);
   const [thHint, setThHint] = useState<string>("");
   const [voie, setVoie] = useState<Voie>(hasAi ? "ia" : "manuel");
-  const [tag, setTag] = useState("");
-  const [joueur, setJoueur] = useState<JoueurApi | null>(null);
-  const [tagMsg, setTagMsg] = useState<string | null>(null);
+  const [joueur, setJoueur] = useState<ProfilJoueur | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [sauvegarde, setSauvegarde] = useState<Session | null>(null);
   const [annonce, setAnnonce] = useState("");
   const thId = useId();
-  const tagId = useId();
   const compte = useCompte();
   const [enregistrement, setEnregistrement] = useState<"ok" | "en-cours" | "erreur" | null>(null);
 
@@ -134,23 +113,6 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
     document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
   }, [phase]);
 
-  const lireTag = async () => {
-    setTagMsg(null);
-    const t = tag.trim();
-    if (!t) return;
-    try {
-      const res = await fetch(`/api/joueur?tag=${encodeURIComponent(t)}`);
-      const body = (await res.json()) as JoueurApi & { error?: string };
-      if (!res.ok) throw new Error(body.error ?? "Lecture impossible.");
-      setJoueur(body);
-      if (body.townHall) setThHint(String(body.townHall));
-      setTagMsg(`${body.name ?? "Joueur"} : HDV ${body.townHall ?? "?"}, ${body.heroes.length} héros lus.`);
-    } catch (e) {
-      setJoueur(null);
-      setTagMsg(e instanceof Error ? e.message : "Lecture impossible.");
-    }
-  };
-
   const analyser = async (demo: boolean) => {
     const thHint = thEffectif;
     setErreur(null);
@@ -170,7 +132,7 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
       const taille = body.isDemo ? { width: 1600, height: 1000 } : { width: image?.width ?? 1, height: image?.height ?? 1 };
       let s = newSession(body, body.isDemo ? null : image?.dataUrl ?? null, taille);
       if (thHint && !body.isDemo) s = { ...s, townHall: Number(thHint), townHallConfirmed: true };
-      s = appliquerJoueur(s, body.isDemo ? null : joueur);
+      if (joueur && !body.isDemo) s = appliquerProfil(GAME_DATA, s, joueur);
       setSession(s);
       setOnglet("verifier");
       setPhase("travail");
@@ -188,12 +150,21 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
     setAnnonce(`HDV ${th} : la liste de tes bâtiments est prête. Renseigne leurs niveaux.`);
   };
 
+  /** Profil lu par tag : saisie à la main prête à l'HDV du joueur, héros et labo déjà remplis. */
+  const commencerAvecProfil = (p: ProfilJoueur) => {
+    if (p.townHall === null) return;
+    const s = appliquerProfil(GAME_DATA, newManualSession(GAME_DATA, p.townHall), p, (t, items) => synchroniser(GAME_DATA, t, items));
+    setSession(s);
+    setOnglet("verifier");
+    setPhase("travail");
+    setAnnonce(`Profil importé : HDV ${p.townHall}, héros, laboratoire et familiers remplis. Il reste les bâtiments.`);
+  };
+
   const recommencer = () => {
     clearWorking();
     setSession(null);
     setImage(null);
     setJoueur(null);
-    setTagMsg(null);
     setPhase("import");
   };
 
@@ -221,7 +192,7 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
   const manuel = session?.mode === "manuel";
   const restantes = useMemo(() => {
     if (!session) return 0;
-    if (session.mode === "manuel") return session.items.filter((i) => i.level === null).length;
+    if (session.mode === "manuel") return aRenseigner(GAME_DATA, session).filter((i) => i.level === null).length;
     return session.items.filter((i) => !i.ignored && !i.confirmed && i.buildingId !== "wall"
       && findBuilding(GAME_DATA, i.buildingId ?? "")?.category !== "mur").length;
   }, [session]);
@@ -291,7 +262,13 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
 
               {voie === "manuel" ? (
                 <div role="tabpanel" id="panneau-voie" aria-labelledby="voie-manuel" className="stack">
-                  <h2 className="h3">Choisis ton Hôtel de Ville</h2>
+                  {hasTagApi && (
+                    <div className="card tag-rapide stack">
+                      <ImportTag libelle="Le plus rapide : ton tag joueur" bouton="Importer"
+                        onProfil={commencerAvecProfil} />
+                    </div>
+                  )}
+                  <h2 className="h3">{hasTagApi ? "Ou choisis ton Hôtel de Ville" : "Choisis ton Hôtel de Ville"}</h2>
                   <p className="small muted">
                     Le site affiche aussitôt les bâtiments de cet HDV, avec le bon nombre d&apos;exemplaires
                     et leur niveau maximum. Tu n&apos;as plus qu&apos;à saisir leurs niveaux.
@@ -324,16 +301,10 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
                         ))}
                       </select>
                     </div>
-                    <div className="field">
-                      <label htmlFor={tagId}>Tag joueur</label>
-                      <div className="row">
-                        <input id={tagId} value={tag} onChange={(e) => setTag(e.target.value)} placeholder="#2PP8Y0LQ"
-                          autoComplete="off" spellCheck={false} inputMode="text" />
-                        <button type="button" className="btn btn-sm" onClick={() => void lireTag()} disabled={!tag.trim()}>Lire</button>
-                      </div>
-                      <p className="small muted">Lit ton HDV et tes héros via l&apos;API officielle. Les bâtiments, eux, viennent de la capture.</p>
-                      {tagMsg && <p className="small" role="status">{tagMsg}</p>}
-                    </div>
+                    {hasTagApi && (
+                      <ImportTag compact libelle="Tag joueur" bouton="Lire" valeurInitiale={joueur?.tag ?? ""}
+                        onProfil={(p) => { setJoueur(p); if (p.townHall) setThHint(String(p.townHall)); }} />
+                    )}
                   </div>
                 </details>
                 {erreur && <p className="alert alert-warn" role="alert">{erreur}</p>}
@@ -418,13 +389,17 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
               </div>
               <div role="tabpanel" id="panneau-verifier" aria-labelledby="tab-verifier" hidden={onglet !== "verifier"}>
                 {manuel
-                  ? <SaisieManuelle session={session} onChange={(patch) => setSession((s) => (s ? { ...s, ...patch } : s))}
+                  ? <SaisieManuelle session={session} hasTagApi={hasTagApi} onChange={(patch) => setSession((s) => (s ? { ...s, ...patch } : s))}
                       onDone={() => setOnglet("resultats")} />
                   : <Verification session={session} onItems={majItems} onDone={() => setOnglet("resultats")} />}
               </div>
               <div role="tabpanel" id="panneau-resultats" aria-labelledby="tab-resultats" hidden={onglet !== "resultats"}>
                 {onglet === "resultats" && (
-                  <Resultats session={session} onSettings={(settings) => setSession({ ...session, settings })}
+                  <Resultats session={session} onSettings={(settings) => setSession({
+                    ...session, settings,
+                    // Saisie à la main : cocher le labo ou les familiers ajoute leurs cases à remplir.
+                    items: manuel && session.townHall !== null ? synchroniser(GAME_DATA, session.townHall, session.items, settings.scope) : session.items,
+                  })}
                     onVerifier={() => setOnglet("verifier")} />
                 )}
               </div>

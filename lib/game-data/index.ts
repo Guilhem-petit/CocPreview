@@ -12,7 +12,7 @@ import type { BuildingData, Bonuses, GameData, GameMeta } from "./types";
 export const GAME_DATA: GameData = {
   meta: meta as GameMeta,
   buildings: buildings as BuildingData[],
-  research: research as BuildingData[],
+  research: research as unknown as BuildingData[],
   bonuses: bonuses as unknown as Bonuses,
 };
 

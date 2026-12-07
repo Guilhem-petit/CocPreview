@@ -45,7 +45,9 @@ function jobsFor(data: GameData, inst: BuildingInstance, th: number, s: EngineSe
   const from = levelOverride ?? inst.level ?? 0;
   const max = maxLevelAt(b, th);
   const factor = goldPassFactor(data, b.queue, s);
-  return upgradeSteps(b, from, max).map((l) => ({
+  // Niveau 1 d'une troupe, d'un sort ou d'un familier : débloqué par un bâtiment, sans recherche.
+  const steps = upgradeSteps(b, from, max).filter((l) => b.queue === "builder" || b.queue === "none" || l.seconds > 0);
+  return steps.map((l) => ({
     instanceUid: inst.uid,
     buildingId: b.id,
     category: b.category,
@@ -86,6 +88,10 @@ function scheduleAll(jobs: UpgradeJob[], s: EngineSettings, deps: Map<string, st
       criticalChain: out.criticalChain, workers: out.workers, jobs: out.jobs };
   }
   return queues;
+}
+
+function queuesHave(jobs: UpgradeJob[], q: Queue): boolean {
+  return jobs.some((j) => j.queue === q && j.seconds > 0);
 }
 
 /** Temps total après potions et taux d'activité. */
@@ -192,6 +198,16 @@ export function simulate(data: GameData, townHall: number, instances: BuildingIn
     }
   }
 
+  // Troupes, sorts, engins, brigades et familiers débloqués à cet HDV mais non renseignés.
+  const recherchesManquantes = { lab: 0, pet: 0 };
+  for (const r of data.research) {
+    if (!inScope(r.category, r.queue, s) || countAt(r, townHall) === 0 || maxLevelAt(r, townHall) <= 1) continue;
+    if (instances.some((i) => i.buildingId === r.id)) continue;
+    if (r.queue === "lab" || r.queue === "pet") recherchesManquantes[r.queue]++;
+    missing.push({ buildingId: r.id, count: 1 });
+    upperJobs.push(...jobsFor(data, { uid: `manquant:${r.id}`, buildingId: r.id, level: 1, source: "joueur", confirmed: false }, townHall, s));
+  }
+
   const livres = applyBooks(jobs, s.booksOfBuilding);
   applyBooks(upperJobs, s.booksOfBuilding);
   const queues = scheduleAll(jobs, s, deps);
@@ -200,9 +216,14 @@ export function simulate(data: GameData, townHall: number, instances: BuildingIn
   // Transparence : raisons d'une estimation partielle.
   if (unknownInstances.length > 0)
     partialReasons.push(`${unknownInstances.length} bâtiment(s) au niveau inconnu ne sont pas comptés dans l'estimation centrale.`);
+  const nbRecherches = recherchesManquantes.lab + recherchesManquantes.pet;
   const nbManquants = missing.reduce((a, m) => a + m.count, 0);
-  if (nbManquants > 0)
-    partialReasons.push(`${nbManquants} exemplaire(s) attendus pour l'HDV ${townHall} n'apparaissent pas : complète-les pour une estimation complète.`);
+  if (recherchesManquantes.lab > 0)
+    partialReasons.push(`${recherchesManquantes.lab} troupe(s), sort(s) ou engin(s) de l'HDV ${townHall} sans niveau : importe ton profil avec ton tag joueur ou saisis-les.`);
+  if (recherchesManquantes.pet > 0)
+    partialReasons.push(`${recherchesManquantes.pet} familier(s) de l'HDV ${townHall} sans niveau : importe ton profil avec ton tag joueur ou saisis-les.`);
+  if (nbManquants - nbRecherches > 0)
+    partialReasons.push(`${nbManquants - nbRecherches} exemplaire(s) attendus pour l'HDV ${townHall} n'apparaissent pas : complète-les pour une estimation complète.`);
   if (fusionsImpossibles > 0)
     partialReasons.push(`${fusionsImpossibles} fusion(s) restante(s) sans assez de bâtiments sources visibles : complète le village.`);
   if (overMax.length > 0)
@@ -211,6 +232,8 @@ export function simulate(data: GameData, townHall: number, instances: BuildingIn
     partialReasons.push("Laboratoire demandé mais les données des troupes et sorts ne sont pas encore disponibles.");
   if (s.scope.pets && data.research.filter((r) => r.queue === "pet").length === 0)
     partialReasons.push("Familiers demandés mais leurs données ne sont pas encore disponibles.");
+  if ((s.scope.lab && queuesHave(jobs, "lab")) || (s.scope.pets && queuesHave(jobs, "pet")))
+    assumptions.push("Laboratoire et maison des familiers : une recherche est supposée possible dès que l'HDV la débloque (le niveau du laboratoire ou de la maison des familiers n'est pas attendu) ; assistant du labo, potions et livres de recherche non comptés.");
   const nonVerifies = jobs.filter((j) => {
     const b = findBuilding(data, j.buildingId);
     return b?.levels.find((l) => l.level === j.toLevel)?.verified === false;
@@ -250,9 +273,21 @@ export function simulate(data: GameData, townHall: number, instances: BuildingIn
     if (chaine[0]) bottleneck = { buildingId: chaine[0].buildingId, levels: chaine.length, seconds: qb.criticalPath };
   }
 
+  // File qui fixe la date de fin : quand c'est le laboratoire ou la maison des familiers,
+  // aucun ouvrier en plus ne rapproche la fin.
+  const potion = data.bonuses.builderPotion;
+  const gainPotions = Math.max(0, s.builderPotions) * potion.durationHours * HEURE * (potion.speedMultiplier - 1);
+  const dureeFile = { builder: Math.max(0, (queues.builder?.makespan ?? 0) - gainPotions), lab: queues.lab?.makespan ?? 0, pet: queues.pet?.makespan ?? 0 };
+  let limitingQueue: EngineResult["limitingQueue"] = null;
+  for (const q of ["builder", "lab", "pet"] as const) {
+    if (dureeFile[q] > 0 && (limitingQueue === null || dureeFile[q] > dureeFile[limitingQueue])) limitingQueue = q;
+  }
+  if (limitingQueue !== "builder") bottleneck = null;
+
   return {
     totalSeconds,
     queues,
+    limitingQueue,
     remainingUpgrades: jobs.filter((j) => j.queue !== "none" || s.scope.walls).length,
     progress: tot > 0 ? done / tot : 1,
     byCategory,

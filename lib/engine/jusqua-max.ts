@@ -34,6 +34,8 @@ export interface ResultatJusquauMax {
 }
 
 const sansMurs = (b: BuildingData) => b.category !== "mur";
+/** Bâtiments, puis troupes, sorts, engins, brigades et familiers. */
+const tout = (data: GameData) => [...data.buildings, ...data.research];
 
 /** Village entièrement maxé à l'HDV t (fusions de l'HDV t faites). */
 export function villageMaxe(data: GameData, t: number): BuildingInstance[] {
@@ -41,7 +43,7 @@ export function villageMaxe(data: GameData, t: number): BuildingInstance[] {
   for (const b of data.buildings) if (mergeRecipe(b, t)) fusions.set(b.id, countAt(b, t));
   const consomme = consumedByMerges(data, t, fusions);
   const out: BuildingInstance[] = [];
-  for (const b of data.buildings.filter(sansMurs)) {
+  for (const b of tout(data).filter(sansMurs)) {
     const max = maxLevelAt(b, t);
     if (max === 0) continue;
     const n = fusions.has(b.id) ? fusions.get(b.id)! : Math.max(0, countAt(b, t) - (consomme.get(b.id) ?? 0));
@@ -56,7 +58,7 @@ function departEtape(data: GameData, t: number): BuildingInstance[] {
   const present = new Map<string, number>();
   for (const i of base) present.set(i.buildingId, (present.get(i.buildingId) ?? 0) + 1);
   const consomme = consumedByMerges(data, t, present);
-  for (const b of data.buildings.filter(sansMurs)) {
+  for (const b of tout(data).filter(sansMurs)) {
     if (mergeRecipe(b, t) || maxLevelAt(b, t) === 0) continue; // fusions nouvelles : planifiées par le moteur
     const attendu = Math.max(0, countAt(b, t) - (consomme.get(b.id) ?? 0));
     for (let k = present.get(b.id) ?? 0; k < attendu; k++) {
@@ -66,20 +68,26 @@ function departEtape(data: GameData, t: number): BuildingInstance[] {
   return base;
 }
 
-/** Étapes des HDV suivants : elles ne dépendent que de l'HDV de départ et des réglages (mises en cache). */
-const cache = new Map<string, EtapeHdv[]>();
+/**
+ * Une étape ne dépend que de l'HDV visé et des réglages (village maxé à t−1 au départ) :
+ * elle est mise en cache et partagée par tous les HDV de départ.
+ */
+const cache = new Map<string, EtapeHdv>();
+function etape(data: GameData, t: number, suite: EngineSettings): EtapeHdv {
+  const cle = `${data.meta.dataVersion}|${t}|${JSON.stringify(suite)}`;
+  const connue = cache.get(cle);
+  if (connue) return connue;
+  const hdv = simulate(data, t, [{ uid: "hdv", buildingId: TOWN_HALL_ID, level: t - 1, source: "joueur", confirmed: true }], suite);
+  const reste = simulate(data, t, departEtape(data, t), suite);
+  const e = { th: t, thUpgradeSeconds: hdv.totalSeconds, maxSeconds: reste.totalSeconds };
+  if (cache.size > 400) cache.clear();
+  cache.set(cle, e);
+  return e;
+}
+
 function etapesSuivantes(data: GameData, th: number, suite: EngineSettings): EtapeHdv[] {
-  const cle = `${data.meta.dataVersion}|${th}|${JSON.stringify(suite)}`;
-  const connu = cache.get(cle);
-  if (connu) return connu;
   const etapes: EtapeHdv[] = [];
-  for (let t = th + 1; t <= data.meta.maxTownHall; t++) {
-    const hdv = simulate(data, t, [{ uid: "hdv", buildingId: TOWN_HALL_ID, level: t - 1, source: "joueur", confirmed: true }], suite);
-    const reste = simulate(data, t, departEtape(data, t), suite);
-    etapes.push({ th: t, thUpgradeSeconds: hdv.totalSeconds, maxSeconds: reste.totalSeconds });
-  }
-  if (cache.size > 60) cache.clear();
-  cache.set(cle, etapes);
+  for (let t = th + 1; t <= data.meta.maxTownHall; t++) etapes.push(etape(data, t, suite));
   return etapes;
 }
 

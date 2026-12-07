@@ -103,6 +103,31 @@ OK  1280px : un canon au niveau 1 → 2 j 22 h
 OK  1280px : changer d'HDV met la liste à jour
 OK  1280px : les nouveaux exemplaires de l'HDV 13 sont à renseigner
 OK  1280px : aucune erreur console
+OK  375px : tag mal formé refusé avec une explication
+OK  375px : tag inconnu → « Aucun joueur avec ce tag »
+OK  375px : tag importé → saisie ouverte directement à l'HDV 15
+OK  375px : niveau de la Reine des archères lu dans le profil (90)
+OK  375px : laboratoire coché automatiquement
+OK  375px : niveau du Dragon lu dans le profil (7)
+OK  375px : les niveaux venus du profil sont marqués « profil »
+OK  375px : les bâtiments restent à saisir (pas dans l'API)
+OK  375px : saisie avec labo sans défilement horizontal
+OK  375px : le labo est désigné comme ce qui fixe la date
+OK  375px : labo limitant → 5 et 6 ouvriers donnent le même temps (19 j 12 h)
+OK  375px : aucune erreur dans la page
+OK  1280px : tag mal formé refusé avec une explication
+OK  1280px : tag inconnu → « Aucun joueur avec ce tag »
+OK  1280px : tag importé → saisie ouverte directement à l'HDV 15
+OK  1280px : niveau de la Reine des archères lu dans le profil (90)
+OK  1280px : laboratoire coché automatiquement
+OK  1280px : niveau du Dragon lu dans le profil (7)
+OK  1280px : les niveaux venus du profil sont marqués « profil »
+OK  1280px : les bâtiments restent à saisir (pas dans l'API)
+OK  1280px : saisie avec labo sans défilement horizontal
+OK  1280px : le labo est désigné comme ce qui fixe la date
+OK  1280px : labo limitant → 5 et 6 ouvriers donnent le même temps (19 j 12 h)
+OK  1280px : aucune erreur dans la page
+OK  import par tag : l'API n'est appelée que pour un tag bien formé (4 appels, 4 attendus)
 OK  compte : mot de passe trop court refusé
 OK  compte : création puis connexion automatique
 OK  compte : cookie de session httpOnly et SameSite=Lax

@@ -6,21 +6,24 @@
  */
 import { useId, useMemo } from "react";
 import { GAME_DATA } from "@/lib/game-data";
-import { CATEGORY_LABEL } from "@/lib/format";
+import { maxLevelAt } from "@/lib/game-data/rules";
+import { CATEGORY_LABEL, GROUPE_LABEL } from "@/lib/format";
 import type { ItemState, Session } from "@/lib/session";
-import { lignesSaisie, ORDRE_CATEGORIES, synchroniser, type LigneSaisie } from "@/lib/saisie";
+import { aRenseigner, lignesSaisie, ORDRE_CATEGORIES, synchroniser, type LigneSaisie } from "@/lib/saisie";
+import { appliquerProfil, recherchesDe, type ProfilJoueur } from "@/lib/profil";
+import { ImportTag } from "./ImportTag";
 
 const MAX_TH = GAME_DATA.meta.maxTownHall;
 
-function NiveauSelect({ id, label, value, max, onChange, vide = "?" }: {
-  id: string; label: string; value: number | null; max: number; onChange: (v: number | null) => void; vide?: string;
+function NiveauSelect({ id, label, value, max, onChange, vide = "?", zero = "Non construit" }: {
+  id: string; label: string; value: number | null; max: number; onChange: (v: number | null) => void; vide?: string; zero?: string;
 }) {
   const hors = value !== null && value > max;
   return (
     <select id={id} aria-label={label} className={`lvl${value === null ? " is-empty" : ""}${value === max ? " is-max" : ""}`}
       value={value ?? ""} onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}>
       <option value="">{vide}</option>
-      <option value={0}>Non construit</option>
+      <option value={0}>{zero}</option>
       {Array.from({ length: max }, (_, i) => max - i).map((n) => (
         <option key={n} value={n}>{n === max ? `${n} (max)` : n}</option>
       ))}
@@ -29,22 +32,32 @@ function NiveauSelect({ id, label, value, max, onChange, vide = "?" }: {
   );
 }
 
-export function SaisieManuelle({ session, onChange, onDone }: {
+export function SaisieManuelle({ session, onChange, onDone, hasTagApi = false }: {
   session: Session;
   onChange: (patch: Partial<Session>) => void;
   onDone: () => void;
+  hasTagApi?: boolean;
 }) {
   const id = useId();
   const th = session.townHall!;
+  const scope = session.settings.scope;
   const groupes = useMemo(() => lignesSaisie(GAME_DATA, th, session.items), [th, session.items]);
-  const aSaisir = session.items.filter((i) => i.buildingId !== "town_hall");
+  const aSaisir = aRenseigner(GAME_DATA, session);
   const remplis = aSaisir.filter((i) => i.level !== null).length;
+  const recherchesLab = recherchesDe(GAME_DATA, th, "lab");
+  const recherchesPets = recherchesDe(GAME_DATA, th, "pet");
 
-  const majItems = (items: ItemState[]) => onChange({ items: synchroniser(GAME_DATA, th, items) });
+  const majItems = (items: ItemState[]) => onChange({ items: synchroniser(GAME_DATA, th, items, scope) });
+  const compter = (patch: Partial<Session["settings"]["scope"]>) => {
+    const nouveau = { ...scope, ...patch };
+    onChange({ settings: { ...session.settings, scope: nouveau }, items: synchroniser(GAME_DATA, th, session.items, nouveau) });
+  };
+  const importer = (p: ProfilJoueur) =>
+    onChange(appliquerProfil(GAME_DATA, session, p, (t, items) => synchroniser(GAME_DATA, t, items)));
   const setNiveau = (uid: string, level: number | null) =>
-    majItems(session.items.map((i) => (i.uid === uid ? { ...i, level, confirmed: level !== null } : i)));
+    majItems(session.items.map((i) => (i.uid === uid ? { ...i, level, confirmed: level !== null, source: undefined } : i)));
   const setTous = (ligne: LigneSaisie, level: number | null) =>
-    majItems(session.items.map((i) => (i.buildingId === ligne.building.id ? { ...i, level, confirmed: level !== null } : i)));
+    majItems(session.items.map((i) => (i.buildingId === ligne.building.id ? { ...i, level, confirmed: level !== null, source: undefined } : i)));
   const setFusions = (ligne: LigneSaisie, n: number) => {
     const autres = session.items.filter((i) => i.buildingId !== ligne.building.id);
     const gardes = ligne.items.slice(0, n);
@@ -55,10 +68,12 @@ export function SaisieManuelle({ session, onChange, onDone }: {
   };
   const remplirVidesAuMax = () => {
     const max = new Map([...groupes.values()].flat().map((l) => [l.building.id, l.max]));
+    for (const r of [...(scope.lab ? recherchesLab : []), ...(scope.pets ? recherchesPets : [])]) max.set(r.id, maxLevelAt(r, th));
     majItems(session.items.map((i) => (i.level === null && i.buildingId && max.has(i.buildingId)
       ? { ...i, level: max.get(i.buildingId)!, confirmed: true } : i)));
   };
-  const changerHdv = (n: number) => onChange({ townHall: n, items: synchroniser(GAME_DATA, n, session.items) });
+  const changerHdv = (n: number) => onChange({ townHall: n, items: synchroniser(GAME_DATA, n, session.items, scope) });
+  const recherche = (ids: string[]) => session.items.filter((i) => i.buildingId && ids.includes(i.buildingId));
 
   const ratio = aSaisir.length ? remplis / aSaisir.length : 1;
 
@@ -83,6 +98,11 @@ export function SaisieManuelle({ session, onChange, onDone }: {
           maximum, mets les cases vides au max puis baisse uniquement ce qui ne l&apos;est pas.
           Une case laissée sur « ? » n&apos;est jamais devinée : l&apos;estimation sera signalée comme partielle.
         </p>
+        {hasTagApi && (
+          <ImportTag compact onProfil={importer} valeurInitiale={session.tag ?? ""}
+            libelle={session.tag ? "Actualiser depuis ton tag joueur" : "Gagne du temps : importe ton profil"}
+            bouton={session.tag ? "Actualiser" : "Importer"} />
+        )}
         <div className="row">
           <button type="button" className="btn btn-sm" onClick={remplirVidesAuMax} disabled={remplis === aSaisir.length}>
             Mettre les cases vides au max
@@ -142,6 +162,55 @@ export function SaisieManuelle({ session, onChange, onDone }: {
           </ul>
         </section>
       ))}
+
+      <section className="saisie-groupe" aria-labelledby={`${id}-labo`}>
+        <h2 id={`${id}-labo`} className="h3">Laboratoire et familiers</h2>
+        <div className="card stack saisie-labo">
+          <p className="small muted">
+            Facultatif. Le laboratoire améliore une seule recherche à la fois : c&apos;est souvent lui qui fixe la
+            date de fin. {hasTagApi ? "Ton tag joueur les remplit en un clic." : ""}
+          </p>
+          <label className="check">
+            <input type="checkbox" checked={scope.lab} onChange={(e) => compter({ lab: e.target.checked })} />
+            <span>Compter le laboratoire ({recherchesLab.length} troupes, sorts, engins et brigades)</span>
+          </label>
+          {recherchesPets.length > 0 && (
+            <label className="check">
+              <input type="checkbox" checked={scope.pets} onChange={(e) => compter({ pets: e.target.checked })} />
+              <span>Compter les familiers ({recherchesPets.length})</span>
+            </label>
+          )}
+        </div>
+        {[...(scope.lab ? recherchesLab : []), ...(scope.pets ? recherchesPets : [])].length > 0 && (
+          Object.keys(GROUPE_LABEL).map((g) => {
+            const liste = [...(scope.lab ? recherchesLab : []), ...(scope.pets ? recherchesPets : [])].filter((r) => r.group === g);
+            if (liste.length === 0) return null;
+            const items = recherche(liste.map((r) => r.id));
+            return (
+              <div key={g} className="saisie-recherches">
+                <h3 className="h4">{GROUPE_LABEL[g]}</h3>
+                <ul className="saisie-list recherche-list">
+                  {liste.map((r) => {
+                    const it = items.find((i) => i.buildingId === r.id);
+                    if (!it) return null;
+                    const max = maxLevelAt(r, th);
+                    return (
+                      <li key={r.id} className="recherche-item">
+                        <label htmlFor={`${id}-${it.uid}`}>
+                          {r.nameFr}
+                          {it.source === "api" && <span className="tag-api">profil</span>}
+                        </label>
+                        <NiveauSelect id={`${id}-${it.uid}`} label={`${r.nameFr} : niveau`} value={it.level} max={max}
+                          zero="Pas encore débloqué" onChange={(v) => setNiveau(it.uid, v)} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })
+        )}
+      </section>
 
       <div className="row saisie-fin">
         <button type="button" className="btn btn-primary" onClick={onDone}>Voir les résultats</button>

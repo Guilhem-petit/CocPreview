@@ -134,6 +134,22 @@ de vérifier que ce qui est incertain.
 - Pas encore : vérification de l'e-mail et mot de passe oublié (nécessitent un service d'envoi
   d'e-mails).
 
+### F9 — Import par tag joueur, laboratoire et familiers (décision du 2026-12-07)
+- Le joueur peut saisir son **tag joueur** (ex. #2PP8Y0LQ). Le site lit son profil public dans
+  l'**API officielle Clash of Clans** (côté serveur, `COC_API_TOKEN`) : niveau de l'HDV, héros,
+  troupes, sorts, engins de siège, brigades et familiers du village principal.
+- Depuis la voie gratuite, un tag suffit pour ouvrir la saisie directement au bon HDV, avec héros,
+  laboratoire et familiers déjà remplis (marqués « profil ») : il ne reste que les bâtiments, que
+  l'API officielle ne fournit pas. Le tag est gardé avec le village pour « Actualiser » plus tard.
+- Le laboratoire et la maison des familiers entrent dans le calcul (une recherche à la fois
+  chacun, en parallèle des ouvriers). Quand l'un d'eux fixe la date de fin, le résultat le dit :
+  des ouvriers en plus ne changent alors rien.
+- Jamais de niveau deviné : une unité absente du profil alors que son groupe y figure est « pas
+  encore débloquée » ; si tout un groupe manque, ses niveaux restent à saisir. Sans jeton côté
+  serveur, l'import par tag n'est pas proposé et la saisie à la main fonctionne seule.
+- Limites affichées : amélioration en cours invisible dans l'API, niveau du laboratoire non
+  attendu, assistant du labo, potions et livres de recherche non comptés.
+
 ### Direction artistique (décision du 2026-12-07)
 - Le site adopte une DA **dans l'esprit de la boutique Clash of Clans** (parchemin, bois, panneaux
   violets, boutons dorés en relief, titres épais cernés), avec des éléments originaux uniquement :

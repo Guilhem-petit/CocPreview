@@ -43,6 +43,14 @@ export function Resultats({ session, onSettings, onVerifier }: {
   const texteGoulot = goulot
     ? `${nom(goulot.buildingId)} a encore ${goulot.levels} niveau${goulot.levels > 1 ? "x" : ""} à faire l'un après l'autre (${formatDuration(goulot.seconds)}) : un bâtiment ne s'améliore qu'un niveau à la fois, donc des ouvriers en plus ne raccourcissent plus le total.`
     : null;
+  /** Durée de chaque file, quand le laboratoire ou les familiers sont comptés. */
+  const files = ([["builder", "Ouvriers"], ["lab", "Laboratoire"], ["pet", "Familiers"]] as const)
+    .filter(([q]) => (main.queues[q]?.makespan ?? 0) > 0)
+    .map(([q, label]) => ({ q, label, secondes: main.queues[q]!.makespan }));
+  const ouvriers = main.queues.builder?.makespan ?? 0;
+  const texteFile = main.limitingQueue === "lab" || main.limitingQueue === "pet"
+    ? `${main.limitingQueue === "lab" ? "Le laboratoire" : "La maison des familiers"} ne fait qu'une amélioration à la fois et a encore ${formatDuration(main.queues[main.limitingQueue]!.makespan)} de travail${ouvriers > 0 ? `, contre ${formatDuration(ouvriers)} pour tes ouvriers` : ""}. C'est ${main.limitingQueue === "lab" ? "lui" : "elle"} qui fixe la date de fin : des ouvriers en plus ne la rapprochent pas.`
+    : null;
 
   return (
     <div className="resultats" aria-busy={enCours}>
@@ -71,8 +79,21 @@ export function Resultats({ session, onSettings, onVerifier }: {
                 niveaux inconnus étaient au niveau 1 et les absents à construire.
               </p>
             )}
+            {files.length > 1 && (
+              <ul className="res-files small" aria-label="Temps par file de travail">
+                {files.map((f) => (
+                  <li key={f.q} className={f.q === main.limitingQueue ? "is-limite" : undefined}>
+                    {f.label} : <strong className="tabular">{formatDuration(f.secondes)}</strong>
+                    {f.q === main.limitingQueue && <span className="visually-hidden"> (fixe la date de fin)</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
             {texteGoulot && (
               <p className="small goulot"><strong>Pourquoi plus d&apos;ouvriers ne change rien :</strong> {texteGoulot}</p>
+            )}
+            {texteFile && (
+              <p className="small goulot"><strong>Pourquoi plus d&apos;ouvriers ne change rien :</strong> {texteFile}</p>
             )}
             {!dernier && (
               <div className="res-max">
@@ -182,7 +203,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
                 ))}
               </tbody>
             </table>
-            {texteGoulot && <p className="small goulot">{texteGoulot}</p>}
+            {(texteGoulot ?? texteFile) && <p className="small goulot">{texteGoulot ?? texteFile}</p>}
           </section>
 
           {main.longestUpgrades.length > 0 && (

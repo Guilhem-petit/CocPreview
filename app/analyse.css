@@ -245,7 +245,7 @@ details.card > ul { padding-left: 40px; }
   background: var(--red); color: #fff; border: 2px solid var(--outline); font: 700 .6rem/1.3 var(--font); }
 
 /* ---------- Saisie manuelle ---------- */
-.saisie { display: grid; gap: 20px; padding-top: 8px; }
+.saisie { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 8px; }
 .saisie-head { border-color: rgba(242,182,50,.35); }
 @media (min-width: 1024px) { .saisie-head { position: sticky; top: 52px; z-index: 4; } }
 .saisie-th label { font-weight: 700; }
@@ -305,3 +305,30 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 .etapes-table td:last-child, .etapes-table th:last-child { text-align: right; }
 .etapes-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 420px) { .etapes-table { font-size: .8rem; } .etapes-table th, .etapes-table td { padding: 8px 3px; } }
+
+/* Import par tag joueur */
+.import-tag { display: grid; gap: 6px; }
+.import-tag label { font-weight: 700; }
+.import-tag-row { flex-wrap: nowrap; }
+.import-tag-row input { flex: 1 1 auto; width: 100%; min-width: 0; text-transform: uppercase; }
+.import-tag-msg { font-weight: 600; }
+.import-tag-msg.is-error { color: var(--danger, #ffb4a8); }
+.tag-rapide { border-color: rgba(242,182,50,.45); }
+
+/* Laboratoire et familiers dans la saisie */
+.saisie-labo { margin-bottom: 12px; }
+.saisie-recherches { margin-top: 14px; }
+.saisie-recherches h3 { margin-bottom: 8px; }
+.recherche-list { gap: 8px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .recherche-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .recherche-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.recherche-item { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm, 10px); background: var(--surface); }
+.recherche-item label { font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+.recherche-item select { width: auto; min-width: 96px; max-width: 50%; flex: 0 1 auto; }
+.tag-api { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px;
+  border-radius: 999px; background: rgba(242,182,50,.18); color: var(--gold); }
+
+/* Temps par file */
+.res-files { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.res-files li.is-limite strong { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }

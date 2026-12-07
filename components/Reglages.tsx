@@ -77,7 +77,7 @@ export function Reglages({ settings, onChange }: { settings: EngineSettings; onC
         <label className="check">
           <input type="checkbox" checked={settings.scope.lab && labDispo} disabled={!labDispo}
             onChange={(e) => scope({ lab: e.target.checked })} />
-          <span>Laboratoire {!labDispo && <span className="muted small">(données à venir)</span>}</span>
+          <span>Laboratoire {labDispo ? <span className="muted small">(troupes, sorts, engins, brigades)</span> : <span className="muted small">(données à venir)</span>}</span>
         </label>
         <label className="check">
           <input type="checkbox" checked={settings.scope.pets && petsDispo} disabled={!petsDispo}

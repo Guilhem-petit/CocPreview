@@ -62,7 +62,7 @@ export default function Accueil() {
   };
 
   return (
-    <Analyseur hasAi={hasRealProvider()}>
+    <Analyseur hasAi={hasRealProvider()} hasTagApi={Boolean(process.env.COC_API_TOKEN)}>
       <section className="container section" aria-labelledby="comment">
         <h2 id="comment">Comment ça marche</h2>
         <ol className="steps">

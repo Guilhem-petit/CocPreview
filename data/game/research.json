@@ -1,1 +1,7424 @@
-[]
+[
+ {
+  "id": "barbarian",
+  "nameFr": "Barbare",
+  "nameEn": "Barbarian",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000000,
+  "countByTh": {
+   "1": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 1,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 3,
+    "seconds": 0,
+    "costs": {
+     "elixir": 10000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 5,
+    "seconds": 3600,
+    "costs": {
+     "elixir": 50000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 7,
+    "seconds": 7200,
+    "costs": {
+     "elixir": 130000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 14400,
+    "costs": {
+     "elixir": 300000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 9,
+    "seconds": 28800,
+    "costs": {
+     "elixir": 800000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 10,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 1000000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 11,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1500000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 12,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 2500000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 14,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 4300000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 15,
+    "seconds": 216000,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 16,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 6000000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 18,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 18000000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 19,
+    "seconds": 1166400,
+    "costs": {
+     "elixir": 30000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "archer",
+  "nameFr": "Archères",
+  "nameEn": "Archer",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000001,
+  "countByTh": {
+   "2": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 2,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 3,
+    "seconds": 3600,
+    "costs": {
+     "elixir": 20000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 5,
+    "seconds": 7200,
+    "costs": {
+     "elixir": 80000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 7,
+    "seconds": 10800,
+    "costs": {
+     "elixir": 200000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 28800,
+    "costs": {
+     "elixir": 500000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 9,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 1000000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 10,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1500000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 11,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 2300000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 12,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 3000000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 14,
+    "seconds": 216000,
+    "costs": {
+     "elixir": 3800000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 15,
+    "seconds": 302400,
+    "costs": {
+     "elixir": 5500000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 16,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 8000000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 17,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 11000000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 18,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 19000000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 19,
+    "seconds": 1209600,
+    "costs": {
+     "elixir": 31000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "goblin",
+  "nameFr": "Gobelin",
+  "nameEn": "Goblin",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000002,
+  "countByTh": {
+   "2": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 2,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 3,
+    "seconds": 7200,
+    "costs": {
+     "elixir": 45000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 5,
+    "seconds": 10800,
+    "costs": {
+     "elixir": 100000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 7,
+    "seconds": 21600,
+    "costs": {
+     "elixir": 500000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 700000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1600000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 10,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 2200000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 12,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 3300000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 15,
+    "seconds": 302400,
+    "costs": {
+     "elixir": 5500000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 18,
+    "seconds": 734400,
+    "costs": {
+     "elixir": 15000000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 19,
+    "seconds": 907200,
+    "costs": {
+     "elixir": 22000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "giant",
+  "nameFr": "Géant",
+  "nameEn": "Giant",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000003,
+  "countByTh": {
+   "2": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 2,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 4,
+    "seconds": 7200,
+    "costs": {
+     "elixir": 40000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 6,
+    "seconds": 14400,
+    "costs": {
+     "elixir": 150000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 7,
+    "seconds": 21600,
+    "costs": {
+     "elixir": 400000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 800000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1500000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 10,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 2300000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 11,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2600000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 12,
+    "seconds": 194400,
+    "costs": {
+     "elixir": 3400000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 13,
+    "seconds": 237600,
+    "costs": {
+     "elixir": 4600000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 15,
+    "seconds": 302400,
+    "costs": {
+     "elixir": 6500000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 16,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 8000000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 17,
+    "seconds": 561600,
+    "costs": {
+     "elixir": 10500000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "elixir": 20000000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "elixir": 29500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "wall_breaker",
+  "nameFr": "Sapeur",
+  "nameEn": "Wall Breaker",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000004,
+  "countByTh": {
+   "3": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 3,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 4,
+    "seconds": 10800,
+    "costs": {
+     "elixir": 80000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 6,
+    "seconds": 14400,
+    "costs": {
+     "elixir": 200000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 7,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 450000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 57600,
+    "costs": {
+     "elixir": 1000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 10,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 2400000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 11,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 2800000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 12,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 3200000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 13,
+    "seconds": 216000,
+    "costs": {
+     "elixir": 4300000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 14,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 15,
+    "seconds": 388800,
+    "costs": {
+     "elixir": 8000000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 16,
+    "seconds": 432000,
+    "costs": {
+     "elixir": 9000000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 17,
+    "seconds": 561600,
+    "costs": {
+     "elixir": 10000000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 18,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 19000000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 19,
+    "seconds": 1080000,
+    "costs": {
+     "elixir": 29000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "balloon",
+  "nameFr": "Ballon",
+  "nameEn": "Balloon",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000005,
+  "countByTh": {
+   "4": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 4,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 4,
+    "seconds": 14400,
+    "costs": {
+     "elixir": 100000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 6,
+    "seconds": 21600,
+    "costs": {
+     "elixir": 400000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 7,
+    "seconds": 64800,
+    "costs": {
+     "elixir": 720000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1300000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 9,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 2750000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 11,
+    "seconds": 280800,
+    "costs": {
+     "elixir": 4400000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 12,
+    "seconds": 302400,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 6000000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 14,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 10000000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 16,
+    "seconds": 691200,
+    "costs": {
+     "elixir": 13000000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 17,
+    "seconds": 864000,
+    "costs": {
+     "elixir": 15500000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 18,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 22500000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 19,
+    "seconds": 1036800,
+    "costs": {
+     "elixir": 28000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "wizard",
+  "nameFr": "Sorcier",
+  "nameEn": "Wizard",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000006,
+  "countByTh": {
+   "5": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 5,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 5,
+    "seconds": 14400,
+    "costs": {
+     "elixir": 120000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 6,
+    "seconds": 18000,
+    "costs": {
+     "elixir": 300000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 7,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 600000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 64800,
+    "costs": {
+     "elixir": 1200000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 9,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 2000000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2500000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 11,
+    "seconds": 194400,
+    "costs": {
+     "elixir": 3100000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 12,
+    "seconds": 216000,
+    "costs": {
+     "elixir": 4000000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 13,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 4700000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 15,
+    "seconds": 388800,
+    "costs": {
+     "elixir": 7000000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 9000000
+    },
+    "verified": true
+   },
+   {
+    "level": 13,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 11500000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 18,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 21000000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 19,
+    "seconds": 1252800,
+    "costs": {
+     "elixir": 32000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "healer",
+  "nameFr": "Guérisseuse",
+  "nameEn": "Healer",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000007,
+  "countByTh": {
+   "6": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 6,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 7,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 450000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 8,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 900000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 9,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2500000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 11,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 4000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 5500000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 14,
+    "seconds": 561600,
+    "costs": {
+     "elixir": 9500000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 11000000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 16,
+    "seconds": 626400,
+    "costs": {
+     "elixir": 13000000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 17,
+    "seconds": 820800,
+    "costs": {
+     "elixir": 15000000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 18,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 20000000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "elixir": 29500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "dragon",
+  "nameFr": "Dragon",
+  "nameEn": "Dragon",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000008,
+  "countByTh": {
+   "7": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 7,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 7,
+    "seconds": 64800,
+    "costs": {
+     "elixir": 1000000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 8,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 2000000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 9,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 3000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 10,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 3800000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 11,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 4900000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 12,
+    "seconds": 388800,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 13,
+    "seconds": 432000,
+    "costs": {
+     "elixir": 7500000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 14,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 10500000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 15,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 12000000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 16,
+    "seconds": 691200,
+    "costs": {
+     "elixir": 13500000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 17,
+    "seconds": 734400,
+    "costs": {
+     "elixir": 15500000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 18,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 21000000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 19,
+    "seconds": 1080000,
+    "costs": {
+     "elixir": 28500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "pekka",
+  "nameFr": "P.E.K.K.A",
+  "nameEn": "P.E.K.K.A",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000009,
+  "countByTh": {
+   "8": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 8,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 8,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 600000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 8,
+    "seconds": 64800,
+    "costs": {
+     "elixir": 1300000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 2000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 10,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 2100000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2500000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 11,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 4500000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 12,
+    "seconds": 302400,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 5800000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 15,
+    "seconds": 432000,
+    "costs": {
+     "elixir": 7500000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 9500000
+    },
+    "verified": true
+   },
+   {
+    "level": 12,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 12000000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 18,
+    "seconds": 864000,
+    "costs": {
+     "elixir": 21000000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 19,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 28000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "baby_dragon",
+  "nameFr": "Bébé dragon",
+  "nameEn": "Baby Dragon",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000023,
+  "countByTh": {
+   "9": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 9,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1500000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 2000000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2800000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 11,
+    "seconds": 237600,
+    "costs": {
+     "elixir": 3700000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 4800000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 13,
+    "seconds": 302400,
+    "costs": {
+     "elixir": 5500000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 14,
+    "seconds": 475200,
+    "costs": {
+     "elixir": 8500000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 11000000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 16,
+    "seconds": 626400,
+    "costs": {
+     "elixir": 13500000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 15000000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 18,
+    "seconds": 950400,
+    "costs": {
+     "elixir": 21000000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 19,
+    "seconds": 1080000,
+    "costs": {
+     "elixir": 29000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "miner",
+  "nameFr": "Mineur",
+  "nameEn": "Miner",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000024,
+  "countByTh": {
+   "10": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 10,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 10,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1500000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2600000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 11,
+    "seconds": 194400,
+    "costs": {
+     "elixir": 3000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 11,
+    "seconds": 216000,
+    "costs": {
+     "elixir": 4000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 4800000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 13,
+    "seconds": 302400,
+    "costs": {
+     "elixir": 5500000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 14,
+    "seconds": 432000,
+    "costs": {
+     "elixir": 7000000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 15,
+    "seconds": 475200,
+    "costs": {
+     "elixir": 9000000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 16,
+    "seconds": 518400,
+    "costs": {
+     "elixir": 10500000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 17,
+    "seconds": 561600,
+    "costs": {
+     "elixir": 12000000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "elixir": 19000000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 19,
+    "seconds": 950400,
+    "costs": {
+     "elixir": 28000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "electro_dragon",
+  "nameFr": "Électro-dragon",
+  "nameEn": "Electro Dragon",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000059,
+  "countByTh": {
+   "11": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 11,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 11,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 6000000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 12,
+    "seconds": 388800,
+    "costs": {
+     "elixir": 7000000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 13,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 9000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 14,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 10500000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 15,
+    "seconds": 691200,
+    "costs": {
+     "elixir": 13000000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 16,
+    "seconds": 734400,
+    "costs": {
+     "elixir": 15000000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 17,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 18000000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 18,
+    "seconds": 1036800,
+    "costs": {
+     "elixir": 22500000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "elixir": 29500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "yeti",
+  "nameFr": "Yéti",
+  "nameEn": "Yeti",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000053,
+  "countByTh": {
+   "12": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 12,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 6000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 14,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 10000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 15,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 12000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 16,
+    "seconds": 691200,
+    "costs": {
+     "elixir": 14000000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 17,
+    "seconds": 734400,
+    "costs": {
+     "elixir": 15500000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 18,
+    "seconds": 950400,
+    "costs": {
+     "elixir": 19000000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 19,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 25000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "dragon_rider",
+  "nameFr": "Chevaucheur de dragon",
+  "nameEn": "Dragon Rider",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000065,
+  "countByTh": {
+   "13": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 13,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 13,
+    "seconds": 475200,
+    "costs": {
+     "elixir": 7000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 14,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 11000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 16,
+    "seconds": 734400,
+    "costs": {
+     "elixir": 13500000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 17,
+    "seconds": 820800,
+    "costs": {
+     "elixir": 17500000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 21000000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 19,
+    "seconds": 1080000,
+    "costs": {
+     "elixir": 28500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "electro_titan",
+  "nameFr": "Électro-titanide",
+  "nameEn": "Electro Titan",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000095,
+  "countByTh": {
+   "14": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 14,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 14,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 11500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 15,
+    "seconds": 734400,
+    "costs": {
+     "elixir": 13500000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 16,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 15500000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 18,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 18000000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 19,
+    "seconds": 1036800,
+    "costs": {
+     "elixir": 28000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "root_rider",
+  "nameFr": "Cavalière sylvestre",
+  "nameEn": "Root Rider",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000110,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 15,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 14000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 16,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 16000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 18,
+    "seconds": 1080000,
+    "costs": {
+     "elixir": 23000000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "elixir": 29000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "thrower",
+  "nameFr": "Cyclope",
+  "nameEn": "Thrower",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000132,
+  "countByTh": {
+   "16": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 16,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 16,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 15500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 17,
+    "seconds": 820800,
+    "costs": {
+     "elixir": 16000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 18,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 20500000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "elixir": 29500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "meteor_golem",
+  "nameFr": "Golem météorique",
+  "nameEn": "Meteor Golem",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe",
+  "gameId": 4000177,
+  "countByTh": {
+   "17": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 17,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 17,
+    "seconds": 864000,
+    "costs": {
+     "elixir": 20000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 18,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 22000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 19,
+    "seconds": 1080000,
+    "costs": {
+     "elixir": 28000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "minion",
+  "nameFr": "Gargouille",
+  "nameEn": "Minion",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000010,
+  "countByTh": {
+   "7": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 7,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 7,
+    "seconds": 21600,
+    "costs": {
+     "darkElixir": 1000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 8,
+    "seconds": 28800,
+    "costs": {
+     "darkElixir": 2500
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 8,
+    "seconds": 43200,
+    "costs": {
+     "darkElixir": 5000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "darkElixir": 10000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 10,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 15000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 11,
+    "seconds": 151200,
+    "costs": {
+     "darkElixir": 31500
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 12,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 47500
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 13,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 60000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 14,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 80000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 15,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 100000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 16,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 120000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 17,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 18,
+    "seconds": 734400,
+    "costs": {
+     "darkElixir": 280000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 19,
+    "seconds": 1080000,
+    "costs": {
+     "darkElixir": 430000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "hog_rider",
+  "nameFr": "Chevaucheur de cochon",
+  "nameEn": "Hog Rider",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000011,
+  "countByTh": {
+   "7": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 7,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 7,
+    "seconds": 36000,
+    "costs": {
+     "darkElixir": 2000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 8,
+    "seconds": 64800,
+    "costs": {
+     "darkElixir": 3500
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 8,
+    "seconds": 86400,
+    "costs": {
+     "darkElixir": 5000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 9,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 10000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 10,
+    "seconds": 194400,
+    "costs": {
+     "darkElixir": 18500
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 11,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 35000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 47500
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 12,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 50000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 85000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 14,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 95000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 15,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 115000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 16,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 135000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 17,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 155000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 18,
+    "seconds": 907200,
+    "costs": {
+     "darkElixir": 285000
+    },
+    "verified": false
+   },
+   {
+    "level": 16,
+    "th": 19,
+    "seconds": 1166400,
+    "costs": {
+     "darkElixir": 440000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "valkyrie",
+  "nameFr": "Valkyrie",
+  "nameEn": "Valkyrie",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000012,
+  "countByTh": {
+   "8": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 8,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 8,
+    "seconds": 28800,
+    "costs": {
+     "darkElixir": 3000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "darkElixir": 5000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 9,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 10000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 10,
+    "seconds": 151200,
+    "costs": {
+     "darkElixir": 16000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 11,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 31500
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 12,
+    "seconds": 194400,
+    "costs": {
+     "darkElixir": 55000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 13,
+    "seconds": 237600,
+    "costs": {
+     "darkElixir": 70000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 14,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 95000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 15,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 16,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 140000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 17,
+    "seconds": 820800,
+    "costs": {
+     "darkElixir": 235000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 19,
+    "seconds": 907200,
+    "costs": {
+     "darkElixir": 370000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "golem",
+  "nameFr": "Golem",
+  "nameEn": "Golem",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000013,
+  "countByTh": {
+   "8": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 8,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 8,
+    "seconds": 57600,
+    "costs": {
+     "darkElixir": 4000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 9,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 6000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 9,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 10000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 10,
+    "seconds": 194400,
+    "costs": {
+     "darkElixir": 18500
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 11,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 26500
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 11,
+    "seconds": 237600,
+    "costs": {
+     "darkElixir": 38500
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 50000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 12,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 62500
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 80000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 14,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 95000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 15,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 16,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 135000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 17,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 160000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 18,
+    "seconds": 907200,
+    "costs": {
+     "darkElixir": 295000
+    },
+    "verified": false
+   },
+   {
+    "level": 16,
+    "th": 19,
+    "seconds": 1209600,
+    "costs": {
+     "darkElixir": 455000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "witch",
+  "nameFr": "Sorcière",
+  "nameEn": "Witch",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000015,
+  "countByTh": {
+   "9": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 9,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 9,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 20000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 29000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 11,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 45000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 12,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 62500
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 15,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 125000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 175000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 18,
+    "seconds": 864000,
+    "costs": {
+     "darkElixir": 300000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 19,
+    "seconds": 1252800,
+    "costs": {
+     "darkElixir": 460000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "lava_hound",
+  "nameFr": "Molosse de lave",
+  "nameEn": "Lava Hound",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000017,
+  "countByTh": {
+   "9": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 9,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 9,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 14000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 21500
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 11,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 42500
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 12,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 50000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 13,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 80000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 190000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 18,
+    "seconds": 907200,
+    "costs": {
+     "darkElixir": 285000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 19,
+    "seconds": 950400,
+    "costs": {
+     "darkElixir": 375000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "bowler",
+  "nameFr": "Bouliste",
+  "nameEn": "Bowler",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000022,
+  "countByTh": {
+   "10": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 10,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 32500
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 11,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 44000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 62500
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 13,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 75000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 14,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 100000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 145000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 175000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 17,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 205000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 18,
+    "seconds": 777600,
+    "costs": {
+     "darkElixir": 245000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 19,
+    "seconds": 993600,
+    "costs": {
+     "darkElixir": 385000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "ice_golem",
+  "nameFr": "Golem de glace",
+  "nameEn": "Ice Golem",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000058,
+  "countByTh": {
+   "11": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 11,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 11,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 27500
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 11,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 42500
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 50000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 12,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 55000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 14,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 100000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 130000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 170000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 17,
+    "seconds": 734400,
+    "costs": {
+     "darkElixir": 225000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "headhunter",
+  "nameFr": "Chasseuse de tête",
+  "nameEn": "Headhunter",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000082,
+  "countByTh": {
+   "12": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 12,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 12,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 45000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 13,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 90000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 18,
+    "seconds": 864000,
+    "costs": {
+     "darkElixir": 275000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 19,
+    "seconds": 1080000,
+    "costs": {
+     "darkElixir": 425000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "apprentice_warden",
+  "nameFr": "Apprenti gardien",
+  "nameEn": "Apprentice Warden",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000097,
+  "countByTh": {
+   "13": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 13,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 13,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 75000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 14,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 125000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 15,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "druid",
+  "nameFr": "Druide",
+  "nameEn": "Druid",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000123,
+  "countByTh": {
+   "14": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 14,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 14,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 15,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 130000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 16,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 17,
+    "seconds": 734400,
+    "costs": {
+     "darkElixir": 215000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 1080000,
+    "costs": {
+     "darkElixir": 340000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "darkElixir": 415000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "furnace",
+  "nameFr": "Fournaise",
+  "nameEn": "Furnace",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000150,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 15,
+    "seconds": 734400,
+    "costs": {
+     "darkElixir": 175000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 16,
+    "seconds": 777600,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 17,
+    "seconds": 993600,
+    "costs": {
+     "darkElixir": 265000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "ruin_witch",
+  "nameFr": "Sorcière des ruines",
+  "nameEn": "Ruin Witch",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "troupe_noire",
+  "gameId": 4000109,
+  "countByTh": {
+   "16": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 16,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 16,
+    "seconds": 950400,
+    "costs": {
+     "darkElixir": 220000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 17,
+    "seconds": 1036800,
+    "costs": {
+     "darkElixir": 300000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 18,
+    "seconds": 1123200,
+    "costs": {
+     "darkElixir": 355000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 19,
+    "seconds": 1166400,
+    "costs": {
+     "darkElixir": 435000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "lightning_spell",
+  "nameFr": "Sort de foudre",
+  "nameEn": "Lightning Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000000,
+  "countByTh": {
+   "5": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 5,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 5,
+    "seconds": 7200,
+    "costs": {
+     "elixir": 50000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 5,
+    "seconds": 14400,
+    "costs": {
+     "elixir": 100000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 5,
+    "seconds": 21600,
+    "costs": {
+     "elixir": 200000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 600000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 9,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 1500000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 10,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 2500000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 11,
+    "seconds": 302400,
+    "costs": {
+     "elixir": 4200000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 12,
+    "seconds": 432000,
+    "costs": {
+     "elixir": 6300000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 15,
+    "seconds": 475200,
+    "costs": {
+     "elixir": 9000000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 13500000
+    },
+    "verified": true
+   },
+   {
+    "level": 12,
+    "th": 17,
+    "seconds": 799200,
+    "costs": {
+     "elixir": 17000000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 18,
+    "seconds": 950400,
+    "costs": {
+     "elixir": 20000000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 19,
+    "seconds": 1296000,
+    "costs": {
+     "elixir": 31000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "healing_spell",
+  "nameFr": "Sort de guérison",
+  "nameEn": "Healing Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000001,
+  "countByTh": {
+   "6": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 6,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 6,
+    "seconds": 10800,
+    "costs": {
+     "elixir": 75000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 6,
+    "seconds": 21600,
+    "costs": {
+     "elixir": 150000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 7,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 300000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 900000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 9,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 1800000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 10,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 3000000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 13,
+    "seconds": 432000,
+    "costs": {
+     "elixir": 6000000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 15,
+    "seconds": 496800,
+    "costs": {
+     "elixir": 10500000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 14000000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 17,
+    "seconds": 756000,
+    "costs": {
+     "elixir": 16000000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 18,
+    "seconds": 907200,
+    "costs": {
+     "elixir": 19500000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 19,
+    "seconds": 1252800,
+    "costs": {
+     "elixir": 29500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "rage_spell",
+  "nameFr": "Sort de rage",
+  "nameEn": "Rage Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000002,
+  "countByTh": {
+   "7": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 7,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 7,
+    "seconds": 21600,
+    "costs": {
+     "elixir": 400000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 7,
+    "seconds": 43200,
+    "costs": {
+     "elixir": 800000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 7,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 8,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 12,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 18,
+    "seconds": 1101600,
+    "costs": {
+     "elixir": 24000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "jump_spell",
+  "nameFr": "Sort de saut",
+  "nameEn": "Jump Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000003,
+  "countByTh": {
+   "9": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 9,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2000000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 15,
+    "seconds": 388800,
+    "costs": {
+     "elixir": 7500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "freeze_spell",
+  "nameFr": "Sort de gel",
+  "nameEn": "Freeze Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000005,
+  "countByTh": {
+   "9": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 9,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1200000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 129600,
+    "costs": {
+     "elixir": 1700000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 3000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 10,
+    "seconds": 216000,
+    "costs": {
+     "elixir": 4200000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 11,
+    "seconds": 302400,
+    "costs": {
+     "elixir": 6000000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 12,
+    "seconds": 432000,
+    "costs": {
+     "elixir": 7000000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 18,
+    "seconds": 1015200,
+    "costs": {
+     "elixir": 21500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "clone_spell",
+  "nameFr": "Sort de clonage",
+  "nameEn": "Clone Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000016,
+  "countByTh": {
+   "10": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 10,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 10,
+    "seconds": 86400,
+    "costs": {
+     "elixir": 1500000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2500000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 11,
+    "seconds": 194400,
+    "costs": {
+     "elixir": 3000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 11,
+    "seconds": 216000,
+    "costs": {
+     "elixir": 4000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 14,
+    "seconds": 388800,
+    "costs": {
+     "elixir": 7000000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 9000000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 18,
+    "seconds": 972000,
+    "costs": {
+     "elixir": 21000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "invisibility_spell",
+  "nameFr": "Sort d'invisibilité",
+  "nameEn": "Invisibility Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000035,
+  "countByTh": {
+   "11": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 11,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 11,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 12,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 6000000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 13,
+    "seconds": 432000,
+    "costs": {
+     "elixir": 7000000
+    },
+    "verified": true
+   }
+  ]
+ },
+ {
+  "id": "recall_spell",
+  "nameFr": "Sort de rappel",
+  "nameEn": "Recall Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000053,
+  "countByTh": {
+   "13": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 13,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 13,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 7500000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 14,
+    "seconds": 626400,
+    "costs": {
+     "elixir": 8000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 15,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 9000000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 16,
+    "seconds": 691200,
+    "costs": {
+     "elixir": 13000000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 17,
+    "seconds": 799200,
+    "costs": {
+     "elixir": 17000000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 18,
+    "seconds": 950400,
+    "costs": {
+     "elixir": 19500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "revive_spell",
+  "nameFr": "Sort de résurrection",
+  "nameEn": "Revive Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000098,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 18000000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "elixir": 18500000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 17,
+    "seconds": 907200,
+    "costs": {
+     "elixir": 19000000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 18,
+    "seconds": 1101600,
+    "costs": {
+     "elixir": 24000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "totem_spell",
+  "nameFr": "Sort de totem",
+  "nameEn": "Totem Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000120,
+  "countByTh": {
+   "16": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 16,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 16,
+    "seconds": 820800,
+    "costs": {
+     "elixir": 18500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 17,
+    "seconds": 1036800,
+    "costs": {
+     "elixir": 19000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 18,
+    "seconds": 1058400,
+    "costs": {
+     "elixir": 22000000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 19,
+    "seconds": 1296000,
+    "costs": {
+     "elixir": 31000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "heroic_spell",
+  "nameFr": "Sort héroïque",
+  "nameEn": "Heroic Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort",
+  "gameId": 26000153,
+  "countByTh": {
+   "17": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 17,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 17,
+    "seconds": 1123200,
+    "costs": {
+     "elixir": 21000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 18,
+    "seconds": 1209600,
+    "costs": {
+     "elixir": 25500000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 19,
+    "seconds": 1339200,
+    "costs": {
+     "elixir": 32000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "poison_spell",
+  "nameFr": "Sort d'empoisonnement",
+  "nameEn": "Poison Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort_noir",
+  "gameId": 26000009,
+  "countByTh": {
+   "8": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 8,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 8,
+    "seconds": 21600,
+    "costs": {
+     "darkElixir": 5000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 9,
+    "seconds": 64800,
+    "costs": {
+     "darkElixir": 10000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 21500
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 11,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 35000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 12,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 55000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 13,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 77500
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 14,
+    "seconds": 496800,
+    "costs": {
+     "darkElixir": 100000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 135000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 16,
+    "seconds": 626400,
+    "costs": {
+     "darkElixir": 175000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 17,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 18,
+    "seconds": 864000,
+    "costs": {
+     "darkElixir": 280000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 19,
+    "seconds": 1166400,
+    "costs": {
+     "darkElixir": 425000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "earthquake_spell",
+  "nameFr": "Sort sismique",
+  "nameEn": "Earthquake Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort_noir",
+  "gameId": 26000010,
+  "countByTh": {
+   "8": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 8,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 8,
+    "seconds": 43200,
+    "costs": {
+     "darkElixir": 6000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "darkElixir": 12000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 10,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 25500
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 11,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 42000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 14,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 16,
+    "seconds": 734400,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 18,
+    "seconds": 1036800,
+    "costs": {
+     "darkElixir": 305000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "haste_spell",
+  "nameFr": "Sort de précipitation",
+  "nameEn": "Haste Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort_noir",
+  "gameId": 26000011,
+  "countByTh": {
+   "9": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 9,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 9,
+    "seconds": 86400,
+    "costs": {
+     "darkElixir": 8000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 17000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 10,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 30000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 11,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 38500
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 165000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 18,
+    "seconds": 799200,
+    "costs": {
+     "darkElixir": 255000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "darkElixir": 415000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "skeleton_spell",
+  "nameFr": "Sort squelettique",
+  "nameEn": "Skeleton Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort_noir",
+  "gameId": 26000017,
+  "countByTh": {
+   "9": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 9,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 10,
+    "seconds": 43200,
+    "costs": {
+     "darkElixir": 11000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 86400,
+    "costs": {
+     "darkElixir": 17000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 11,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 25000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 12,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 40000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 50000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 75000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 15,
+    "seconds": 453600,
+    "costs": {
+     "darkElixir": 120000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "bat_spell",
+  "nameFr": "Sort de chauves-souris",
+  "nameEn": "Bat Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort_noir",
+  "gameId": 26000028,
+  "countByTh": {
+   "10": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 10,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 10,
+    "seconds": 64800,
+    "costs": {
+     "darkElixir": 13000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 10,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 25500
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 11,
+    "seconds": 194400,
+    "costs": {
+     "darkElixir": 35000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 12,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 47500
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 140000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 17,
+    "seconds": 626400,
+    "costs": {
+     "darkElixir": 190000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 18,
+    "seconds": 799200,
+    "costs": {
+     "darkElixir": 245000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "darkElixir": 415000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "overgrowth_spell",
+  "nameFr": "Sort de floraison",
+  "nameEn": "Overgrowth Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort_noir",
+  "gameId": 26000070,
+  "countByTh": {
+   "12": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 12,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 12,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 62500
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 14,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 16,
+    "seconds": 777600,
+    "costs": {
+     "darkElixir": 175000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 18,
+    "seconds": 972000,
+    "costs": {
+     "darkElixir": 295000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "ice_block_spell",
+  "nameFr": "Sort bloc de glace",
+  "nameEn": "Ice Block Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort_noir",
+  "gameId": 26000109,
+  "countByTh": {
+   "14": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 14,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 14,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 120000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 15,
+    "seconds": 842400,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 16,
+    "seconds": 864000,
+    "costs": {
+     "darkElixir": 230000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 17,
+    "seconds": 907200,
+    "costs": {
+     "darkElixir": 250000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 950400,
+    "costs": {
+     "darkElixir": 290000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "angry_spell",
+  "nameFr": "Sort de colère",
+  "nameEn": "Angry Spell",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "sort_noir",
+  "gameId": 26000123,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 16,
+    "seconds": 777600,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 17,
+    "seconds": 1036800,
+    "costs": {
+     "darkElixir": 250000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 18,
+    "seconds": 1123200,
+    "costs": {
+     "darkElixir": 350000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "wall_wrecker",
+  "nameFr": "Démolisseur",
+  "nameEn": "Wall Wrecker",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "engin",
+  "gameId": 4000051,
+  "countByTh": {
+   "12": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 12,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 12,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2500000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 3500000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 13,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 6500000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 15,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 10000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 864000,
+    "costs": {
+     "elixir": 17500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "battle_blimp",
+  "nameFr": "Dirigeable de combat",
+  "nameEn": "Battle Blimp",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "engin",
+  "gameId": 4000052,
+  "countByTh": {
+   "12": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 12,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 12,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2500000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 3500000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 13,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 6500000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 15,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 10000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 907200,
+    "costs": {
+     "elixir": 18500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "stone_slammer",
+  "nameFr": "Broyeur de pierres",
+  "nameEn": "Stone Slammer",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "engin",
+  "gameId": 4000062,
+  "countByTh": {
+   "12": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 12,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 12,
+    "seconds": 172800,
+    "costs": {
+     "elixir": 2500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 12,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 3500000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 13,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 6500000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 15,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 10000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 950400,
+    "costs": {
+     "elixir": 19500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "siege_barracks",
+  "nameFr": "Caserne de siège",
+  "nameEn": "Siege Barracks",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "engin",
+  "gameId": 4000075,
+  "countByTh": {
+   "13": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 13,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 13,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 3500000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 5000000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 13,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 8000000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 16,
+    "seconds": 734400,
+    "costs": {
+     "elixir": 14500000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 993600,
+    "costs": {
+     "elixir": 20500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "log_launcher",
+  "nameFr": "Lance-bûches",
+  "nameEn": "Log Launcher",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "engin",
+  "gameId": 4000087,
+  "countByTh": {
+   "13": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 13,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 13,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 3200000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 13,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 4500000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 13,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 7500000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 16,
+    "seconds": 734400,
+    "costs": {
+     "elixir": 14500000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 1036800,
+    "costs": {
+     "elixir": 21500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "flame_flinger",
+  "nameFr": "Catapulte d'esprits",
+  "nameEn": "Flame Flinger",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "engin",
+  "gameId": 4000091,
+  "countByTh": {
+   "14": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 14,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 14,
+    "seconds": 259200,
+    "costs": {
+     "elixir": 5500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 14,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 8000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 14,
+    "seconds": 604800,
+    "costs": {
+     "elixir": 10000000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 16,
+    "seconds": 734400,
+    "costs": {
+     "elixir": 14500000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 19,
+    "seconds": 1296000,
+    "costs": {
+     "elixir": 31000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "battle_drill",
+  "nameFr": "Foreuse de combat",
+  "nameEn": "Battle Drill",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "engin",
+  "gameId": 4000092,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 15,
+    "seconds": 345600,
+    "costs": {
+     "elixir": 6000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 15,
+    "seconds": 432000,
+    "costs": {
+     "elixir": 8500000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 15,
+    "seconds": 691200,
+    "costs": {
+     "elixir": 10000000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 17,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 17000000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 1123200,
+    "costs": {
+     "elixir": 24500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "troop_launcher",
+  "nameFr": "Lance-troupes",
+  "nameEn": "Troop Launcher",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "engin",
+  "gameId": 4000135,
+  "countByTh": {
+   "16": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 16,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 16,
+    "seconds": 518400,
+    "costs": {
+     "elixir": 8500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 16,
+    "seconds": 691200,
+    "costs": {
+     "elixir": 10000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 17,
+    "seconds": 777600,
+    "costs": {
+     "elixir": 17000000
+    },
+    "verified": true
+   }
+  ]
+ },
+ {
+  "id": "sky_wagon",
+  "nameFr": "Fourgon céleste",
+  "nameEn": "Sky Wagon",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "engin",
+  "gameId": 4000188,
+  "countByTh": {
+   "17": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 17,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 17,
+    "seconds": 864000,
+    "costs": {
+     "elixir": 22000000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 18,
+    "seconds": 1123200,
+    "costs": {
+     "elixir": 25000000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 18,
+    "seconds": 1166400,
+    "costs": {
+     "elixir": 28000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "barch_squad",
+  "nameFr": "Brigade Barbares et archères",
+  "nameEn": "Barch Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000195,
+  "countByTh": {
+   "8": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 8,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 950400,
+    "costs": {
+     "elixir": 23500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1339200,
+    "costs": {
+     "elixir": 32500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "giant_wizard_squad",
+  "nameFr": "Brigade Géants et sorciers",
+  "nameEn": "Giant Wizard Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000196,
+  "countByTh": {
+   "9": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 9,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 1036800,
+    "costs": {
+     "elixir": 25000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1382400,
+    "costs": {
+     "elixir": 32500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "wall_breaker_squad",
+  "nameFr": "Brigade Sapeurs",
+  "nameEn": "Wall Breaker Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000197,
+  "countByTh": {
+   "10": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 10,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 907200,
+    "costs": {
+     "elixir": 23000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1209600,
+    "costs": {
+     "elixir": 30500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "minion_squad",
+  "nameFr": "Brigade Gargouilles",
+  "nameEn": "Minion Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000198,
+  "countByTh": {
+   "11": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 11,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 993600,
+    "costs": {
+     "darkElixir": 370000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1209600,
+    "costs": {
+     "darkElixir": 465000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "balloon_squad",
+  "nameFr": "Brigade Ballons",
+  "nameEn": "Balloon Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000199,
+  "countByTh": {
+   "12": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 12,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 1166400,
+    "costs": {
+     "elixir": 28500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1339200,
+    "costs": {
+     "elixir": 32000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "golem_witch_squad",
+  "nameFr": "Brigade Golems et sorcières",
+  "nameEn": "Golem Witch Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000200,
+  "countByTh": {
+   "13": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 13,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "darkElixir": 420000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1382400,
+    "costs": {
+     "darkElixir": 500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "hog_rider_squad",
+  "nameFr": "Brigade Chevaucheurs de cochon",
+  "nameEn": "Hog Rider Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000201,
+  "countByTh": {
+   "14": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 14,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 1080000,
+    "costs": {
+     "darkElixir": 415000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1296000,
+    "costs": {
+     "darkElixir": 480000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "miner_squad",
+  "nameFr": "Brigade Mineurs",
+  "nameEn": "Miner Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000202,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 864000,
+    "costs": {
+     "elixir": 21000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1166400,
+    "costs": {
+     "elixir": 30500000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "healer_squad",
+  "nameFr": "Brigade Guérisseuses",
+  "nameEn": "Healer Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000203,
+  "countByTh": {
+   "16": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 16,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 1188000,
+    "costs": {
+     "elixir": 29000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1360800,
+    "costs": {
+     "elixir": 32000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "pekka_titan_squad",
+  "nameFr": "Brigade P.E.K.K.A titanide",
+  "nameEn": "P.E.K.K.A Titan Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000204,
+  "countByTh": {
+   "17": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 17,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 1144800,
+    "costs": {
+     "elixir": 28000000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1317600,
+    "costs": {
+     "elixir": 32000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "dragons_squad",
+  "nameFr": "Brigade Dragons",
+  "nameEn": "Dragons Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000205,
+  "countByTh": {
+   "18": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 18,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 1209600,
+    "costs": {
+     "elixir": 29500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1382400,
+    "costs": {
+     "elixir": 32000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "baby_dragon_squad",
+  "nameFr": "Brigade Bébés dragons",
+  "nameEn": "Baby Dragon Squad",
+  "category": "recherche",
+  "queue": "lab",
+  "group": "brigade",
+  "gameId": 4000206,
+  "countByTh": {
+   "19": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 19,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 19,
+    "seconds": 1123200,
+    "costs": {
+     "elixir": 27500000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 19,
+    "seconds": 1296000,
+    "costs": {
+     "elixir": 32000000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "lassi",
+  "nameFr": "L.A.S.S.I",
+  "nameEn": "L.A.S.S.I",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000000,
+  "countByTh": {
+   "14": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 14,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 14,
+    "seconds": 86400,
+    "costs": {
+     "darkElixir": 20000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 14,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 30000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 14,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 40000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 14,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 50000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 14,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 60000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 14,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 70000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 14,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 80000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 14,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 90000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 14,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 100000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 15,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": true
+   },
+   {
+    "level": 12,
+    "th": 15,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 120000
+    },
+    "verified": true
+   },
+   {
+    "level": 13,
+    "th": 15,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 130000
+    },
+    "verified": true
+   },
+   {
+    "level": 14,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 140000
+    },
+    "verified": true
+   },
+   {
+    "level": 15,
+    "th": 15,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": true
+   }
+  ]
+ },
+ {
+  "id": "mighty_yak",
+  "nameFr": "Yak robuste",
+  "nameEn": "Mighty Yak",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000001,
+  "countByTh": {
+   "14": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 14,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 14,
+    "seconds": 86400,
+    "costs": {
+     "darkElixir": 40000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 14,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 50000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 14,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 60000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 14,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 70000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 14,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 80000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 14,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 90000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 14,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 100000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 14,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 14,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 120000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 15,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 130000
+    },
+    "verified": true
+   },
+   {
+    "level": 12,
+    "th": 15,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 140000
+    },
+    "verified": true
+   },
+   {
+    "level": 13,
+    "th": 15,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": true
+   },
+   {
+    "level": 14,
+    "th": 15,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 160000
+    },
+    "verified": true
+   },
+   {
+    "level": 15,
+    "th": 15,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 170000
+    },
+    "verified": true
+   }
+  ]
+ },
+ {
+  "id": "electro_owl",
+  "nameFr": "Électro-chouette",
+  "nameEn": "Electro Owl",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000002,
+  "countByTh": {
+   "14": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 14,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 14,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 30000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 14,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 45000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 14,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 60000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 14,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 75000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 14,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 90000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 14,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 105000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 14,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 120000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 14,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 135000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 14,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 165000
+    },
+    "verified": true
+   },
+   {
+    "level": 12,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 180000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 195000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 210000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 225000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "unicorn",
+  "nameFr": "Licorne",
+  "nameEn": "Unicorn",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000003,
+  "countByTh": {
+   "14": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 14,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 14,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 50000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 14,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 65000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 14,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 80000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 14,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 95000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 14,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 14,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 125000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 14,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 140000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 14,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 155000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 14,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 170000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 17,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": true
+   },
+   {
+    "level": 12,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 230000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 260000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 290000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 320000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "phoenix",
+  "nameFr": "Phénix",
+  "nameEn": "Phoenix",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000004,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 15,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 80000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 15,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 95000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 15,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 15,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 125000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 15,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 140000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 15,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 155000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 15,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 170000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 15,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 180000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 15,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 190000
+    },
+    "verified": true
+   }
+  ]
+ },
+ {
+  "id": "poison_lizard",
+  "nameFr": "Lézard létal",
+  "nameEn": "Poison Lizard",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000007,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 15,
+    "seconds": 86400,
+    "costs": {
+     "darkElixir": 60000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 15,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 75000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 15,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 90000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 15,
+    "seconds": 216000,
+    "costs": {
+     "darkElixir": 100000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 15,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 110000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 15,
+    "seconds": 302400,
+    "costs": {
+     "darkElixir": 120000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 15,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 130000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 15,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 140000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 15,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 17,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 180000
+    },
+    "verified": true
+   },
+   {
+    "level": 12,
+    "th": 17,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": true
+   },
+   {
+    "level": 13,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 220000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 240000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 260000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "diggy",
+  "nameFr": "Pablo",
+  "nameEn": "Diggy",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000008,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 15,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 90000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 15,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 105000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 15,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 120000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 15,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 130000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 15,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 140000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 15,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 15,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 160000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 15,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 170000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 15,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 180000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 18,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 220000
+    },
+    "verified": true
+   },
+   {
+    "level": 12,
+    "th": 18,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 250000
+    },
+    "verified": true
+   },
+   {
+    "level": 13,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 280000
+    },
+    "verified": true
+   },
+   {
+    "level": 14,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 310000
+    },
+    "verified": true
+   },
+   {
+    "level": 15,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 350000
+    },
+    "verified": true
+   }
+  ]
+ },
+ {
+  "id": "frosty",
+  "nameFr": "Flocon",
+  "nameEn": "Frosty",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000009,
+  "countByTh": {
+   "15": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 15,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 15,
+    "seconds": 129600,
+    "costs": {
+     "darkElixir": 70000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 15,
+    "seconds": 172800,
+    "costs": {
+     "darkElixir": 85000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 15,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 100000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 15,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 115000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 15,
+    "seconds": 388800,
+    "costs": {
+     "darkElixir": 130000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 15,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 145000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 15,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 160000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 15,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 170000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 15,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 180000
+    },
+    "verified": true
+   },
+   {
+    "level": 11,
+    "th": 17,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": true
+   },
+   {
+    "level": 12,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 230000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 260000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 290000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 320000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "spirit_fox",
+  "nameFr": "Renard spirituel",
+  "nameEn": "Spirit Fox",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000010,
+  "countByTh": {
+   "16": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 16,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 16,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 16,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 160000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 16,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 170000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 16,
+    "seconds": 475200,
+    "costs": {
+     "darkElixir": 180000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 16,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 190000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 16,
+    "seconds": 561600,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 210000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 220000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 230000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "angry_jelly",
+  "nameFr": "Méduse colérique",
+  "nameEn": "Angry Jelly",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000011,
+  "countByTh": {
+   "16": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 16,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 16,
+    "seconds": 259200,
+    "costs": {
+     "darkElixir": 150000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 16,
+    "seconds": 345600,
+    "costs": {
+     "darkElixir": 160000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 16,
+    "seconds": 432000,
+    "costs": {
+     "darkElixir": 170000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 16,
+    "seconds": 518400,
+    "costs": {
+     "darkElixir": 180000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 190000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 16,
+    "seconds": 604800,
+    "costs": {
+     "darkElixir": 210000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 220000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 16,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 230000
+    },
+    "verified": false
+   },
+   {
+    "level": 11,
+    "th": 18,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 260000
+    },
+    "verified": false
+   },
+   {
+    "level": 12,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 290000
+    },
+    "verified": false
+   },
+   {
+    "level": 13,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 320000
+    },
+    "verified": false
+   },
+   {
+    "level": 14,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 350000
+    },
+    "verified": false
+   },
+   {
+    "level": 15,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 380000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "sneezy",
+  "nameFr": "Atchoum",
+  "nameEn": "Sneezy",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000016,
+  "countByTh": {
+   "17": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 17,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 200000
+    },
+    "verified": false
+   },
+   {
+    "level": 3,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 220000
+    },
+    "verified": false
+   },
+   {
+    "level": 4,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 240000
+    },
+    "verified": false
+   },
+   {
+    "level": 5,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 260000
+    },
+    "verified": false
+   },
+   {
+    "level": 6,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 280000
+    },
+    "verified": false
+   },
+   {
+    "level": 7,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 300000
+    },
+    "verified": false
+   },
+   {
+    "level": 8,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 320000
+    },
+    "verified": false
+   },
+   {
+    "level": 9,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 340000
+    },
+    "verified": false
+   },
+   {
+    "level": 10,
+    "th": 17,
+    "seconds": 648000,
+    "costs": {
+     "darkElixir": 360000
+    },
+    "verified": false
+   }
+  ]
+ },
+ {
+  "id": "greedy_raven",
+  "nameFr": "Corbutin",
+  "nameEn": "Greedy Raven",
+  "category": "familier",
+  "queue": "pet",
+  "group": "familier",
+  "gameId": 73000017,
+  "countByTh": {
+   "18": 1
+  },
+  "levels": [
+   {
+    "level": 1,
+    "th": 18,
+    "seconds": 0,
+    "verified": true
+   },
+   {
+    "level": 2,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 260000
+    },
+    "verified": true
+   },
+   {
+    "level": 3,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 280000
+    },
+    "verified": true
+   },
+   {
+    "level": 4,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 300000
+    },
+    "verified": true
+   },
+   {
+    "level": 5,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 320000
+    },
+    "verified": true
+   },
+   {
+    "level": 6,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 340000
+    },
+    "verified": true
+   },
+   {
+    "level": 7,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 360000
+    },
+    "verified": true
+   },
+   {
+    "level": 8,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 380000
+    },
+    "verified": true
+   },
+   {
+    "level": 9,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 400000
+    },
+    "verified": true
+   },
+   {
+    "level": 10,
+    "th": 18,
+    "seconds": 691200,
+    "costs": {
+     "darkElixir": 420000
+    },
+    "verified": true
+   }
+  ]
+ }
+]

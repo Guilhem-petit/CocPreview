@@ -37,6 +37,8 @@ export interface BuildingData {
   /** Nombre d'exemplaires constructibles à chaque HDV (clé = niveau d'HDV). */
   countByTh: Record<string, number>;
   levels: LevelData[];
+  /** Recherches seulement : groupe d'affichage (troupe, troupe_noire, sort, sort_noir, engin, brigade, familier). */
+  group?: string;
 }
 
 export interface GameMeta {

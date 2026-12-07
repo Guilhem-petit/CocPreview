@@ -1,51 +1,39 @@
 /**
- * GET /api/joueur?tag=%23ABC123 — informations publiques d'un joueur via l'API officielle
- * Clash of Clans (developer.clashofclans.com) : niveau d'HDV, niveaux des héros.
+ * GET /api/joueur?tag=%23ABC123 — profil public d'un joueur via l'API officielle Clash of Clans
+ * (developer.clashofclans.com) : HDV, héros, troupes, sorts, engins de siège, brigades, familiers.
  *
- * Nécessite COC_API_TOKEN côté serveur (le jeton est lié à l'adresse IP du serveur).
+ * Nécessite COC_API_TOKEN côté serveur. Le jeton officiel est lié aux adresses IP déclarées ;
+ * sur un hébergement à IP variable, COC_API_BASE peut pointer vers un relais à IP fixe.
  * Sans jeton, la route répond 503 et l'interface continue sans ces informations.
- * L'API officielle ne donne pas le niveau des bâtiments : la capture reste nécessaire.
+ * L'API officielle ne donne pas le niveau des bâtiments : la capture ou la saisie restent nécessaires.
  */
 import { NextResponse } from "next/server";
 import { GAME_DATA } from "@/lib/game-data";
+import { normaliserTag, profilDepuisApi } from "@/lib/profil";
+import { erreur, ipDe, tropDEssais } from "@/lib/compte/http";
 
-/** Correspondance entre noms de héros de l'API officielle et identifiants de la base. */
-const HEROS: Record<string, string> = {
-  "Barbarian King": "barbarian_king",
-  "Archer Queen": "archer_queen",
-  "Grand Warden": "grand_warden",
-  "Royal Champion": "royal_champion",
-  "Minion Prince": "minion_prince",
-  "Dragon Duke": "dragon_duke",
-};
-
-const TAG = /^#?[0289PYLQGRJCUV]{3,12}$/i;
+const BASE = (process.env.COC_API_BASE || "https://api.clashofclans.com/v1").replace(/\/$/, "");
 
 export async function GET(req: Request) {
   const token = process.env.COC_API_TOKEN;
-  if (!token) return NextResponse.json({ error: "Lecture par tag indisponible sur ce serveur." }, { status: 503 });
+  if (!token) return erreur("La lecture par tag joueur n'est pas disponible sur ce serveur : saisis tes niveaux à la main.", 503);
+  if (tropDEssais(`joueur:${ipDe(req)}`, 30, 60_000)) return erreur("Trop de lectures d'affilée : réessaie dans une minute.", 429);
 
-  const tag = new URL(req.url).searchParams.get("tag")?.trim().toUpperCase() ?? "";
-  if (!TAG.test(tag)) return NextResponse.json({ error: "Tag joueur invalide (ex. #2PP8Y0LQ)." }, { status: 400 });
-  const normalise = tag.startsWith("#") ? tag : `#${tag}`;
+  const tag = normaliserTag(new URL(req.url).searchParams.get("tag") ?? "");
+  if (!tag) return erreur("Tag joueur invalide. Il se trouve sous ton nom dans ton profil (ex. #2PP8Y0LQ).", 400);
 
-  const res = await fetch(`https://api.clashofclans.com/v1/players/${encodeURIComponent(normalise)}`, {
-    headers: { Authorization: `Bearer ${token}` },
+  const res = await fetch(`${BASE}/players/${encodeURIComponent(tag)}`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
     cache: "no-store",
+    signal: AbortSignal.timeout(8000),
   }).catch(() => null);
-  if (!res) return NextResponse.json({ error: "API officielle injoignable." }, { status: 502 });
-  if (res.status === 404) return NextResponse.json({ error: "Aucun joueur avec ce tag." }, { status: 404 });
-  if (!res.ok) return NextResponse.json({ error: `API officielle indisponible (${res.status}).` }, { status: 502 });
+  if (!res) return erreur("L'API de Clash of Clans ne répond pas. Réessaie dans un instant.", 502);
+  if (res.status === 404) return erreur("Aucun joueur avec ce tag. Vérifie-le dans ton profil.", 404);
+  if (res.status === 403) return erreur("L'API de Clash of Clans refuse l'accès à ce serveur (clé ou adresse IP non autorisée).", 502);
+  if (res.status === 503) return erreur("L'API de Clash of Clans est en maintenance. Réessaie plus tard.", 502);
+  if (!res.ok) return erreur(`L'API de Clash of Clans est indisponible (${res.status}).`, 502);
 
-  const p = (await res.json()) as {
-    name?: string;
-    townHallLevel?: number;
-    heroes?: { name: string; level: number; village: string }[];
-  };
-  const connus = new Set(GAME_DATA.buildings.map((b) => b.id));
-  const heroes = (p.heroes ?? [])
-    .filter((h) => h.village === "home" && HEROS[h.name] && connus.has(HEROS[h.name]!))
-    .map((h) => ({ buildingId: HEROS[h.name]!, level: h.level }));
-
-  return NextResponse.json({ name: p.name ?? null, townHall: p.townHallLevel ?? null, heroes });
+  const brut = await res.json().catch(() => null);
+  if (!brut) return erreur("Réponse illisible de l'API de Clash of Clans.", 502);
+  return NextResponse.json(profilDepuisApi(GAME_DATA, tag, brut), { headers: { "Cache-Control": "no-store" } });
 }

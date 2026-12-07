@@ -35,3 +35,14 @@ export const CATEGORY_LABEL: Record<string, string> = {
   recherche: "Laboratoire",
   familier: "Familiers",
 };
+
+/** Groupes des recherches (research.json), dans l'ordre d'affichage. */
+export const GROUPE_LABEL: Record<string, string> = {
+  troupe: "Troupes",
+  troupe_noire: "Troupes noires",
+  sort: "Sorts",
+  sort_noir: "Sorts noirs",
+  engin: "Engins de siège",
+  brigade: "Brigades",
+  familier: "Familiers",
+};

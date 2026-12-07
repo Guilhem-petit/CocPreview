@@ -35,6 +35,8 @@ export interface Session {
   townHallConfirmed: boolean;
   items: ItemState[];
   settings: EngineSettings;
+  /** Tag joueur lu via l'API officielle (pour actualiser le profil plus tard). */
+  tag?: string;
 }
 
 const CLE_TRAVAIL = "clash-progress:session";

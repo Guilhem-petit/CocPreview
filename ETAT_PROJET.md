@@ -1,13 +1,12 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: temps jusqu'à l'HDV 19 et explication du goulot des ouvriers** —
-deux temps affichés (maxer l'HDV actuel, tout maxer jusqu'à l'HDV 19, avec le détail HDV par
-HDV) ; quand ajouter un ouvrier ne change rien, le site nomme le bâtiment qui bloque ;
-48 tests, QA 116/116.
+**Dernier commit : feat: import par tag joueur, laboratoire et familiers** — avec son tag, le
+joueur retrouve HDV, héros, troupes, sorts, engins, brigades et familiers en un clic (API
+officielle) ; le laboratoire et les familiers entrent dans le calcul ; 57 tests, QA 141/141.
 
-Avancement global : 80 %
-`[████████████████░░░░]` 80 % (saisie gratuite et comptes complets, IA à essayer avec une clé ;
+Avancement global : 84 %
+`[█████████████████░░░]` 84 % (saisie gratuite et comptes complets, IA à essayer avec une clé ;
 calibration, SEO et mot de passe oublié à faire)
 
 ## ✅ Fonctionnalités terminées
@@ -88,6 +87,18 @@ calibration, SEO et mot de passe oublié à faire)
   niveaux d'un même bâtiment (souvent un héros) dépasse le travail total ÷ ouvriers, ajouter un
   ouvrier ne raccourcit plus rien. Le résultat l'explique en nommant le bâtiment.
 
+- **Laboratoire et familiers** — `data/game/research.json` (84 recherches : troupes, troupes
+  noires, sorts, sorts noirs, engins de siège, brigades de l'HDV 19, familiers ; 722 niveaux,
+  59,3 % vérifiés), généré par `scripts/build-research-data.py`. Le moteur compte une recherche à
+  la fois au labo et à la maison des familiers, signale les recherches non renseignées et indique
+  quand le labo fixe la date (`limitingQueue`). Le calcul jusqu'à l'HDV 19 inclut le labo.
+- **Import par tag joueur** — `lib/profil.ts` (lecture de la réponse de l'API, application à la
+  session), `app/api/joueur` (jeton serveur, `COC_API_BASE` pour un relais, limite 30 lectures
+  par minute), `components/ImportTag.tsx`. Depuis l'accueil, un tag ouvre la saisie au bon HDV
+  avec héros, labo et familiers remplis ; dans la saisie, « Actualiser » relit le profil.
+- **Moteur plus rapide** — les étapes « HDV suivants » sont mises en cache par HDV visé : la
+  suite de tests passe de 6,5 s à 1,1 s.
+
 ## 🚧 En cours
 - Rien : prochaine étape au choix ci-dessous.
 
@@ -99,9 +110,10 @@ calibration, SEO et mot de passe oublié à faire)
    `llms.txt`, image Open Graph originale (canvas-design), relecture des textes.
 4. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
 
-5. [L] `research.json` (troupes, sorts, familiers) : les durées de labo de la source semblent
-   décalées d'un niveau, à analyser avant conversion (voir RAPPORT_DONNEES.md).
-6. [M] Apprenti ouvrier : effet à confirmer avant de l'intégrer au calcul.
+5. [M] Essayer l'import par tag avec une vraie clé de l'API officielle (developer.clashofclans.com,
+   liée à l'adresse IP du serveur) ; vérifier que les brigades figurent bien dans la réponse.
+6. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
+   avant de les intégrer au calcul. Attendre le niveau du laboratoire avant ses recherches.
 
 7. [M] Mot de passe oublié et vérification de l'e-mail : choisir un service d'envoi d'e-mails.
 8. [M] Hébergement : disque persistant pour `.data/` (ou base hébergée si serverless).
@@ -115,6 +127,11 @@ calibration, SEO et mot de passe oublié à faire)
   artificière, rôle exact des ouvriers pour les héros.
 
 ## 📝 Choix faits sans te demander
+- **Import par tag** : les bâtiments ne sont pas dans l'API officielle, ils restent à saisir (ou à
+  lire sur la capture). Une unité absente du profil alors que d'autres du même groupe y sont est
+  comptée « pas encore débloquée » ; si tout un groupe manque (ex. brigades), rien n'est deviné.
+- **Laboratoire** : une recherche est supposée possible dès que l'HDV la débloque (le niveau du
+  laboratoire n'est pas encore attendu). Affiché dans les hypothèses.
 - **5 ou 6 ouvriers donnent parfois le même temps : ce n'est pas un bug.** Les niveaux d'un même
   bâtiment s'enchaînent un par un ; si un héros demande 95 jours d'affilée, aucun ouvrier en plus
   ne peut finir avant. Le site l'explique désormais au lieu de le cacher.

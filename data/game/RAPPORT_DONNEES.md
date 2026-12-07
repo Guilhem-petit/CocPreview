@@ -106,8 +106,16 @@ Par catégorie : héros 86 %, utilitaires 84 %, ressources 80 %, pièges 79 %, d
 - **Apprenti ouvrier** : niveaux 1 à 8 (HDV 10 à 14), une fois par jour, 1 h de travail à N× la vitesse. Les niveaux et HDV sont recoupés entre les 2 sources. Lire « N heures gagnées par jour » est une **interprétation** usuelle, non officielle.
 - **maxBuilders = 6** : 5 cabanes d'ouvrier et la Cabane de B.O.B.
 
+## 6 bis. `research.json` (laboratoire et familiers, ajouté le 2026-12-07)
+- **84 recherches** : 19 troupes, 13 troupes noires, 11 sorts, 8 sorts noirs, 9 engins de siège, 12 brigades (HDV 19), 12 familiers ; **722 niveaux, 428 vérifiés (59,3 %)**. Script : `scripts/build-research-data.py`.
+- **Décalage des durées** : dans `troops.json`, `spells.json` et `pets.json`, `upgrade_time` du niveau L est la durée L → L+1 (le dernier niveau vaut 0), comme pour les héros. Réaligné et contrôlé : Barbare niv. 3 = 1 h, Sort de foudre niv. 2 = 2 h, L.A.S.S.I niv. 2 = 1 j, identiques dans la source de contrôle. Le HDV requis (`required_townhall`), lui, n'est pas décalé.
+- **Niveau 1** = déblocage par la caserne, l'usine de sorts, l'atelier, la caserne des brigades ou la maison des familiers (amélioration d'un bâtiment, déjà comptée dans `buildings.json`) : 0 s, pas de recherche. HDV de déblocage = premier HDV où ce bâtiment atteint le niveau demandé.
+- **Exclus** : super troupes (boost temporaire), troupes et sorts saisonniers ou d'événement (aucune durée), base des ouvriers.
+- **Non vérifié** : la mise à jour HDV 19 a réduit beaucoup de durées des HDV précédents (ex. Cyclope niv. 4 : 15 j avant, 11 j 12 h après) ; la source de contrôle est antérieure, d'où le taux plus bas. Barbare niv. 2 : 0 s dans les fichiers actuels contre 30 min avant (écart négligeable, non recoupé).
+- **Brigades** : nouveauté de l'HDV 19 (caserne des brigades débloquée à l'HDV 8, une brigade par HDV jusqu'à l'HDV 19 ; niveaux 2 et 3 au laboratoire 17, HDV 19). Absentes de la source de contrôle ; existence et règles confirmées par la presse (destructoid.com, cocbasedrop.com, novembre 2026).
+- **Limite du moteur** : une recherche est supposée possible dès que l'HDV la débloque ; le niveau actuel du laboratoire ou de la maison des familiers n'est pas encore attendu. L'assistant du labo, les potions et livres de recherche ne sont pas comptés.
+
 ## 7. Non couvert
-- `research.json` (troupes, sorts, engins de siège, familiers) **n'a pas été produit**, faute de temps. Les données existent dans la source principale (`troops.json`, `spells.json`, `pets.json`). Mais la sémantique des durées y semble décalée comme pour les héros, avec des irrégularités au niveau 1 (ex. Barbare niv. 1 : `upgrade_time 0`) : il faut l'analyser avant de convertir.
 - Les modules des défenses fabriquées, les équipements du Forgeron (sans minuteur, payés en minerai), les gear-ups (maître ouvrier), la base des ouvriers et la capitale de clan.
 - Les événements temporaires (Hammer Jam, etc.).
 - Les **mises à jour d'équilibrage postérieures au 2026-11-16** : la source principale n'a pas été retouchée depuis. Aucune n'a été trouvée, mais je n'ai pas pu le vérifier sur le site de Supercell.
