@@ -1,8 +1,8 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: détecteur de villages propre au site et don de captures vérifiées** —
-le site sait analyser une capture avec son propre détecteur (deux réseaux ONNX : bâtiments + type,
+**Dernier commit : fix: restaure .env.example** (supprimé par erreur ; aucune clé n'a été
+publiée, `.env.local` reste ignoré par git). Commit précédent : détecteur de villages — le site sait analyser une capture avec son propre détecteur (deux réseaux ONNX : bâtiments + type,
 puis niveau), seul ou en renfort de Claude (mode hybride) ; les joueurs peuvent donner leur
 capture vérifiée pour l'entraîner ; export, entraînement (Colab) et mesure/calibration prêts.
 81 tests, QA 141/141 + 30/30 sur le détecteur (paquet de modèles factice).
@@ -152,6 +152,8 @@ il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de p
    Open Graph tirée de la vallée.
 
 ## 🐞 Bugs connus
+- 2026-12-07 : `.env.example` avait été supprimé par un commit manuel ; restauré. Vérifié :
+  aucune clé dans l'historique distant, `.env.local` jamais suivi.
 - Aucun bug connu dans le code. Corrigé pendant la QA : le mur était classé « défense » dans
   les données (il aurait été exigé un par un parmi les absents) ; voir `outils/qa/RAPPORT_QA.md`.
 - Données à confirmer (non bloquant, signalé dans les hypothèses) : 222 niveaux non recoupés
