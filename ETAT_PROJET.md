@@ -1,13 +1,13 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: version gratuite avec saisie manuelle des niveaux** — choix de l'HDV,
-liste automatique des bâtiments de cet HDV (exemplaires, maximums, fusions), saisie des niveaux,
-mêmes résultats que la voie IA ; 35 tests, QA Playwright 96/96.
+**Dernier commit : feat: comptes et direction artistique inspirée de Clash of Clans** — compte
+e-mail + mot de passe, village enregistré automatiquement et rouvert à la connexion ; nouvelle DA
+(parchemin, bois, panneaux violets, boutons dorés, police Lilita One) ; 42 tests, QA 107/107.
 
-Avancement global : 75 %
-`[███████████████░░░░░]` 75 % (deux voies utilisables : saisie gratuite complète, IA à essayer
-avec une clé ; calibration et SEO à faire)
+Avancement global : 80 %
+`[████████████████░░░░]` 80 % (saisie gratuite et comptes complets, IA à essayer avec une clé ;
+calibration, SEO et mot de passe oublié à faire)
 
 ## ✅ Fonctionnalités terminées
 - **Équipe d'agents** (7) — `.claude/agents/` : chef-de-projet, expert-coc (remplace coach-expert),
@@ -67,8 +67,17 @@ avec une clé ; calibration et SEO à faire)
   choix de l'HDV par une grille de boutons, liste immédiate des bâtiments de cet HDV (bon nombre
   d'exemplaires, niveau max), fusions déjà faites, « même niveau pour tous », « cases vides au
   max », changement d'HDV sans perte, progression de la saisie. 6 tests (`tests/saisie.test.ts`).
+- **Comptes** — `lib/compte/` (dépôt SQLite `node:sqlite`, scrypt, sessions, validation Zod,
+  anti-CSRF, limitation des essais), routes `app/api/compte/*`, page `app/compte`,
+  `components/CompteProvider.tsx` et `EspaceCompte.tsx` : création, connexion, déconnexion,
+  suppression ; village enregistré automatiquement et rouvert à la connexion ; HDV du compte mis
+  en avant et pré-rempli. 7 tests (`tests/compte.test.ts`).
+- **DA v2 inspirée de Clash of Clans** — `DESIGN.md` v2, `app/globals.css`, `app/analyse.css` :
+  en-tête parchemin au bord déchiré, bandeau brun, fond bois, panneaux violets (outil, temps
+  estimé), boutons dorés en relief, boutons noirs en pilule, titres Lilita One cernés de noir,
+  pied de page bleu-vert. Éléments originaux uniquement.
 - **QA** — `outils/qa/parcours.mjs`, rapport `outils/qa/RAPPORT_QA.md`, captures
-  `outils/qa/captures/` : 96/96 vérifications à 375, 768 et 1280 px (voies IA en démo et saisie gratuite).
+  `outils/qa/captures/` : 107/107 vérifications (voies IA en démo, saisie gratuite, comptes).
 
 ## 🚧 En cours
 - Rien : prochaine étape au choix ci-dessous.
@@ -84,6 +93,10 @@ avec une clé ; calibration et SEO à faire)
 5. [L] `research.json` (troupes, sorts, familiers) : les durées de labo de la source semblent
    décalées d'un niveau, à analyser avant conversion (voir RAPPORT_DONNEES.md).
 6. [M] Apprenti ouvrier : effet à confirmer avant de l'intégrer au calcul.
+
+7. [M] Mot de passe oublié et vérification de l'e-mail : choisir un service d'envoi d'e-mails.
+8. [M] Hébergement : disque persistant pour `.data/` (ou base hébergée si serverless).
+9. [S] Faire relire la nouvelle DA par designer-ui et un audit de contraste automatique.
 
 ## 🐞 Bugs connus
 - Aucun bug connu dans le code. Corrigé pendant la QA : le mur était classé « défense » dans
@@ -156,6 +169,13 @@ avec une clé ; calibration et SEO à faire)
 - **Voie par défaut** : « Capture + IA » si une clé est configurée, sinon « À la main ».
 - **Saisie manuelle** : sélecteurs natifs (rapides au pouce sur mobile) plutôt que des champs
   numériques ; « ? » par défaut pour ne jamais présenter un niveau non saisi comme connu.
+- **Base des comptes** : SQLite intégré à Node (`node:sqlite`, aucune dépendance native à
+  compiler), d'où Node ≥ 22.13. Derrière une classe `Depot` pour pouvoir passer à une base hébergée.
+- **Sessions** : cookie httpOnly opaque (pas de JWT) stocké sous forme d'empreinte, 30 jours.
+- **Enregistrement automatique** du village 800 ms après la dernière modification, sans l'image.
+- **Sans compte**, la sauvegarde locale (navigateur) reste disponible comme avant.
+- **Police Lilita One** (OFL) installée via `@fontsource` : auto-hébergée, aucune requête vers
+  Google. Remplace la règle « polices système uniquement » de DESIGN.md v1.
 - **Textes d'interface et FAQ** rédigés directement (pas encore relus par seo-marketing).
 
 ## 🔁 Placeholders à remplacer

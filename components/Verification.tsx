@@ -173,7 +173,9 @@ export function Verification({ session, onItems, onDone }: {
             })}
           </div>
           <p className="small muted">
-            {session.imageUrl ? "Touche un bâtiment pour le vérifier." : "Plan schématique du village de démonstration."}
+            {session.imageUrl ? "Touche un bâtiment pour le vérifier."
+              : session.analysis.isDemo ? "Plan schématique du village de démonstration."
+              : "Plan schématique : la capture n'est pas conservée."}
             {nbMurs > 0 ? ` ${nbMurs} murs repérés : sans durée, ils ne changent pas le temps.` : ""}
           </p>
         </div>

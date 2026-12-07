@@ -114,6 +114,26 @@ de vérifier que ce qui est incertain.
 - Mêmes résultats, réglages, sauvegarde et export que la voie IA.
 - Plus tard (non décidé) : une éventuelle offre payante pour la voie IA afin d'en couvrir le coût.
 
+### F8 — Comptes (décision du 2026-12-07)
+- Création de compte avec **un e-mail et un mot de passe** uniquement (8 caractères minimum).
+- Une fois connecté, le village (HDV, niveaux, réglages) est **enregistré automatiquement** sur
+  le compte et **se rouvre tout seul** à la visite suivante, sur n'importe quel appareil : plus
+  besoin de ressaisir son HDV. L'HDV du compte est mis en avant pour une nouvelle saisie et
+  pré-rempli pour une nouvelle analyse.
+- La capture n'est jamais conservée, même avec un compte.
+- Sécurité : mot de passe haché (scrypt, sel aléatoire), cookie de session httpOnly SameSite=Lax
+  (Secure en HTTPS) valable 30 jours, jetons stockés sous forme d'empreinte, contrôle d'origine
+  sur les écritures, limitation des essais de connexion, message d'erreur identique que l'e-mail
+  existe ou non.
+- Le joueur peut se déconnecter et **supprimer son compte** (village compris) à tout moment.
+- Pas encore : vérification de l'e-mail et mot de passe oublié (nécessitent un service d'envoi
+  d'e-mails).
+
+### Direction artistique (décision du 2026-12-07)
+- Le site adopte une DA **dans l'esprit de la boutique Clash of Clans** (parchemin, bois, panneaux
+  violets, boutons dorés en relief, titres épais cernés), avec des éléments originaux uniquement :
+  aucun logo, police, personnage ni image de Supercell. Détails : `DESIGN.md` (version 2).
+
 ## 5. Contraintes techniques
 
 - Next.js (App Router) + TypeScript ; CSS natif ; dépendances minimales et justifiées.

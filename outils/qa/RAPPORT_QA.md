@@ -1,6 +1,6 @@
 # Rapport QA — Clash Progress
 
-**Date : 2026-12-07** · Commit : « feat: version gratuite avec saisie manuelle des niveaux »
+**Date : 2026-12-07** · Commit : « feat: comptes et direction artistique inspirée de Clash of Clans »
 Outil : `outils/qa/parcours.mjs` (Playwright + Chromium), sur le build de production (`next start`),
 sans clé d'API (parcours en démonstration). Captures : `outils/qa/captures/` (JPEG, densité 2).
 
@@ -9,7 +9,7 @@ npm run build
 node outils/qa/parcours.mjs
 ```
 
-## Résultat : 96 / 96 vérifications réussies (32 par largeur : 375, 768, 1280 px)
+## Résultat : 107 / 107 vérifications réussies (32 par largeur à 375, 768, 1280 px + 11 sur les comptes)
 
 | Vérification | 375 | 768 | 1280 |
 |---|---|---|---|
@@ -41,7 +41,26 @@ node outils/qa/parcours.mjs
 | Changer d'HDV (12 → 13) met la liste à jour, nouveaux exemplaires à renseigner | OK | OK | OK |
 | Aucune erreur dans la console | OK | OK | OK |
 
+## Comptes (375 px, base en mémoire)
+
+| Vérification | Résultat |
+|---|---|
+| Mot de passe trop court refusé | OK |
+| Création puis connexion automatique | OK |
+| Cookie de session httpOnly et SameSite=Lax | OK |
+| Village enregistré automatiquement (indicateur fidèle) | OK |
+| Mauvais mot de passe refusé | OK |
+| Connexion sur un autre appareil : le village HDV 11 se rouvre tout seul | OK |
+| Les niveaux enregistrés reviennent (« Déjà maxé ») | OK |
+| L'HDV du compte est mis en avant pour une nouvelle saisie | OK |
+| Déconnexion | OK |
+| Après suppression du compte, la connexion est refusée | OK |
+| Écriture depuis un autre site refusée (403) | OK |
+
 ## Défauts trouvés pendant la QA (corrigés)
+
+0. **Comptes** : l'indicateur affichait « Enregistré sur ton compte ✓ » avant l'envoi réel ;
+   il affiche désormais « Enregistrement… » jusqu'à la réponse du serveur.
 
 1. **Données** : le mur était classé « défense » au lieu de « mur » ; il aurait été exigé un par
    un dans les « absents » et compté dans la vérification. Corrigé dans le script de conversion et

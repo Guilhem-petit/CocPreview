@@ -4,6 +4,7 @@
  * L'état (Session) est gardé en sessionStorage pour survivre à un rechargement ; la sauvegarde
  * durable (localStorage) n'a lieu que sur demande du joueur.
  */
+import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { GAME_DATA } from "@/lib/game-data";
 import { findBuilding } from "@/lib/game-data/rules";
@@ -18,6 +19,7 @@ import { Resultats } from "./Resultats";
 import { TownHallConfirm } from "./TownHallConfirm";
 import { SaisieManuelle } from "./SaisieManuelle";
 import { newManualSession } from "@/lib/saisie";
+import { useCompte } from "./CompteProvider";
 
 type Phase = "import" | "analyse" | "travail";
 type Onglet = "verifier" | "resultats";
@@ -61,6 +63,8 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
   const [annonce, setAnnonce] = useState("");
   const thId = useId();
   const tagId = useId();
+  const compte = useCompte();
+  const [enregistrement, setEnregistrement] = useState<"ok" | "en-cours" | "erreur" | null>(null);
 
   // Reprise après rechargement, et sauvegarde éventuelle. Lecture du stockage du navigateur :
   // uniquement après l'hydratation (le serveur n'y a pas accès).
@@ -78,6 +82,49 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
   useEffect(() => {
     if (session) saveWorking(session);
   }, [session]);
+
+  // Compte connecté : à l'arrivée, on rouvre le village enregistré (une seule fois, et seulement si
+  // aucun village n'est déjà en cours dans cet onglet). Plus besoin de ressaisir son HDV.
+  const villageRepris = useRef(false);
+  useEffect(() => {
+    if (villageRepris.current || compte.chargement) return;
+    villageRepris.current = true;
+    if (compte.village && !loadWorking()) {
+      const v = compte.village;
+      /* eslint-disable react-hooks/set-state-in-effect -- reprise unique du village enregistré */
+      setSession(v);
+      setOnglet(v.items.some((i) => i.level === null && !i.ignored) ? "verifier" : "resultats");
+      setPhase("travail");
+      /* eslint-enable react-hooks/set-state-in-effect */
+    }
+  }, [compte.chargement, compte.village]);
+
+  // Compte connecté : enregistrement automatique du village (sans l'image), 800 ms après la dernière modification.
+  const connecte = compte.compte !== null;
+  const definirCompte = compte.definir;
+  useEffect(() => {
+    if (!connecte || !session) return;
+    // Modification non encore envoyée : on ne prétend pas qu'elle est enregistrée.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- état d'envoi lié à la modification
+    setEnregistrement("en-cours");
+    const t = setTimeout(async () => {
+      const { imageUrl: _image, ...village } = session;
+      try {
+        const r = await fetch("/api/compte/village", {
+          method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(village),
+        });
+        setEnregistrement(r.ok ? "ok" : "erreur");
+        if (r.ok) definirCompte({ village: { ...village, imageUrl: null } });
+      } catch {
+        setEnregistrement("erreur");
+      }
+    }, 800);
+    return () => clearTimeout(t);
+  }, [connecte, session, definirCompte]);
+
+  // HDV connu grâce au compte : pré-rempli pour une nouvelle analyse.
+  const hdvCompte = compte.village?.townHall ?? null;
+  const thEffectif = thHint || (hdvCompte ? String(hdvCompte) : "");
 
   // À chaque changement d'étape : retour en haut et focus sur le titre (lecteurs d'écran, clavier).
   const premierRendu = useRef(true);
@@ -105,6 +152,7 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
   };
 
   const analyser = async (demo: boolean) => {
+    const thHint = thEffectif;
     setErreur(null);
     setPhase("analyse");
     const form = new FormData();
@@ -193,7 +241,23 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
                   Deux façons de faire : importe une capture et laisse l&apos;IA lire tes niveaux, ou
                   saisis-les toi-même, gratuitement. Le site simule ensuite le travail de tes ouvriers.
                 </p>
-                {sauvegarde && (
+                {connecte && compte.village && (
+                  <div className="card resume">
+                    <p>
+                      Ton village enregistré : <strong>HDV {compte.village.townHall ?? "?"}</strong>
+                      {compte.village.mode === "manuel" ? ", saisi à la main." : ", analysé depuis une capture."}
+                    </p>
+                    <button type="button" className="btn btn-sm" onClick={() => {
+                      setSession(compte.village); setOnglet("resultats"); setPhase("travail");
+                    }}>Ouvrir mon village</button>
+                  </div>
+                )}
+                {!connecte && !compte.chargement && (
+                  <p className="small muted">
+                    <Link href="/compte">Crée un compte</Link> pour que ton HDV et tes niveaux restent en mémoire.
+                  </p>
+                )}
+                {!connecte && sauvegarde && (
                   <div className="card resume">
                     <p>
                       Tu as une sauvegarde : HDV {sauvegarde.townHall ?? "?"}, du{" "}
@@ -211,7 +275,7 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
                 )}
               </div>
 
-              <div className="card import-card stack">
+              <div className="card panneau-violet import-card stack">
               <div className="voies" role="tablist" aria-label="Façon de renseigner ton village">
                 <button type="button" role="tab" id="voie-ia" aria-controls="panneau-voie" aria-selected={voie === "ia"}
                   className="voie" onClick={() => setVoie("ia")}>
@@ -234,8 +298,9 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
                   </p>
                   <div className="th-grid">
                     {Array.from({ length: MAX_TH }, (_, i) => MAX_TH - i).map((n) => (
-                      <button key={n} type="button" className="th-btn" onClick={() => commencerSaisie(n)}
-                        aria-label={`Hôtel de Ville ${n}`}>
+                      <button key={n} type="button" className={`th-btn${n === hdvCompte ? " is-mine" : ""}`}
+                        onClick={() => commencerSaisie(n)}
+                        aria-label={`Hôtel de Ville ${n}${n === hdvCompte ? " (ton HDV enregistré)" : ""}`}>
                         <span className="th-btn-label" aria-hidden="true">HDV</span>
                         <span className="th-btn-num">{n}</span>
                       </button>
@@ -252,7 +317,7 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
                   <div className="stack">
                     <div className="field">
                       <label htmlFor={thId}>Niveau de ton Hôtel de Ville</label>
-                      <select id={thId} value={thHint} onChange={(e) => setThHint(e.target.value)}>
+                      <select id={thId} value={thEffectif} onChange={(e) => setThHint(e.target.value)}>
                         <option value="">Laisser l&apos;IA le lire</option>
                         {Array.from({ length: MAX_TH }, (_, i) => MAX_TH - i).map((n) => (
                           <option key={n} value={n}>HDV {n}</option>
@@ -318,7 +383,14 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
               </p>
             </div>
             <div className="row">
-              <button type="button" className="btn btn-sm" onClick={sauvegarder}>Sauvegarder</button>
+              {connecte ? (
+                <span className="small enregistrement" role="status">
+                  {enregistrement === "erreur" ? "Échec de l'enregistrement"
+                    : enregistrement === "ok" ? "Enregistré sur ton compte ✓" : "Enregistrement…"}
+                </span>
+              ) : (
+                <button type="button" className="btn btn-sm" onClick={sauvegarder}>Sauvegarder</button>
+              )}
               <button type="button" className="btn btn-sm" onClick={exporter}>Exporter</button>
               <button type="button" className="btn btn-sm btn-ghost" onClick={recommencer}>{manuel ? "Recommencer" : "Nouvelle analyse"}</button>
             </div>

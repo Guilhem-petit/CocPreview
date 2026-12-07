@@ -56,7 +56,7 @@ python3 scripts/generer-schemas.py
 
 ## Lancer le site
 
-Il faut Node.js 20 ou plus récent.
+Il faut Node.js 22.13 ou plus récent (les comptes utilisent la base SQLite intégrée à Node).
 
 ```bash
 npm install
@@ -76,7 +76,10 @@ cp .env.example .env.local
 
 - `ANTHROPIC_API_KEY` : analyse des captures (côté serveur uniquement) ;
 - `COC_API_TOKEN` : lecture de l'HDV et des héros par tag joueur (jeton lié à l'IP du serveur,
-  sur developer.clashofclans.com).
+  sur developer.clashofclans.com) ;
+- `DATABASE_PATH` (facultatif) : fichier de la base des comptes, par défaut
+  `.data/clash-progress.db`. L'hébergement doit garder ce fichier (disque persistant : serveur,
+  VPS, conteneur avec volume). Un hébergement « serverless » sans disque perdrait les comptes.
 
 ## Vérifier le projet
 

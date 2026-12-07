@@ -14,7 +14,7 @@ mkdirSync(OUT, { recursive: true });
 
 const serveur = spawn("npx", ["next", "start", "-p", String(PORT), "-H", "127.0.0.1"], {
   stdio: ["ignore", "ignore", "pipe"],
-  env: { ...process.env, ANTHROPIC_API_KEY: "" },
+  env: { ...process.env, ANTHROPIC_API_KEY: "", DATABASE_PATH: ":memory:" },
   detached: true, // groupe de processus : on arrête aussi next-server, pas seulement npx
 });
 serveur.stderr.on("data", (d) => process.stderr.write(d));
@@ -159,6 +159,78 @@ try {
 
     ok(erreurs.length === 0, `${largeur}px : aucune erreur console${erreurs.length ? ` (${erreurs.join(" | ")})` : ""}`);
     await ctx.close();
+  }
+
+  // Comptes : création, enregistrement automatique, reconnexion ailleurs, déconnexion, suppression.
+  {
+    const email = `qa-${Date.now()}@exemple.fr`;
+    const mdp = "motdepasse-qa-1";
+    const appareil = async () => {
+      const c = await browser.newContext({ viewport: { width: 375, height: 900 }, deviceScaleFactor: 2 });
+      c.setDefaultTimeout(10000);
+      return c;
+    };
+    const a = await appareil();
+    const p = await a.newPage();
+    await p.goto(`${BASE}/compte`);
+    await p.getByRole("tab", { name: "Nouveau compte" }).click();
+    await p.getByLabel("Adresse e-mail").fill(email);
+    await p.getByLabel("Mot de passe", { exact: true }).fill("court");
+    await p.getByRole("button", { name: "Créer mon compte" }).click();
+    ok(await p.getByLabel("Mot de passe", { exact: true }).evaluate((el) => !el.validity.valid), "compte : mot de passe trop court refusé");
+    await p.getByLabel("Mot de passe", { exact: true }).fill(mdp);
+    await p.screenshot({ path: `${OUT}compte-375.jpg`, fullPage: false, type: "jpeg", quality: 80 });
+    await p.getByRole("button", { name: "Créer mon compte" }).click();
+    await p.getByRole("link", { name: /Mon compte/ }).waitFor();
+    ok(true, "compte : création puis connexion automatique");
+    const cookies = await a.cookies();
+    const c = cookies.find((x) => x.name === "cp_session");
+    ok(Boolean(c?.httpOnly) && c?.sameSite === "Lax", "compte : cookie de session httpOnly et SameSite=Lax");
+    await p.getByRole("tab", { name: /À la main/ }).click();
+    await p.getByRole("button", { name: "Hôtel de Ville 11", exact: true }).click();
+    await p.getByRole("button", { name: "Mettre les cases vides au max" }).click();
+    await p.getByText("Enregistré sur ton compte ✓").waitFor();
+    ok(true, "compte : village enregistré automatiquement");
+    await a.close();
+
+    // Autre appareil : connexion → le village (HDV 11) revient sans rien ressaisir.
+    const b2 = await appareil();
+    const q = await b2.newPage();
+    await q.goto(`${BASE}/compte`);
+    await q.getByLabel("Adresse e-mail").fill(email);
+    await q.getByLabel("Mot de passe", { exact: true }).fill("mauvais-mdp");
+    await q.getByRole("button", { name: "Se connecter" }).click();
+    ok(await q.getByText("E-mail ou mot de passe incorrect.").isVisible().catch(() => false)
+      || await q.getByText("E-mail ou mot de passe incorrect.").waitFor().then(() => true, () => false), "compte : mauvais mot de passe refusé");
+    await q.getByLabel("Mot de passe", { exact: true }).fill(mdp);
+    await q.getByRole("button", { name: "Se connecter" }).click();
+    await q.getByRole("heading", { name: /HDV 11/ }).waitFor();
+    ok(true, "compte : à la connexion, le village HDV 11 se rouvre tout seul");
+    ok((await q.locator(".res-time").textContent()) === "Déjà maxé", "compte : les niveaux enregistrés sont bien revenus");
+    await q.getByRole("button", { name: /Recommencer/ }).click();
+    await q.getByRole("tab", { name: /À la main/ }).click();
+    ok(await q.getByRole("button", { name: /Hôtel de Ville 11 \(ton HDV enregistré\)/ }).isVisible(), "compte : ton HDV est mis en avant pour une nouvelle saisie");
+    await q.screenshot({ path: `${OUT}accueil-connecte-375.jpg`, fullPage: false, type: "jpeg", quality: 80 });
+
+    await q.goto(`${BASE}/compte`);
+    await q.getByRole("button", { name: "Se déconnecter" }).click();
+    await q.getByRole("link", { name: "Se connecter" }).waitFor();
+    ok(true, "compte : déconnexion");
+    // Reconnexion puis suppression du compte.
+    await q.goto(`${BASE}/compte`);
+    await q.getByLabel("Adresse e-mail").fill(email);
+    await q.getByLabel("Mot de passe", { exact: true }).fill(mdp);
+    await q.getByRole("button", { name: "Se connecter" }).click();
+    await q.getByRole("link", { name: /Mon compte/ }).waitFor();
+    await q.goto(`${BASE}/compte`);
+    q.once("dialog", (d) => d.accept());
+    await q.getByRole("button", { name: "Supprimer mon compte" }).click();
+    await q.getByRole("link", { name: "Se connecter" }).waitFor();
+    const r = await q.request.post(`${BASE}/api/compte/connexion`, { data: { email, motDePasse: mdp } });
+    ok(r.status() === 401, "compte : après suppression, la connexion est refusée");
+    const pirate = await q.request.put(`${BASE}/api/compte/village`, { data: {}, headers: { origin: "https://pirate.test" } });
+    ok(pirate.status() === 403, "compte : écriture depuis un autre site refusée");
+    await b2.close();
   }
 } catch (e) {
   ok(false, `exception : ${e instanceof Error ? e.message.split("\n")[0] : e}`);

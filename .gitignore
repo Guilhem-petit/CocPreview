@@ -27,3 +27,6 @@ playwright-report/
 # Système
 .DS_Store
 __pycache__/
+
+# Base de données locale des comptes
+.data/

@@ -41,7 +41,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
     <div className="resultats" aria-busy={enCours}>
       <div className="res-grid">
         <div className="stack res-main">
-          <section className="card res-hero" aria-labelledby="res-titre">
+          <section className="card panneau-violet res-hero" aria-labelledby="res-titre">
             <p className="eyebrow">Temps estimé pour maxer l&apos;HDV {session.townHall}</p>
             <h2 id="res-titre" className="res-time tabular">
               {main.totalSeconds === 0 && !main.partial ? "Déjà maxé" : formatDuration(main.totalSeconds)}
