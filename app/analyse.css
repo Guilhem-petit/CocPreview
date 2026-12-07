@@ -117,7 +117,7 @@ details.card > ul { padding-left: 40px; }
 .verif-grid { display: grid; gap: 16px; }
 @media (min-width: 1024px) { .verif-grid { grid-template-columns: 1.35fr 1fr; align-items: start; } }
 
-.map-wrap { display: grid; gap: 8px; }
+.map-wrap { display: grid; gap: 8px; scroll-margin-top: 84px; }
 .map { position: relative; width: 100%; border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); }
 .map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .map-demo {
@@ -361,3 +361,18 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 .check-haut { align-items: flex-start; font-weight: 400; }
 .check-haut input { margin-top: 2px; flex-shrink: 0; }
 .code-suppression { font-family: ui-monospace, monospace; word-break: break-all; background: rgba(0, 0, 0, 0.08); padding: 1px 6px; border-radius: 4px; }
+
+/* Ajuster ou tracer un cadre (entraînement du détecteur) */
+.cadre-edition { position: absolute; inset: 0; z-index: 5; cursor: crosshair; touch-action: none; background: rgba(10, 8, 6, .25); }
+.cadre-edition:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.cadre-actif { position: absolute; border: 2px solid var(--gold); background: rgba(242, 182, 50, .18); cursor: move; box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
+.cadre-coin { position: absolute; width: 14px; height: 14px; background: var(--gold); border: 2px solid #1d140b; border-radius: 3px; }
+@media (pointer: coarse) { .cadre-coin { width: 22px; height: 22px; } }
+.coin-hg { left: -8px; top: -8px; cursor: nwse-resize; }
+.coin-hd { right: -8px; top: -8px; cursor: nesw-resize; }
+.coin-bg { left: -8px; bottom: -8px; cursor: nesw-resize; }
+.coin-bd { right: -8px; bottom: -8px; cursor: nwse-resize; }
+.cadre-barre { display: grid; gap: 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid rgba(242, 182, 50, .45); }
+.cadre-barre p { margin: 0; }
+.map-zone { position: absolute; border: 2px dashed rgba(255, 255, 255, .55); border-radius: 6px; pointer-events: none; }
+.map-zone span { position: absolute; top: 2px; left: 6px; font-size: .65rem; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000; }

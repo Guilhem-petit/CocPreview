@@ -79,13 +79,17 @@ node outils/qa/parcours.mjs
 
 `QA_MODELE_DIR=<paquet> node outils/qa/detecteur.mjs` : build de production en
 `VISION_PROVIDER=detecteur`, avec un paquet de modèles **factice** (deux réseaux ONNX à sorties
-constantes : HDV, canon en double, mortier). On vérifie le câblage, pas la précision.
-**30 / 30 vérifications réussies.**
+constantes : HDV, canon en double, mortier), avec `ARCHIVER_ANALYSES=1`. On vérifie le câblage,
+pas la précision. **42 / 42 vérifications réussies.**
 
 | Vérification | 375 | 1280 |
 |---|---|---|
 | Analyse faite par le détecteur (pas la démonstration) | OK | OK |
 | HDV 15 lu sur sa propre détection | OK | OK |
+| Analyse brute archivée automatiquement (image + sortie) | OK | OK |
+| « Ajuste-le » ouvre le calque ; cadre retracé à la souris, validé, retenu | OK | OK |
+| Le cadre ajusté est bien celui envoyé pour l'entraînement | OK | OK |
+| La capture vérifiée est reliée à son analyse brute archivée | OK | OK |
 | Carte « Apprends au site à lire les villages » affichée | OK | OK |
 | Envoi impossible tant qu'aucun bâtiment n'est vérifié | OK | OK |
 | Après vérification : « capture complète » | OK | OK |
@@ -102,6 +106,8 @@ Export (`scripts/exporter-dataset.ts`) et mesure (`npm run eval`) essayés sur u
 appariement des cadres, type et niveau mesurés séparément, niveau illisible laissé au joueur.
 
 ## Défauts trouvés pendant la QA (corrigés)
+- Cadres : sur mobile, la barre d'onglets collante cachait le haut de la capture pendant
+  l'ajustement → marge de défilement au-dessus de la capture.
 - Détecteur : la lecture dynamique des dossiers du modèle et des contributions faisait embarquer
   tout le projet dans le build serveur (avertissement Turbopack) → chemins exclus du traçage.
 - DA v3 : le champ du tag dans le panneau violet était une carte sombre avec un libellé violet

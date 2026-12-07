@@ -9,12 +9,18 @@
  *   <sortie>/resume.json                               comptes par classe et version des données
  *
  * Usage : npx tsx scripts/exporter-dataset.ts [--sortie entrainement/donnees] [--taille-niveaux 224]
+ *                                              [--avec-analyses-brutes]
+ *
+ * --avec-analyses-brutes : ajoute les analyses archivées (ARCHIVER_ANALYSES=1) qui n'ont pas
+ * été vérifiées, comme exemples « à la Claude » (lectures sûres seulement). Une analyse dont
+ * la version vérifiée a été envoyée n'est jamais comptée deux fois : la vérifiée l'emporte.
  */
 import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { GAME_DATA } from "../lib/game-data";
 import { etiquettesYolo } from "../lib/vision/contribution";
 import { dossierDataset, listerContributions, partition } from "../lib/vision/contribution-stockage";
+import { contributionDepuisAnalyse, listerAnalyses } from "../lib/vision/archive";
 import { decoder, decoupePng } from "../lib/vision/detecteur/images";
 import { classeNiveau } from "../lib/vision/detecteur/sorties";
 
@@ -26,10 +32,17 @@ function option(nom: string, defaut: string): string {
 const sortie = path.resolve(option("--sortie", path.join("entrainement", "donnees")));
 const tailleNiveaux = Number(option("--taille-niveaux", "224"));
 const MARGE = 0.1;
+const avecBrutes = process.argv.includes("--avec-analyses-brutes");
 
 async function main() {
-  const contributions = await listerContributions();
-  console.log(`${contributions.length} contribution(s) dans ${dossierDataset()}`);
+  const verifiees = await listerContributions();
+  const dejaVerifiees = new Set(verifiees.map((c) => c.contribution.analyseId).filter(Boolean));
+  const brutes = avecBrutes
+    ? (await listerAnalyses()).filter((a) => !dejaVerifiees.has(a.id))
+      .map((a) => ({ id: a.id, cheminImage: a.cheminImage, contribution: contributionDepuisAnalyse(a), brute: true }))
+    : [];
+  const contributions = [...verifiees.map((c) => ({ ...c, brute: false })), ...brutes];
+  console.log(`${verifiees.length} capture(s) vérifiée(s) et ${brutes.length} analyse(s) brute(s) dans ${dossierDataset()}`);
   if (contributions.length === 0) {
     console.log("Rien à exporter : il faut d'abord des captures vérifiées (bouton « Envoyer ma capture vérifiée »).");
     return;
@@ -41,10 +54,12 @@ async function main() {
   const parClasse: Record<string, number> = {};
   const parNiveau: Record<string, number> = {};
   let capturesDetection = 0;
+  let capturesBrutes = 0;
   let decoupes = 0;
 
   for (const c of contributions) {
-    const split = partition(c.id);
+    // Les analyses brutes ne vont jamais en validation : les mesures restent faites sur du vérifié.
+    const split = c.brute ? "train" : partition(c.id);
     const img = await decoder(await readFile(c.cheminImage));
     const { contribution } = c;
 
@@ -57,6 +72,7 @@ async function main() {
       const lignes = etiquettesYolo(contribution.annotations, classes);
       await writeFile(path.join(dLabels, `${c.id}.txt`), lignes.join("\n") + (lignes.length ? "\n" : ""));
       capturesDetection++;
+      if (c.brute) capturesBrutes++;
       for (const a of contribution.annotations) parClasse[a.buildingId] = (parClasse[a.buildingId] ?? 0) + 1;
     }
 
@@ -68,7 +84,7 @@ async function main() {
       const classe = classeNiveau(a.buildingId, a.level);
       const dossier = path.join(sortie, "niveaux", split, classe);
       await mkdir(dossier, { recursive: true });
-      await writeFile(path.join(dossier, `${c.id}_${k++}.png`), await decoupePng(img, box, tailleNiveaux, MARGE));
+      await writeFile(path.join(dossier, `${c.brute ? "brut_" : ""}${c.id}_${k++}.png`), await decoupePng(img, box, tailleNiveaux, MARGE));
       parNiveau[classe] = (parNiveau[classe] ?? 0) + 1;
       decoupes++;
     }
@@ -79,8 +95,10 @@ async function main() {
   await writeFile(path.join(sortie, "resume.json"), JSON.stringify({
     exporteLe: new Date().toISOString(),
     dataVersion: GAME_DATA.meta.dataVersion,
-    contributions: contributions.length,
+    contributions: verifiees.length,
+    analysesBrutes: brutes.length,
     capturesDetection,
+    capturesDetectionBrutes: capturesBrutes,
     decoupes,
     tailleNiveaux,
     margeNiveaux: MARGE,

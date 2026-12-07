@@ -40,6 +40,10 @@ export const ContributionSchema = z.object({
    * au lecteur de niveaux.
    */
   complete: z.boolean(),
+  /** Analyse brute archivée correspondante (serveur personnel), pour mesurer le modèle sans repayer. */
+  analyseId: z.string().regex(/^a[0-9a-z]{8,40}$/).optional(),
+  /** Zone constructible du village (normalisée), vérifiée ou proposée par l'analyse. */
+  villageZone: BoiteNormSchema.nullable().optional(),
 });
 export type Contribution = z.infer<typeof ContributionSchema>;
 export type Annotation = z.infer<typeof AnnotationSchema>;
@@ -53,9 +57,21 @@ export interface SessionPourContribution {
     isDemo: boolean;
     dataVersion: string;
     detections: { uid: string; box: { x: number; y: number; width: number; height: number } }[];
+    archiveId?: string;
+    villageZone?: { x: number; y: number; width: number; height: number } | null;
   };
-  items: { uid: string; buildingId: string | null; level: number | null; confirmed: boolean; manual: boolean; ignored?: boolean }[];
+  items: {
+    uid: string; buildingId: string | null; level: number | null; confirmed: boolean; manual: boolean; ignored?: boolean;
+    /** Cadre ajusté ou tracé par le joueur (normalisé) ; prime sur celui de l'analyse. */
+    box?: { x: number; y: number; width: number; height: number };
+  }[];
 }
+
+const borner = (b: { x: number; y: number; width: number; height: number }) => {
+  const x = Math.min(1, Math.max(0, b.x));
+  const y = Math.min(1, Math.max(0, b.y));
+  return { x, y, width: Math.min(1 - x, Math.max(0, b.width)), height: Math.min(1 - y, Math.max(0, b.height)) };
+};
 
 /** Construit la contribution : seules les détections confirmées par le joueur deviennent des étiquettes. */
 export function construireContribution(s: SessionPourContribution): Contribution {
@@ -65,13 +81,14 @@ export function construireContribution(s: SessionPourContribution): Contribution
   let aVerifier = 0;
   let ajouts = 0;
   for (const it of s.items) {
-    if (it.manual) {
+    const brute = it.box ?? boites.get(it.uid);
+    const box = brute ? borner(brute) : undefined;
+    if (!box || box.width <= 0 || box.height <= 0) {
+      // Ajouté à la main sans cadre : la capture ne peut pas entraîner le détecteur de cadres.
       // Les recherches (labo, familiers) et les murs ne sont pas des boîtes du détecteur.
-      if (!it.ignored && !it.uid.startsWith("r:") && it.buildingId !== "wall") ajouts++;
+      if (it.manual && !it.ignored && !it.uid.startsWith("r:") && it.buildingId !== "wall") ajouts++;
       continue;
     }
-    const box = boites.get(it.uid);
-    if (!box || box.width <= 0 || box.height <= 0) continue;
     if (it.ignored) { ecartees.push(box); continue; }
     if (it.confirmed && it.buildingId) annotations.push({ buildingId: it.buildingId, level: it.level, box });
     else aVerifier++;
@@ -85,6 +102,8 @@ export function construireContribution(s: SessionPourContribution): Contribution
     annotations,
     ecartees,
     complete: aVerifier === 0 && ajouts === 0 && annotations.length > 0,
+    ...(s.analysis.archiveId ? { analyseId: s.analysis.archiveId } : {}),
+    villageZone: s.analysis.villageZone ? borner(s.analysis.villageZone) : null,
   };
 }
 

@@ -5,7 +5,7 @@
  */
 import type { EngineSettings, LevelSource } from "./engine/types";
 import { DEFAULT_SETTINGS } from "./engine/simulate";
-import type { AnalysisResult } from "./vision/types";
+import type { AnalysisResult, Box } from "./vision/types";
 
 export interface ItemState {
   uid: string;
@@ -19,6 +19,8 @@ export interface ItemState {
   ignored?: boolean;
   /** Origine du niveau quand il ne vient pas de l'IA (API officielle). */
   source?: LevelSource;
+  /** Cadre ajusté ou tracé par le joueur (normalisé 0 à 1) ; prime sur celui de l'analyse. */
+  box?: Box;
 }
 
 export interface Session {

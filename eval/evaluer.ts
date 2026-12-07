@@ -8,6 +8,8 @@
  *   --fournisseur  detecteur | claude | hybride (Claude et hybride consomment l'API Anthropic)
  *   --source eval  captures de eval/captures/ (jamais utilisées pour l'entraînement) — défaut
  *   --source val   contributions de DATASET_DIR tombées dans la part « validation »
+ *   --source archives  captures vérifiées comparées à l'analyse brute archivée de la même
+ *                  capture (ARCHIVER_ANALYSES=1) : mesure Claude SANS le rappeler, donc gratuit
  *   --ecrire       met à jour data/calibration.json et eval/RAPPORT_EVAL.md
  *
  * Format d'une capture : celui des contributions (<id>.json + image), voir eval/README.md.
@@ -17,6 +19,8 @@ import path from "node:path";
 import { GAME_DATA } from "../lib/game-data";
 import { catalogFor } from "../lib/vision/catalogue";
 import { listerContributions, partition } from "../lib/vision/contribution-stockage";
+import { listerAnalyses } from "../lib/vision/archive";
+import type { RawAnalysis } from "../lib/vision/types";
 import { decoder } from "../lib/vision/detecteur/images";
 import { ece, mesurerCapture, taux, tranches, type Echantillon } from "../lib/vision/evaluation";
 import type { CalibrationTable } from "../lib/vision/calibration";
@@ -30,8 +34,8 @@ const arg = (nom: string, defaut: string) => {
   const i = process.argv.indexOf(nom);
   return i >= 0 && process.argv[i + 1] && !process.argv[i + 1]!.startsWith("--") ? process.argv[i + 1]! : defaut;
 };
-const nomFournisseur = arg("--fournisseur", "detecteur");
 const source = arg("--source", "eval");
+const nomFournisseur = arg("--fournisseur", source === "archives" ? "claude" : "detecteur");
 const ecrire = process.argv.includes("--ecrire");
 
 function fournisseur(): VisionProvider {
@@ -45,16 +49,23 @@ const pct = (v: number | null) => (v === null ? "—" : `${(v * 100).toFixed(1)}
 const MIME = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" } as const;
 
 async function main() {
+  // Analyses brutes déjà payées, retrouvées par leur identifiant (source « archives »).
+  const archives = new Map<string, RawAnalysis>();
+  if (source === "archives") {
+    for (const a of await listerAnalyses()) if (a.provider === nomFournisseur) archives.set(a.id, a.brut);
+  }
   const captures = source === "val"
     ? (await listerContributions()).filter((c) => partition(c.id) === "val")
-    : await listerContributions(undefined, path.join("eval", "captures"));
+    : source === "archives"
+      ? (await listerContributions()).filter((c) => c.contribution.analyseId && archives.has(c.contribution.analyseId))
+      : await listerContributions(undefined, path.join("eval", "captures"));
   console.log(`${captures.length} capture(s) vérifiée(s) (source : ${source}), fournisseur : ${nomFournisseur}`);
   if (captures.length === 0) {
     console.log("Aucune capture à mesurer. Voir eval/README.md pour en ajouter.");
     return;
   }
 
-  const p = fournisseur();
+  const p = source === "archives" ? null : fournisseur();
   const reconnaissance: Echantillon[] = [];
   const niveau: Echantillon[] = [];
   let vraisTrouves = 0;
@@ -68,10 +79,12 @@ async function main() {
       const brut = await readFile(c.cheminImage);
       const img = await decoder(brut);
       const th = c.contribution.townHall ?? undefined;
-      const analyse = await p.analyze(
-        { image: brut, mimeType: MIME[ext] ?? "image/png", width: img.width, height: img.height, townHallHint: th },
-        catalogFor(GAME_DATA, th),
-      );
+      const analyse = p
+        ? await p.analyze(
+          { image: brut, mimeType: MIME[ext] ?? "image/png", width: img.width, height: img.height, townHallHint: th },
+          catalogFor(GAME_DATA, th),
+        )
+        : archives.get(c.contribution.analyseId!)!;
       // Les vérités sont normalisées : on les ramène à la taille réelle de l'image.
       const m = mesurerCapture(analyse, { ...c.contribution, image: { width: img.width, height: img.height } });
       reconnaissance.push(...m.reconnaissance);

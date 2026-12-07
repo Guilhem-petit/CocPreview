@@ -355,6 +355,14 @@ export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = fa
                 {session.items.filter((i) => !i.ignored).length} éléments
                 {restantes > 0 ? ` · ${restantes} ${manuel ? "à renseigner" : "à vérifier"}` : manuel ? " · tout est renseigné" : " · tout est vérifié"}
               </p>
+              {session.analysis.cout && (
+                <p className="muted small">
+                  Analyse par {session.analysis.cout.model} :{" "}
+                  {session.analysis.cout.dollars !== null ? `≈ ${session.analysis.cout.dollars.toFixed(2).replace(".", ",")} $` : "coût inconnu"}
+                  {" "}({session.analysis.cout.inputTokens.toLocaleString("fr-FR")} jetons lus, {session.analysis.cout.outputTokens.toLocaleString("fr-FR")} écrits)
+                  {session.analysis.archiveId ? " · archivée pour entraîner le détecteur" : ""}
+                </p>
+              )}
             </div>
             <div className="row">
               {connecte ? (

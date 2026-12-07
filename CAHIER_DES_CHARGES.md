@@ -162,6 +162,10 @@ de vérifier que ce qui est incertain.
 - **Don de captures vérifiées** : après la vérification, le joueur peut, en cochant une case
   d'accord puis en cliquant, donner sa capture et ses corrections pour entraîner le détecteur.
   Il reçoit un code et peut retirer sa contribution à tout moment. Rien n'est envoyé sans ce geste.
+- **Amorçage par Claude** (serveur personnel, `ARCHIVER_ANALYSES=1`) : chaque analyse payante
+  est archivée (image, sortie brute, coût) pour que le détecteur apprenne à la reproduire. Claude
+  renvoie aussi la zone constructible du village ; dans la vérification, le joueur peut ajuster
+  un cadre ou tracer celui d'un bâtiment oublié. Le coût estimé de chaque analyse est affiché.
 - Le détecteur n'est activé qu'avec un modèle entraîné et ses scores restent affichés « non
   calibrés » tant que `npm run eval` ne les a pas mesurés (≥ 30 exemples par tranche).
 

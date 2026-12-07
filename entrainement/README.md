@@ -18,13 +18,32 @@ données (bouton « Envoyer ma capture vérifiée », avec leur accord explicite
 Deux scores restent distincts : le détecteur donne la confiance sur le **type**, le lecteur de
 niveaux la confiance sur le **niveau**.
 
+## Avant les premières analyses payantes (ton serveur personnel)
+
+Dans `.env.local`, ajoute `ARCHIVER_ANALYSES=1` : chaque analyse de Claude est alors archivée dans
+`.data/dataset/analyses/` (capture, sortie brute, coût). Même si tu ne vérifies pas tout, rien de
+ce que tu as payé n'est perdu. Ensuite, pour chaque capture :
+
+1. vérifie les bâtiments ; si un cadre est mal placé, « Ajuste-le » ; pour un bâtiment oublié,
+   « Ajouter » puis trace son cadre ;
+2. en bas, coche l'accord et « Envoyer ma capture vérifiée ».
+
+Pour mesurer Claude gratuitement (ses analyses archivées comparées à tes corrections) :
+
+```bash
+npm run eval -- --source archives
+```
+
 ## Étapes
 
 ### 1. Exporter les contributions (sur le serveur)
 
 ```bash
-npx tsx scripts/exporter-dataset.ts
+npx tsx scripts/exporter-dataset.ts --avec-analyses-brutes
 ```
+
+`--avec-analyses-brutes` ajoute aussi les analyses archivées que tu n'as pas vérifiées (seulement
+les lectures sûres, et jamais dans la part de validation).
 
 Crée `entrainement/donnees/` (ignoré par git). Compresse ce dossier pour l'envoyer sur Colab.
 

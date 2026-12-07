@@ -129,5 +129,13 @@ export function postprocess(data: GameData, raw: unknown, o: PostprocessOptions)
     imageIssues: parsed.imageIssues,
     warnings,
     dataVersion: data.meta.dataVersion,
+    villageZone: parsed.villageZone && parsed.villageZone.width > 0 && parsed.villageZone.height > 0
+      ? {
+        x: clamp01(parsed.villageZone.x / o.width),
+        y: clamp01(parsed.villageZone.y / o.height),
+        width: clamp01(parsed.villageZone.width / o.width),
+        height: clamp01(parsed.villageZone.height / o.height),
+      }
+      : null,
   };
 }

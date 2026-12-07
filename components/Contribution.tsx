@@ -93,6 +93,12 @@ export function Contribution({ session }: { session: Session }) {
   return (
     <section className="card stack contribution" aria-labelledby={`${accordId}-titre`}>
       <h2 className="h3" id={`${accordId}-titre`}>Apprends au site à lire les villages</h2>
+      {session.analysis.archiveId && (
+        <p className="small">
+          L&apos;analyse brute est déjà archivée sur ce serveur. Une fois tout vérifié, envoie la version corrigée :
+          c&apos;est elle qui apprend au détecteur les bons cadres et les bons niveaux.
+        </p>
+      )}
       <p className="muted">
         Clash Progress entraîne son propre détecteur de bâtiments. Tes corrections sont exactement ce qui lui
         manque : chaque capture vérifiée le rend plus juste pour tout le monde.

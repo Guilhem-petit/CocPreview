@@ -302,3 +302,90 @@ describe("évaluation et calibration", () => {
     expect(ece([])).toBeNull();
   });
 });
+
+describe("cadres, coût et archives (préparation des premières analyses)", () => {
+  it("géométrie des cadres : tracer, déplacer, redimensionner, rester dans l'image", async () => {
+    const { depuisPoints, deplacer, redimensionner, agrandir } = await import("@/lib/cadre");
+    expect(depuisPoints(0.5, 0.6, 0.2, 0.1)).toEqual({ x: 0.2, y: 0.1, width: 0.3, height: 0.5 });
+    expect(depuisPoints(-1, -1, 2, 0.5)).toEqual({ x: 0, y: 0, width: 1, height: 0.5 });
+    expect(deplacer({ x: 0.8, y: 0.1, width: 0.1, height: 0.1 }, 0.5, -0.5)).toEqual({ x: 0.9, y: 0, width: 0.1, height: 0.1 });
+    const r = redimensionner({ x: 0.2, y: 0.2, width: 0.2, height: 0.2 }, "bd", 0.5, 0.6);
+    expect(r.x).toBeCloseTo(0.2); expect(r.width).toBeCloseTo(0.3); expect(r.height).toBeCloseTo(0.4);
+    expect(agrandir({ x: 0.9, y: 0, width: 0.05, height: 0.1 }, 0.5, -1).width).toBeCloseTo(0.1);
+  });
+
+  it("coût estimé selon le modèle réellement utilisé", async () => {
+    const { coutEstime } = await import("@/lib/vision/tarifs");
+    const c = { inputTokens: 10_000, outputTokens: 10_000, cacheReadTokens: 0, cacheWriteTokens: 0 };
+    expect(coutEstime({ ...c, model: "claude-sonnet-5-5" })).toBeCloseTo(0.12);
+    expect(coutEstime({ ...c, model: "claude-opus-5-5" })).toBeCloseTo(0.24);
+    expect(coutEstime({ ...c, model: "claude-opus-5" })).toBeCloseTo(0.3);
+    expect(coutEstime({ ...c, model: "modele-inconnu" })).toBeNull();
+  });
+
+  it("un cadre ajusté ou tracé par le joueur prime et rend la capture complète", () => {
+    const s = {
+      townHall: 15, imageSize: { width: 1000, height: 500 },
+      analysis: {
+        provider: "claude", isDemo: false, dataVersion: "x", archiveId: "abc12345678",
+        villageZone: { x: 0.1, y: 0.1, width: 0.8, height: 0.8 },
+        detections: [{ uid: "d1", box: { x: 0.1, y: 0.1, width: 0.2, height: 0.2 } }],
+      },
+      items: [
+        { uid: "d1", buildingId: "cannon", level: 10, confirmed: true, manual: false, box: { x: 0.12, y: 0.11, width: 0.1, height: 0.1 } },
+        { uid: "manuel:mortar:1", buildingId: "mortar", level: 8, confirmed: true, manual: true, box: { x: 0.5, y: 0.5, width: 0.05, height: 0.05 } },
+      ],
+    };
+    const c = construireContribution(s);
+    expect(c.annotations.map((a) => a.box.x)).toEqual([0.12, 0.5]);
+    expect(c.complete).toBe(true);
+    expect(c.analyseId).toBe("abc12345678");
+    expect(ContributionSchema.parse(c).villageZone).toEqual({ x: 0.1, y: 0.1, width: 0.8, height: 0.8 });
+    // Ajouté à la main SANS cadre : la capture n'est plus complète.
+    const sansCadre = construireContribution({ ...s, items: [...s.items, { uid: "manuel:x_bow:1", buildingId: "x_bow", level: 3, confirmed: true, manual: true }] });
+    expect(sansCadre.complete).toBe(false);
+  });
+
+  it("analyse brute archivée → exemple d'entraînement (lectures sûres seulement)", async () => {
+    const { contributionDepuisAnalyse } = await import("@/lib/vision/archive");
+    const c = contributionDepuisAnalyse({
+      id: "a1abcdefgh", recueLe: "", fichierImage: "a1abcdefgh.jpg", provider: "claude", image: { width: 1000, height: 500 },
+      townHallHint: null, dataVersion: "x", coutDollars: 0.1,
+      brut: {
+        isHomeVillage: true, townHall: { level: 15, confidence: 0.9 }, imageIssues: [],
+        villageZone: { x: 100, y: 50, width: 800, height: 400 },
+        detections: [
+          det({ box: { x: 100, y: 100, width: 50, height: 50 }, level: 12, levelConfidence: 0.9 }),
+          det({ box: { x: 300, y: 100, width: 50, height: 50 }, level: 7, levelConfidence: 0.4 }),
+          det({ box: { x: 500, y: 100, width: 50, height: 50 }, recognitionConfidence: 0.2 }),
+          det({ buildingId: null, box: { x: 700, y: 100, width: 50, height: 50 } }),
+        ],
+      },
+    });
+    expect(c.annotations).toHaveLength(2);
+    expect(c.annotations.map((a) => a.level)).toEqual([12, null]);
+    expect(c.annotations[0]!.box).toEqual({ x: 0.1, y: 0.2, width: 0.05, height: 0.1 });
+    expect(c.villageZone).toEqual({ x: 0.1, y: 0.1, width: 0.8, height: 0.8 });
+    expect(ContributionSchema.safeParse(c).success).toBe(true);
+  });
+
+  it("archive : enregistrée puis relue, sans perte", async () => {
+    const { archiverAnalyse, listerAnalyses } = await import("@/lib/vision/archive");
+    const racine = await mkdtemp(path.join(tmpdir(), "cp-archive-"));
+    const brut = analyse([det({})], { level: 14, confidence: 0.8 });
+    const id = await archiverAnalyse(Buffer.from("img"), "image/jpeg", {
+      provider: "claude", image: { width: 10, height: 10 }, townHallHint: null, dataVersion: "x", brut, coutDollars: 0.12,
+    }, racine);
+    const [a] = await listerAnalyses(racine);
+    expect(a!.id).toBe(id);
+    expect(a!.brut.detections).toHaveLength(1);
+    expect(a!.cheminImage.endsWith(".jpg")).toBe(true);
+    await rm(racine, { recursive: true, force: true });
+  });
+
+  it("la zone du village est normalisée par le post-traitement", () => {
+    const r = postprocess(GAME_DATA, { ...analyse([]), villageZone: { x: 100, y: 50, width: 800, height: 400 } },
+      { provider: "claude", isDemo: false, width: 1000, height: 500 });
+    expect(r.villageZone).toEqual({ x: 0.1, y: 0.1, width: 0.8, height: 0.8 });
+  });
+});

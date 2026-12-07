@@ -1,17 +1,34 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : fix: restaure .env.example** (supprimé par erreur ; aucune clé n'a été
-publiée, `.env.local` reste ignoré par git). Commit précédent : détecteur de villages — le site sait analyser une capture avec son propre détecteur (deux réseaux ONNX : bâtiments + type,
+**Dernier commit : feat: chaque analyse Claude archivée et cadres ajustables, pour entraîner
+le détecteur** — avant les premières analyses payantes : archivage automatique (image + sortie
+brute + coût), zone du village, cadres ajustables ou traçables dans la vérification, coût affiché,
+export des analyses brutes comme exemples, mesure gratuite de Claude. 87 tests, QA 141/141 +
+42/42 sur le détecteur. Commits précédents : restauration de `.env.example` ; détecteur — le site sait analyser une capture avec son propre détecteur (deux réseaux ONNX : bâtiments + type,
 puis niveau), seul ou en renfort de Claude (mode hybride) ; les joueurs peuvent donner leur
 capture vérifiée pour l'entraîner ; export, entraînement (Colab) et mesure/calibration prêts.
 81 tests, QA 141/141 + 30/30 sur le détecteur (paquet de modèles factice).
 
-Avancement global : 86 %
-`[█████████████████░░░]` 86 % (chaîne du détecteur complète mais pas encore de modèle entraîné :
+Avancement global : 87 %
+`[█████████████████░░░]` 87 % (chaîne du détecteur complète mais pas encore de modèle entraîné :
 il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de passe oublié à faire)
 
 ## ✅ Fonctionnalités terminées
+- **Rien de ce qu'une analyse a coûté n'est perdu** — `ARCHIVER_ANALYSES=1` (serveur
+  personnel) : chaque analyse est archivée dans `.data/dataset/analyses/` (image, sortie brute du
+  modèle, jetons, coût estimé). Claude renvoie aussi la **zone constructible du village** et des
+  cadres serrés (consigne renforcée, réponse jusqu'à 32 000 jetons pour ne jamais tronquer un
+  gros village). Le coût estimé s'affiche sous le titre (`lib/vision/tarifs.ts`) ; `VISION_EFFORT`
+  permet de dépenser moins.
+- **Cadres ajustables** (`components/CadreEdition.tsx`, `lib/cadre.ts`) — dans la vérification,
+  « Le cadre est mal placé ? Ajuste-le » (déplacer, tirer un coin, ou retracer ; clavier : flèches,
+  Maj + flèches, Entrée, Échap) et tracé immédiat du cadre d'un bâtiment oublié qu'on ajoute. Le
+  cadre du joueur prime partout (affichage, capture envoyée).
+- **Analyses brutes → exemples** : `exporter-dataset.ts --avec-analyses-brutes` ajoute les
+  analyses archivées non vérifiées (lectures sûres seulement, jamais en validation) ; la version
+  vérifiée d'une même capture l'emporte. `npm run eval -- --source archives` mesure Claude en
+  comparant ses analyses archivées à tes corrections, sans le rappeler.
 - **Détecteur de villages propre au site** (`lib/vision/detecteur/`, fournisseurs `detecteur` et
   `hybride`) — deux réseaux ONNX : un détecteur YOLO repère chaque bâtiment et son **type**
   (confiance de reconnaissance), un classifieur lit le **niveau** sur le bâtiment découpé
@@ -132,23 +149,26 @@ il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de p
 
 ## ⏳ Reste à faire (par priorité)
 1. [M] Essayer l'analyse réelle avec une vraie capture (`ANTHROPIC_API_KEY` dans `.env.local`).
-2. [L] Entraîner le premier détecteur : récolter des captures vérifiées (analyse Claude +
+2. [M] Générateur de faux villages : découper automatiquement les bâtiments vérifiés et les
+   fonds d'herbe (dans la zone du village), puis assembler des milliers de villages artificiels
+   pour l'entraînement.
+3. [L] Entraîner le premier détecteur : récolter des captures vérifiées (analyse Claude +
    vérification + don), exporter, entraîner sur Colab, installer le paquet en mode `hybride`,
    puis mesurer et calibrer avec `npm run eval` sur des captures jamais vues (`eval/captures/`).
    Il faut quelques centaines de captures complètes pour les cadres, et beaucoup plus pour lire
-   tous les niveaux. Option à étudier : dessiner un cadre pour un bâtiment manqué.
-3. [M] SEO technique et AI SEO (seo-marketing) : URL canonique, `robots.txt`, `sitemap.xml`,
+   tous les niveaux.
+4. [M] SEO technique et AI SEO (seo-marketing) : URL canonique, `robots.txt`, `sitemap.xml`,
    `llms.txt`, image Open Graph originale (canvas-design), relecture des textes.
-4. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
+5. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
 
-5. [M] Essayer l'import par tag avec une vraie clé de l'API officielle (developer.clashofclans.com,
+6. [M] Essayer l'import par tag avec une vraie clé de l'API officielle (developer.clashofclans.com,
    liée à l'adresse IP du serveur) ; vérifier que les brigades figurent bien dans la réponse.
-6. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
+7. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
    avant de les intégrer au calcul. Attendre le niveau du laboratoire avant ses recherches.
 
-7. [M] Mot de passe oublié et vérification de l'e-mail : choisir un service d'envoi d'e-mails.
-8. [M] Hébergement : disque persistant pour `.data/` (ou base hébergée si serverless).
-9. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
+8. [M] Mot de passe oublié et vérification de l'e-mail : choisir un service d'envoi d'e-mails.
+9. [M] Hébergement : disque persistant pour `.data/` (ou base hébergée si serverless).
+10. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
    Open Graph tirée de la vallée.
 
 ## 🐞 Bugs connus

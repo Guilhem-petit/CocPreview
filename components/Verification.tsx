@@ -4,7 +4,7 @@
  * premier (fiabilité × impact en temps). Chaque élément montre ses DEUX scores (type, niveau),
  * les niveaux alternatifs, et se confirme ou se corrige en un geste.
  */
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { GAME_DATA } from "@/lib/game-data";
 import { countAt, findBuilding, maxLevelAt } from "@/lib/game-data/rules";
 import { simulate } from "@/lib/engine/simulate";
@@ -14,6 +14,7 @@ import { RELIABILITY_LABEL, reliabilityOf, type Reliability } from "@/lib/verifi
 import type { ItemState, Session } from "@/lib/session";
 import { detectionMap, toInstances, toVerificationItems } from "@/lib/village";
 import type { Box } from "@/lib/vision/types";
+import { BarreCadre, CalqueCadre } from "./CadreEdition";
 
 const nomDe = (id: string | null, label?: string) =>
   id ? findBuilding(GAME_DATA, id)?.nameFr ?? id : `Non reconnu${label ? ` : « ${label} »` : ""}`;
@@ -88,6 +89,23 @@ export function Verification({ session, onItems, onDone }: {
   const [changerType, setChangerType] = useState(false);
   const [toutVoir, setToutVoir] = useState(false);
 
+  // Ajuster ou tracer le cadre d'un bâtiment (entraînement du détecteur du site).
+  const carteRef = useRef<HTMLDivElement>(null);
+  const [edition, setEdition] = useState<string | null>(null);
+  const [brouillon, setBrouillon] = useState<Box | null>(null);
+  const boxDe = (uid: string): Box | undefined => session.items.find((i) => i.uid === uid)?.box ?? dets.get(uid)?.box;
+  const editer = (uid: string) => {
+    setSelUid(uid);
+    setEdition(uid);
+    setBrouillon(boxDe(uid) ?? null);
+    document.querySelector(".map-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const validerCadre = (b: Box) => {
+    if (edition) onItems(session.items.map((i) => (i.uid === edition ? { ...i, box: b } : i)));
+    setEdition(null);
+  };
+  const nomEdition = edition ? nomDe(session.items.find((i) => i.uid === edition)?.buildingId ?? null, dets.get(edition)?.label) : "";
+
   const verts = aVerifier.filter((p) => p.reliability === "vert" && (p.recognitionConfidence ?? 0) >= 0.9);
 
   const maj = (uid: string, patch: Partial<ItemState>, avancer = false) => {
@@ -110,7 +128,15 @@ export function Verification({ session, onItems, onDone }: {
     const uid = `manuel:${buildingId}:${session.items.filter((i) => i.uid.startsWith(`manuel:${buildingId}:`)).length + 1}`;
     onItems([...session.items, { uid, buildingId, level: null, confirmed: false, manual: true }]);
     setSelUid(uid);
-    document.getElementById("detail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (session.imageUrl) {
+      // Bâtiment oublié par l'analyse : on propose tout de suite de tracer son cadre (annulable
+      // s'il est vraiment hors de la capture).
+      setEdition(uid);
+      setBrouillon(null);
+      document.querySelector(".map-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      document.getElementById("detail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   const typesPossibles = useMemo(
@@ -151,27 +177,39 @@ export function Verification({ session, onItems, onDone }: {
 
       <div className="verif-grid">
         <div className="map-wrap">
-          <div className={`map${session.imageUrl ? "" : " map-demo"}`} style={{ aspectRatio: ratio }}>
+          <div ref={carteRef} className={`map${session.imageUrl ? "" : " map-demo"}`} style={{ aspectRatio: ratio }}>
             {session.imageUrl && (
               // eslint-disable-next-line @next/next/no-img-element -- image locale (data URL) du joueur
               <img src={session.imageUrl} alt="Ta capture du village" />
             )}
+            {session.analysis.villageZone && (
+              <div className="map-zone" aria-hidden="true" style={{
+                left: `${session.analysis.villageZone.x * 100}%`, top: `${session.analysis.villageZone.y * 100}%`,
+                width: `${session.analysis.villageZone.width * 100}%`, height: `${session.analysis.villageZone.height * 100}%`,
+              }}><span>Zone du village</span></div>
+            )}
             {prio.map((p) => {
+              const box = boxDe(p.uid);
+              if (!box) return null;
               const d = dets.get(p.uid);
-              if (!d) return null;
               const actif = courant?.uid === p.uid;
               return (
                 <button key={p.uid} type="button"
                   className={`map-box rel-${p.confirmed ? "ok" : p.reliability}${actif ? " is-active" : ""}`}
-                  style={{ left: `${d.box.x * 100}%`, top: `${d.box.y * 100}%`, width: `${d.box.width * 100}%`, height: `${d.box.height * 100}%` }}
-                  aria-label={`${nomDe(p.buildingId, d.label)}, niveau ${p.level ?? "inconnu"}, ${p.confirmed ? "vérifié" : RELIABILITY_LABEL[p.reliability]}`}
+                  style={{ left: `${box.x * 100}%`, top: `${box.y * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` }}
+                  aria-label={`${nomDe(p.buildingId, d?.label)}, niveau ${p.level ?? "inconnu"}, ${p.confirmed ? "vérifié" : RELIABILITY_LABEL[p.reliability]}`}
                   aria-pressed={actif}
                   onClick={() => { setSelUid(p.uid); setChangerType(false); }}>
                   {!p.confirmed && p.rank <= 99 ? <span className="map-rank">{p.rank}</span> : null}
                 </button>
               );
             })}
+            {edition && (
+              <CalqueCadre carte={carteRef} cadre={brouillon} setCadre={setBrouillon} nom={nomEdition}
+                onValider={validerCadre} onAnnuler={() => setEdition(null)} />
+            )}
           </div>
+          {edition && <BarreCadre cadre={brouillon} nom={nomEdition} onValider={validerCadre} onAnnuler={() => setEdition(null)} />}
           <p className="small muted">
             {session.imageUrl ? "Touche un bâtiment pour le vérifier."
               : session.analysis.isDemo ? "Plan schématique du village de démonstration."
@@ -184,7 +222,8 @@ export function Verification({ session, onItems, onDone }: {
           {courant ? (
             <Detail key={courant.uid} p={courant} session={session} th={th} calibre={calibre}
               changerType={changerType} setChangerType={setChangerType} typesPossibles={typesPossibles}
-              onPatch={(patch, avancer) => maj(courant.uid, patch, avancer)} onSkip={() => suivantApres(courant.uid)} />
+              onPatch={(patch, avancer) => maj(courant.uid, patch, avancer)} onSkip={() => suivantApres(courant.uid)}
+              box={boxDe(courant.uid)} onCadre={session.imageUrl ? () => editer(courant.uid) : undefined} />
           ) : (
             <div className="card stack">
               <h2 className="h3">Vérification terminée</h2>
@@ -268,7 +307,7 @@ function FileItem({ p, label, actif, onClick }: { p: PrioritizedItem; label?: st
   );
 }
 
-function Detail({ p, session, th, calibre, changerType, setChangerType, typesPossibles, onPatch, onSkip }: {
+function Detail({ p, session, th, calibre, changerType, setChangerType, typesPossibles, onPatch, onSkip, box, onCadre }: {
   p: PrioritizedItem;
   session: Session;
   th: number;
@@ -278,6 +317,10 @@ function Detail({ p, session, th, calibre, changerType, setChangerType, typesPos
   typesPossibles: { id: string; nameFr: string }[];
   onPatch: (patch: Partial<ItemState>, avancer?: boolean) => void;
   onSkip: () => void;
+  /** Cadre actuel (ajusté par le joueur ou proposé par l'analyse). */
+  box?: Box;
+  /** Ouvre l'ajustement ou le tracé du cadre sur la capture (si l'image est disponible). */
+  onCadre?: () => void;
 }) {
   const d = session.analysis.detections.find((x) => x.uid === p.uid);
   const item = session.items.find((i) => i.uid === p.uid)!;
@@ -291,8 +334,8 @@ function Detail({ p, session, th, calibre, changerType, setChangerType, typesPos
   return (
     <article className="card stack detail-card" aria-labelledby="detail-titre">
       <div className="detail-head">
-        {session.imageUrl && d ? (
-          <div className="thumb" style={cropStyle(session.imageUrl, d.box)} role="img" aria-label={`Zone de la capture : ${nomDe(p.buildingId, d.label)}`} />
+        {session.imageUrl && box ? (
+          <div className="thumb" style={cropStyle(session.imageUrl, box)} role="img" aria-label={`Zone de la capture : ${nomDe(p.buildingId, d?.label)}`} />
         ) : (
           <div className="thumb thumb-empty" aria-hidden="true">{item.manual ? "+" : "?"}</div>
         )}
@@ -332,6 +375,11 @@ function Detail({ p, session, th, calibre, changerType, setChangerType, typesPos
         </div>
       ) : (
         <button type="button" className="link-btn small" onClick={() => setChangerType(true)}>Ce n&apos;est pas ce bâtiment ?</button>
+      )}
+      {onCadre && !item.uid.startsWith("r:") && (
+        <button type="button" className="link-btn small" onClick={onCadre}>
+          {box ? (item.box ? "Réajuster le cadre" : "Le cadre est mal placé ? Ajuste-le") : "Tracer son cadre sur la capture"}
+        </button>
       )}
 
       {b && (

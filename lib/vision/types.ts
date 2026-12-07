@@ -36,18 +36,40 @@ export const RawDetectionSchema = z.object({
   note: z.string().nullable(),
 });
 
-export const RawAnalysisSchema = z.object({
+/** Ce que le modèle renvoie (sortie structurée de Claude). */
+export const ModelAnalysisSchema = z.object({
   /** Est-ce bien le village principal ? */
   isHomeVillage: z.boolean(),
   townHall: z.object({ level: z.number().int().nullable(), confidence: z.number().nullable() }),
+  /**
+   * Zone constructible du village (le losange où l'on peut poser des bâtiments), en pixels ;
+   * tout ce qui est dehors (arbres, rochers, décor) est ignoré. null si elle n'est pas visible.
+   */
+  villageZone: BoxSchema.nullable(),
   detections: z.array(RawDetectionSchema),
   /** Problèmes de capture constatés (flou, zoom insuffisant, menus ouverts…), en français. */
   imageIssues: z.array(z.string()),
 });
 
+/** Consommation d'une analyse payante (pour suivre le budget). */
+export const ConsommationSchema = z.object({
+  model: z.string(),
+  inputTokens: z.number(),
+  outputTokens: z.number(),
+  cacheReadTokens: z.number(),
+  cacheWriteTokens: z.number(),
+});
+
+/** Sortie brute d'un fournisseur : celle du modèle, zone facultative, consommation éventuelle. */
+export const RawAnalysisSchema = ModelAnalysisSchema.extend({
+  villageZone: BoxSchema.nullable().optional(),
+  consommation: ConsommationSchema.optional(),
+});
+
 export type Box = z.infer<typeof BoxSchema>;
 export type RawDetection = z.infer<typeof RawDetectionSchema>;
 export type RawAnalysis = z.infer<typeof RawAnalysisSchema>;
+export type Consommation = z.infer<typeof ConsommationSchema>;
 
 export interface VisionInput {
   image: Buffer;
@@ -104,4 +126,10 @@ export interface AnalysisResult {
   imageIssues: string[];
   warnings: string[];
   dataVersion: string;
+  /** Zone constructible du village, normalisée (0 à 1) ; null si inconnue. */
+  villageZone?: Box | null;
+  /** Identifiant de l'analyse brute archivée sur le serveur (entraînement du détecteur). */
+  archiveId?: string;
+  /** Coût estimé d'une analyse payante. */
+  cout?: { model: string; dollars: number | null; inputTokens: number; outputTokens: number };
 }

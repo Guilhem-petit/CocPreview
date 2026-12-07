@@ -8,7 +8,8 @@
  *   townHall : HDV confirmé par le joueur (facultatif)
  *   demo     : "1" pour le mode démonstration (aucune IA, données fictives)
  *
- * L'image est traitée en mémoire et n'est jamais enregistrée.
+ * L'image est traitée en mémoire et n'est pas enregistrée, sauf sur un serveur personnel où
+ * ARCHIVER_ANALYSES=1 : l'image et la sortie brute sont alors archivées (entraînement du détecteur).
  */
 import { NextResponse } from "next/server";
 import { GAME_DATA } from "@/lib/game-data";
@@ -16,6 +17,8 @@ import { catalogFor, getProvider } from "@/lib/vision";
 import { postprocess } from "@/lib/vision/postprocess";
 import { toVisionError } from "@/lib/vision/providers/claude";
 import { DEMO_SIZE } from "@/lib/vision/providers/demo";
+import { archivageActif, archiverAnalyse } from "@/lib/vision/archive";
+import { coutEstime } from "@/lib/vision/tarifs";
 import type { VisionInput } from "@/lib/vision/types";
 
 export const runtime = "nodejs";
@@ -70,6 +73,27 @@ export async function POST(req: Request) {
       height: input.height,
       townHallHint,
     });
+    if (raw.consommation) {
+      const c = raw.consommation;
+      result.cout = { model: c.model, dollars: coutEstime(c), inputTokens: c.inputTokens + c.cacheReadTokens + c.cacheWriteTokens, outputTokens: c.outputTokens };
+      console.info(`[analyse] ${c.model} : ${c.inputTokens} + ${c.cacheReadTokens} (cache) jetons d'entrée, ${c.outputTokens} de sortie, ≈ ${result.cout.dollars?.toFixed(3) ?? "?"} $`);
+    }
+    // Archive brute (serveur personnel) : rien de ce que l'analyse a coûté n'est perdu.
+    if (!provider.isDemo && archivageActif()) {
+      try {
+        result.archiveId = await archiverAnalyse(input.image, input.mimeType, {
+          provider: provider.id,
+          image: { width: input.width, height: input.height },
+          townHallHint: townHallHint ?? null,
+          dataVersion: GAME_DATA.meta.dataVersion,
+          brut: raw,
+          coutDollars: result.cout?.dollars ?? null,
+        });
+      } catch (e) {
+        console.error("[analyse] archivage impossible", e);
+        result.warnings.push("L'analyse n'a pas pu être archivée sur le serveur (voir le journal).");
+      }
+    }
     if (provider.isDemo && !demo) {
       result.warnings.unshift("Aucune IA n'est configurée sur ce serveur : voici un village de DÉMONSTRATION, sans rapport avec ta capture.");
     }
