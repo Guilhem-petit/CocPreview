@@ -11,7 +11,7 @@ type Geste = { type: "tracer"; x: number; y: number } | { type: "deplacer"; x: n
 
 /** Calque posé sur la capture (à placer DANS la carte, qui est en position relative). */
 export function CalqueCadre({ carte, cadre, setCadre, nom, onValider, onAnnuler }: {
-  carte: RefObject<HTMLDivElement | null>;
+  carte: RefObject<HTMLElement | null>;
   cadre: Box | null;
   setCadre: (f: (c: Box | null) => Box | null) => void;
   nom: string;
@@ -76,14 +76,19 @@ export function CalqueCadre({ carte, cadre, setCadre, nom, onValider, onAnnuler 
   );
 }
 
+/** Consigne pour la zone du village (avant ou après l'analyse). */
+export const CONSIGNE_ZONE = "Zone du village : englobe tout le losange d'herbe où se posent les bâtiments, bordure comprise, sans l'interface du jeu.";
+
 /** Barre d'actions sous la capture pendant l'édition. */
-export function BarreCadre({ cadre, nom, onValider, onAnnuler }: {
+export function BarreCadre({ cadre, nom, onValider, onAnnuler, consigne }: {
   cadre: Box | null; nom: string; onValider: (b: Box) => void; onAnnuler: () => void;
+  /** Texte d'aide quand un cadre existe (par défaut : celui d'un bâtiment). */
+  consigne?: string;
 }) {
   return (
     <div className="cadre-barre" role="group" aria-label="Édition du cadre">
       <p className="small">
-        {cadre ? `Cadre de ${nom} : serre-le au plus près du bâtiment, socle compris.` : `Trace le cadre de ${nom} : glisse sur la capture d'un coin à l'autre.`}
+        {cadre ? (consigne ?? `Cadre de ${nom} : serre-le au plus près du bâtiment, socle compris.`) : `Trace le cadre de ${nom} : glisse sur la capture d'un coin à l'autre.`}
       </p>
       <div className="row">
         <button type="button" className="btn btn-sm btn-primary" disabled={!cadre || !assezGrand(cadre)} onClick={() => cadre && onValider(cadre)}>

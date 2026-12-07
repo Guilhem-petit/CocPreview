@@ -60,11 +60,18 @@ export interface SessionPourContribution {
     archiveId?: string;
     villageZone?: { x: number; y: number; width: number; height: number } | null;
   };
+  /** Zone du village recadrée par le joueur (normalisée) ; prime sur celle de l'analyse. */
+  villageZone?: { x: number; y: number; width: number; height: number };
   items: {
     uid: string; buildingId: string | null; level: number | null; confirmed: boolean; manual: boolean; ignored?: boolean;
     /** Cadre ajusté ou tracé par le joueur (normalisé) ; prime sur celui de l'analyse. */
     box?: { x: number; y: number; width: number; height: number };
   }[];
+}
+
+function zoneRetenue(s: SessionPourContribution) {
+  const z = s.villageZone ?? s.analysis.villageZone;
+  return z ? borner(z) : null;
 }
 
 const borner = (b: { x: number; y: number; width: number; height: number }) => {
@@ -103,7 +110,7 @@ export function construireContribution(s: SessionPourContribution): Contribution
     ecartees,
     complete: aVerifier === 0 && ajouts === 0 && annotations.length > 0,
     ...(s.analysis.archiveId ? { analyseId: s.analysis.archiveId } : {}),
-    villageZone: s.analysis.villageZone ? borner(s.analysis.villageZone) : null,
+    villageZone: zoneRetenue(s),
   };
 }
 

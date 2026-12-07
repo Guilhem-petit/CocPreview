@@ -132,4 +132,15 @@ describe("analyse Claude en deux temps", () => {
     expect(b.appels).toHaveLength(1);
     expect(b.appels[0]).not.toContain("ÉTAPE");
   });
+
+  it("zone cadrée par le joueur : pas de vue d'ensemble, tuiles dans sa zone", async () => {
+    const { p, appels } = fournisseur(() => ({ ...vide, townHall: { level: 16, confidence: 0.7 }, detections: [det("cannon", { x: 0, y: 0, width: 30, height: 30 })] }));
+    const zone = { x: 400, y: 300, width: 300, height: 200 };
+    const r = await p.analyze({ image: await capture(1000, 600), mimeType: "image/png", width: 1000, height: 600, zone }, []);
+    expect(appels).toHaveLength(4);
+    expect(appels.every((t) => !t.includes("ÉTAPE 1"))).toBe(true);
+    expect(r.villageZone).toEqual(zone);
+    expect(r.townHall.level).toBe(16);
+    for (const d of r.detections) expect(d.box.x).toBeGreaterThanOrEqual(zone.x - zone.width * 0.05);
+  });
 });

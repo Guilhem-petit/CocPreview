@@ -39,6 +39,13 @@ export interface Session {
   settings: EngineSettings;
   /** Tag joueur lu via l'API officielle (pour actualiser le profil plus tard). */
   tag?: string;
+  /** Zone du village recadrée par le joueur (normalisée) ; prime sur celle de l'analyse. */
+  villageZone?: Box;
+}
+
+/** Zone du village retenue : celle du joueur, sinon celle de l'analyse. */
+export function zoneVillage(s: Session): Box | null {
+  return s.villageZone ?? s.analysis.villageZone ?? null;
 }
 
 const CLE_TRAVAIL = "clash-progress:session";

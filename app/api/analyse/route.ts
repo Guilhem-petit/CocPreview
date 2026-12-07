@@ -7,6 +7,8 @@
  *   width    : largeur de l'image envoyée (px)
  *   height   : hauteur de l'image envoyée (px)
  *   townHall : HDV confirmé par le joueur (facultatif)
+ *   zone     : zone du village cadrée par le joueur, JSON {x, y, width, height} en part de
+ *              l'image (0 à 1), facultatif : l'analyse se limite alors à cette zone
  *   demo     : "1" pour le mode démonstration (aucune IA, données fictives)
  *
  * L'image est traitée en mémoire et n'est pas enregistrée, sauf sur un serveur personnel où
@@ -20,7 +22,7 @@ import { toVisionError } from "@/lib/vision/providers/claude";
 import { DEMO_SIZE } from "@/lib/vision/providers/demo";
 import { archivageActif, archiverAnalyse } from "@/lib/vision/archive";
 import { coutEstime } from "@/lib/vision/tarifs";
-import type { VisionInput } from "@/lib/vision/types";
+import { BoxSchema, type Box, type VisionInput } from "@/lib/vision/types";
 
 export const runtime = "nodejs";
 // Vue d'ensemble puis tuiles analysées en parallèle : compter jusqu'à quelques minutes.
@@ -31,6 +33,22 @@ const MAX_BYTES = 10 * 1024 * 1024;
 
 function erreur(message: string, status: number) {
   return NextResponse.json({ error: message }, { status });
+}
+
+/** Zone cadrée par le joueur (normalisée) → pixels ; ignorée si absente ou incohérente. */
+function lireZone(valeur: FormDataEntryValue | null, width: number, height: number): Box | undefined {
+  if (typeof valeur !== "string" || !valeur) return undefined;
+  let brut: unknown;
+  try {
+    brut = JSON.parse(valeur);
+  } catch {
+    return undefined;
+  }
+  const z = BoxSchema.safeParse(brut);
+  if (!z.success) return undefined;
+  const { x, y, width: w, height: h } = z.data;
+  if (!(x >= 0 && y >= 0 && w >= 0.05 && h >= 0.05 && x + w <= 1.001 && y + h <= 1.001)) return undefined;
+  return { x: x * width, y: y * height, width: w * width, height: h * height };
 }
 
 export async function POST(req: Request) {
@@ -63,6 +81,7 @@ export async function POST(req: Request) {
       width,
       height,
       townHallHint,
+      zone: lireZone(form.get("zone"), width, height),
     };
   }
 

@@ -60,7 +60,13 @@ legend { font-weight: 600; font-size: .9rem; margin-bottom: 8px; padding: 0; }
 .dropzone.has-preview { padding: 6px; border-style: solid; }
 .dropzone-empty { color: var(--text-muted); display: grid; justify-items: center; gap: 8px; }
 .dropzone-empty p { margin: 0; color: var(--text); }
-.dropzone-preview { border-radius: 8px; max-height: 260px; width: auto; object-fit: contain; }
+.dropzone-preview { border-radius: 8px; max-height: 260px; width: auto; object-fit: contain; display: block; }
+/* Calque de cadrage posé exactement sur l'image (la zone s'exprime en part de l'image). */
+.preview-cadre { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.dropzone.is-cadrage .dropzone-preview { max-height: 75vh; max-width: 100%; }
+.preview-cadre .map-zone span { line-height: 1.2; }
+.cadrage-info { display: grid; gap: 8px; margin-top: 12px; }
+.cadrage-info p { margin: 0; }
 .dropzone-busy { position: absolute; inset: auto 0 8px; margin: 0; font-size: .875rem; color: var(--text-muted); }
 .uploader-actions label.btn { cursor: pointer; }
 .uploader input[type="file"]:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 3px; }

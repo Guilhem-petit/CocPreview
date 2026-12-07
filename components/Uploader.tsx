@@ -7,6 +7,8 @@
  */
 import { useCallback, useId, useRef, useState } from "react";
 import { resizedSize } from "@/lib/vision/image-size";
+import type { Box } from "@/lib/vision/types";
+import { BarreCadre, CalqueCadre, CONSIGNE_ZONE } from "./CadreEdition";
 import { assessQuality, laplacianVariance, toGray, type QualityReport } from "@/lib/vision/quality";
 
 export interface PreparedImage {
@@ -15,6 +17,8 @@ export interface PreparedImage {
   width: number;
   height: number;
   quality: QualityReport;
+  /** Zone du village cadrée par le joueur (normalisée) : l'analyse ne lit que celle-ci. */
+  zone?: Box | null;
 }
 
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -66,6 +70,17 @@ export function Uploader({ onReady, disabled }: { onReady: (img: PreparedImage |
   const [preview, setPreview] = useState<PreparedImage | null>(null);
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const cadreRef = useRef<HTMLSpanElement>(null);
+  const [cadrage, setCadrage] = useState(false);
+  const [brouillon, setBrouillon] = useState<Box | null>(null);
+
+  const changerZone = (zone: Box | null) => {
+    if (!preview) return;
+    const img = { ...preview, zone };
+    setPreview(img);
+    onReady(img);
+    setCadrage(false);
+  };
 
   const handle = useCallback(async (file: File | undefined) => {
     setError(null);
@@ -82,6 +97,7 @@ export function Uploader({ onReady, disabled }: { onReady: (img: PreparedImage |
     try {
       const img = await prepare(file);
       setPreview(img);
+      setCadrage(false);
       onReady(img);
     } catch {
       setError("Impossible de lire cette image. Essaie une autre capture.");
@@ -94,14 +110,26 @@ export function Uploader({ onReady, disabled }: { onReady: (img: PreparedImage |
   return (
     <div className="uploader">
       <div
-        className={`dropzone${drag ? " is-drag" : ""}${preview ? " has-preview" : ""}`}
+        className={`dropzone${drag ? " is-drag" : ""}${preview ? " has-preview" : ""}${cadrage ? " is-cadrage" : ""}`}
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); void handle(e.dataTransfer.files[0]); }}
       >
         {preview ? (
-          // eslint-disable-next-line @next/next/no-img-element -- aperçu local (data URL), pas d'optimisation possible
-          <img src={preview.dataUrl} alt="Aperçu de ta capture du village" className="dropzone-preview" />
+          <span ref={cadreRef} className="preview-cadre">
+            {/* eslint-disable-next-line @next/next/no-img-element -- aperçu local (data URL), pas d'optimisation possible */}
+            <img src={preview.dataUrl} alt="Aperçu de ta capture du village" className="dropzone-preview" />
+            {preview.zone && !cadrage && (
+              <span className="map-zone" aria-hidden="true" style={{
+                left: `${preview.zone.x * 100}%`, top: `${preview.zone.y * 100}%`,
+                width: `${preview.zone.width * 100}%`, height: `${preview.zone.height * 100}%`,
+              }}><span>Zone du village</span></span>
+            )}
+            {cadrage && (
+              <CalqueCadre carte={cadreRef} cadre={brouillon} setCadre={setBrouillon} nom="la zone du village"
+                onValider={(b) => changerZone(b)} onAnnuler={() => setCadrage(false)} />
+            )}
+          </span>
         ) : (
           <div className="dropzone-empty">
             <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -127,6 +155,27 @@ export function Uploader({ onReady, disabled }: { onReady: (img: PreparedImage |
         )}
       </div>
 
+      {preview && cadrage && (
+        <BarreCadre cadre={brouillon} nom="la zone du village" consigne={CONSIGNE_ZONE}
+          onValider={(b) => changerZone(b)} onAnnuler={() => setCadrage(false)} />
+      )}
+      {preview && !cadrage && !disabled && (
+        <div className="cadrage-info">
+          <p className="small">
+            {preview.zone
+              ? "Zone du village cadrée : seule cette partie sera analysée, découpée en morceaux agrandis."
+              : "Conseillé : cadre le village. L'analyse ne lira que cette zone (sans l'interface ni le décor autour), agrandie, et coûtera un appel de moins."}
+          </p>
+          <div className="row">
+            <button type="button" className="btn btn-sm" onClick={() => { setBrouillon(preview.zone ?? null); setCadrage(true); }}>
+              {preview.zone ? "Recadrer le village" : "Cadrer le village"}
+            </button>
+            {preview.zone && (
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => changerZone(null)}>Retirer le cadre</button>
+            )}
+          </div>
+        </div>
+      )}
       {error && <p className="alert alert-warn" role="alert">{error}</p>}
       {preview && preview.quality.issues.length > 0 && (
         <div className="alert alert-warn" role="status">

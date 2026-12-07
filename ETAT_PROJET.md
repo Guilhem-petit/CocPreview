@@ -1,17 +1,23 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: analyse Claude par tuiles agrandies** — la première vraie analyse
-(village HDV 17 complet) n'a relevé que 16 bâtiments sur environ 150, tous sans niveau : sur une
-vue entière, un bâtiment ne fait que quelques dizaines de pixels. Désormais une vue d'ensemble
-repère la zone du village, l'HDV et les défauts, puis la zone est relue en 2 × 2 tuiles agrandies
-(en parallèle) et les doublons entre tuiles sont retirés (98 tests).
+**Dernier commit : feat: cadrer et recadrer la zone du village** — le cadre automatique de
+la zone du village était mal placé (il coupait la partie gauche du village, que les tuiles
+n'auraient donc jamais lue). Le joueur peut maintenant cadrer le village AVANT l'analyse
+(l'analyse ne lit que sa zone, sans vue d'ensemble : un appel de moins) et recadrer la zone
+pendant la vérification (pour le jeu de données). Commit précédent : analyse Claude par tuiles
+agrandies (100 tests).
 
 Avancement global : 87 %
 `[█████████████████░░░]` 87 % (chaîne du détecteur complète mais pas encore de modèle entraîné :
 il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de passe oublié à faire)
 
 ## ✅ Fonctionnalités terminées
+- **Cadrer le village** — à l'import, « Cadrer le village » (conseillé) : le joueur trace la zone
+  du village sur l'aperçu ; elle est envoyée à `/api/analyse` (`zone`, normalisée, contrôlée) et
+  Claude ne lit que les tuiles de cette zone, sans vue d'ensemble. Pendant la vérification, « La
+  zone du village est mal placée ? Recadre-la » : la zone du joueur (`Session.villageZone`) prime
+  sur celle de l'analyse, à l'affichage comme dans la capture envoyée au jeu de données.
 - **Analyse Claude par tuiles** (`lib/vision/tuiles.ts`, `providers/claude.ts`) — 1) vue
   d'ensemble (village principal ?, HDV, zone constructible, défauts ; aucune détection) ; si ce
   n'est pas le village principal, on s'arrête là (un seul appel facturé) ; 2) la zone est

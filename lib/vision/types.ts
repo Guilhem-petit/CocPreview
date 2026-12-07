@@ -79,6 +79,8 @@ export interface VisionInput {
   height: number;
   /** HDV déclaré par le joueur ou lu via l'API officielle, s'il est connu. */
   townHallHint?: number;
+  /** Zone du village cadrée par le joueur, en pixels de l'image : l'analyse s'y limite. */
+  zone?: Box;
 }
 
 export interface VisionProvider {

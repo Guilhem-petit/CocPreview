@@ -341,6 +341,9 @@ describe("cadres, coût et archives (préparation des premières analyses)", () 
     expect(c.complete).toBe(true);
     expect(c.analyseId).toBe("abc12345678");
     expect(ContributionSchema.parse(c).villageZone).toEqual({ x: 0.1, y: 0.1, width: 0.8, height: 0.8 });
+    // Zone du village recadrée par le joueur : elle prime sur celle de l'analyse.
+    expect(construireContribution({ ...s, villageZone: { x: 0.05, y: 0.1, width: 0.9, height: 0.85 } }).villageZone)
+      .toEqual({ x: 0.05, y: 0.1, width: 0.9, height: 0.85 });
     // Ajouté à la main SANS cadre : la capture n'est plus complète.
     const sansCadre = construireContribution({ ...s, items: [...s.items, { uid: "manuel:x_bow:1", buildingId: "x_bow", level: 3, confirmed: true, manual: true }] });
     expect(sansCadre.complete).toBe(false);

@@ -11,10 +11,13 @@ import { simulate } from "@/lib/engine/simulate";
 import { formatDuration, formatPercent } from "@/lib/format";
 import { prioritize, type PrioritizedItem } from "@/lib/verification/priority";
 import { RELIABILITY_LABEL, reliabilityOf, type Reliability } from "@/lib/verification/thresholds";
-import type { ItemState, Session } from "@/lib/session";
+import { zoneVillage, type ItemState, type Session } from "@/lib/session";
 import { detectionMap, toInstances, toVerificationItems } from "@/lib/village";
 import type { Box } from "@/lib/vision/types";
-import { BarreCadre, CalqueCadre } from "./CadreEdition";
+import { BarreCadre, CalqueCadre, CONSIGNE_ZONE } from "./CadreEdition";
+
+/** Identifiant d'édition réservé à la zone du village. */
+const ZONE = "__zone__";
 
 const nomDe = (id: string | null, label?: string) =>
   id ? findBuilding(GAME_DATA, id)?.nameFr ?? id : `Non reconnu${label ? ` : « ${label} »` : ""}`;
@@ -62,9 +65,10 @@ function Score({ label, value, calibrated }: { label: string; value: number | nu
   );
 }
 
-export function Verification({ session, onItems, onDone }: {
+export function Verification({ session, onItems, onZone, onDone }: {
   session: Session;
   onItems: (items: ItemState[]) => void;
+  onZone?: (zone: Box) => void;
   onDone: () => void;
 }) {
   const th = session.townHall!;
@@ -100,11 +104,19 @@ export function Verification({ session, onItems, onDone }: {
     setBrouillon(boxDe(uid) ?? null);
     document.querySelector(".map-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+  const zone = zoneVillage(session);
+  const editerZone = () => {
+    setEdition(ZONE);
+    setBrouillon(zone);
+    document.querySelector(".map-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const validerCadre = (b: Box) => {
-    if (edition) onItems(session.items.map((i) => (i.uid === edition ? { ...i, box: b } : i)));
+    if (edition === ZONE) onZone?.(b);
+    else if (edition) onItems(session.items.map((i) => (i.uid === edition ? { ...i, box: b } : i)));
     setEdition(null);
   };
-  const nomEdition = edition ? nomDe(session.items.find((i) => i.uid === edition)?.buildingId ?? null, dets.get(edition)?.label) : "";
+  const nomEdition = edition === ZONE ? "la zone du village"
+    : edition ? nomDe(session.items.find((i) => i.uid === edition)?.buildingId ?? null, dets.get(edition)?.label) : "";
 
   const verts = aVerifier.filter((p) => p.reliability === "vert" && (p.recognitionConfidence ?? 0) >= 0.9);
 
@@ -182,10 +194,9 @@ export function Verification({ session, onItems, onDone }: {
               // eslint-disable-next-line @next/next/no-img-element -- image locale (data URL) du joueur
               <img src={session.imageUrl} alt="Ta capture du village" />
             )}
-            {session.analysis.villageZone && (
+            {zone && edition !== ZONE && (
               <div className="map-zone" aria-hidden="true" style={{
-                left: `${session.analysis.villageZone.x * 100}%`, top: `${session.analysis.villageZone.y * 100}%`,
-                width: `${session.analysis.villageZone.width * 100}%`, height: `${session.analysis.villageZone.height * 100}%`,
+                left: `${zone.x * 100}%`, top: `${zone.y * 100}%`, width: `${zone.width * 100}%`, height: `${zone.height * 100}%`,
               }}><span>Zone du village</span></div>
             )}
             {prio.map((p) => {
@@ -209,7 +220,13 @@ export function Verification({ session, onItems, onDone }: {
                 onValider={validerCadre} onAnnuler={() => setEdition(null)} />
             )}
           </div>
-          {edition && <BarreCadre cadre={brouillon} nom={nomEdition} onValider={validerCadre} onAnnuler={() => setEdition(null)} />}
+          {edition && <BarreCadre cadre={brouillon} nom={nomEdition} onValider={validerCadre} onAnnuler={() => setEdition(null)}
+            consigne={edition === ZONE ? CONSIGNE_ZONE : undefined} />}
+          {session.imageUrl && onZone && !edition && (
+            <button type="button" className="link-btn small" onClick={editerZone}>
+              {zone ? "La zone du village est mal placée ? Recadre-la" : "Tracer la zone du village"}
+            </button>
+          )}
           <p className="small muted">
             {session.imageUrl ? "Touche un bâtiment pour le vérifier."
               : session.analysis.isDemo ? "Plan schématique du village de démonstration."

@@ -9,6 +9,8 @@
  *   dizaines de pixels : le modèle en manquait l'essentiel. VISION_TUILES=1 : un seul appel.
  * - Chaque image envoyée respecte les limites du modèle (lib/vision/image-size.ts) et les
  *   boîtes renvoyées sont ramenées dans le repère de la capture reçue.
+ * - Zone cadrée par le joueur (input.zone) : pas de vue d'ensemble, seules les tuiles de cette
+ *   zone sont analysées (VISION_TUILES=1 : la zone entière, agrandie, en un seul appel).
  * - Repli serveur en cas de refus (`fallbacks: "default"`), activé par défaut.
  * - Les scores renvoyés sont BRUTS : ils sont calibrés ensuite (postprocess.ts).
  *
@@ -86,22 +88,31 @@ export class ClaudeVisionProvider implements VisionProvider {
     // Repère unique : celui de la capture reçue (orientation appliquée, dimensions annoncées).
     const capture = await sharp(input.image).rotate().resize(W, H, { fit: "fill" }).png().toBuffer();
 
-    // 1. Vue d'ensemble, réduite aux limites du modèle si besoin.
-    const vueTaille = resizedSize(W, H);
-    const vueImage = vueTaille.width === W && vueTaille.height === H
-      ? { data: input.image, mime: input.mimeType }
-      : { data: await sharp(capture).resize(vueTaille.width, vueTaille.height).jpeg({ quality: 92 }).toBuffer(), mime: "image/jpeg" as const };
-    const texteVue = n > 1
-      ? `Image de ${vueTaille.width} × ${vueTaille.height} px. ${hint} ÉTAPE 1 SUR 2, vue d'ensemble : renvoie isHomeVillage, townHall, villageZone et imageIssues, et laisse detections VIDE. Les bâtiments seront relevés ensuite sur des agrandissements du village, morceau par morceau.`
-      : `Image de ${vueTaille.width} × ${vueTaille.height} px. ${hint} Analyse le village.`;
-    const vue = await this.appeler(vueImage.data, vueImage.mime, texteVue, catalog);
-    const kVue = vueTaille.width / W;
-    const ensemble: Sortie = {
-      ...vue.sortie,
-      villageZone: vue.sortie.villageZone ? versCapture(vue.sortie.villageZone, { x: 0, y: 0, width: W, height: H }, kVue) : null,
-      detections: vue.sortie.detections.map((d) => ({ ...d, box: versCapture(d.box, { x: 0, y: 0, width: W, height: H }, kVue) })),
-    };
-    if (n === 1 || !ensemble.isHomeVillage) return { ...ensemble, consommation: vue.conso };
+    let ensemble: Sortie;
+    let conso: Consommation | null = null;
+    if (input.zone) {
+      // Le joueur a cadré le village : pas de vue d'ensemble, on relit directement sa zone.
+      ensemble = { isHomeVillage: true, townHall: { level: null, confidence: null }, villageZone: input.zone, detections: [], imageIssues: [] };
+    } else {
+      // 1. Vue d'ensemble, réduite aux limites du modèle si besoin.
+      const vueTaille = resizedSize(W, H);
+      const vueImage = vueTaille.width === W && vueTaille.height === H
+        ? { data: input.image, mime: input.mimeType }
+        : { data: await sharp(capture).resize(vueTaille.width, vueTaille.height).jpeg({ quality: 92 }).toBuffer(), mime: "image/jpeg" as const };
+      const texteVue = n > 1
+        ? `Image de ${vueTaille.width} × ${vueTaille.height} px. ${hint} ÉTAPE 1 SUR 2, vue d'ensemble : renvoie isHomeVillage, townHall, villageZone et imageIssues, et laisse detections VIDE. Les bâtiments seront relevés ensuite sur des agrandissements du village, morceau par morceau.`
+        : `Image de ${vueTaille.width} × ${vueTaille.height} px. ${hint} Analyse le village.`;
+      const vue = await this.appeler(vueImage.data, vueImage.mime, texteVue, catalog);
+      const kVue = vueTaille.width / W;
+      ensemble = {
+        ...vue.sortie,
+        villageZone: vue.sortie.villageZone ? versCapture(vue.sortie.villageZone, { x: 0, y: 0, width: W, height: H }, kVue) : null,
+        detections: vue.sortie.detections.map((d) => ({ ...d, box: versCapture(d.box, { x: 0, y: 0, width: W, height: H }, kVue) })),
+      };
+      if (n === 1 || !ensemble.isHomeVillage) return { ...ensemble, consommation: vue.conso };
+      conso = vue.conso;
+    }
+
 
     // 2. Tuiles agrandies, en parallèle (le catalogue est déjà en cache après la vue d'ensemble).
     const tuiles = grille(ensemble.villageZone, W, H, n);
@@ -123,7 +134,6 @@ export class ClaudeVisionProvider implements VisionProvider {
     }));
 
     const issues = [...ensemble.imageIssues];
-    const conso = { ...vue.conso };
     const detections: RawDetection[] = [];
     let townHall = ensemble.townHall;
     let reussies = 0;
@@ -135,10 +145,11 @@ export class ClaudeVisionProvider implements VisionProvider {
       }
       reussies++;
       detections.push(...r.value.detections);
-      conso.inputTokens += r.value.conso.inputTokens;
-      conso.outputTokens += r.value.conso.outputTokens;
-      conso.cacheReadTokens += r.value.conso.cacheReadTokens;
-      conso.cacheWriteTokens += r.value.conso.cacheWriteTokens;
+      const c = r.value.conso;
+      conso = conso
+        ? { ...conso, inputTokens: conso.inputTokens + c.inputTokens, outputTokens: conso.outputTokens + c.outputTokens,
+          cacheReadTokens: conso.cacheReadTokens + c.cacheReadTokens, cacheWriteTokens: conso.cacheWriteTokens + c.cacheWriteTokens }
+        : { ...c };
       const th = r.value.sortie.townHall;
       if (th.level !== null && (townHall.level === null || (th.confidence ?? 0) > (townHall.confidence ?? 0))) townHall = th;
     });
@@ -146,7 +157,7 @@ export class ClaudeVisionProvider implements VisionProvider {
       const premier = resultats[0];
       throw premier && premier.status === "rejected" ? premier.reason : new VisionError("Analyse du village impossible.", "service");
     }
-    return { ...ensemble, townHall, detections: dedoublonner(detections), imageIssues: issues, consommation: conso };
+    return { ...ensemble, townHall, detections: dedoublonner(detections), imageIssues: issues, ...(conso ? { consommation: conso } : {}) };
   }
 
   /** Un appel au modèle : sortie structurée validée et jetons consommés. */

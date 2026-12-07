@@ -12,7 +12,7 @@ import {
   clearWorking, deleteSaved, loadSaved, loadWorking, newSession, saveSaved, saveWorking,
   type ItemState, type Session,
 } from "@/lib/session";
-import type { AnalysisResult } from "@/lib/vision/types";
+import type { AnalysisResult, Box } from "@/lib/vision/types";
 import { Uploader, type PreparedImage } from "./Uploader";
 import { Verification } from "./Verification";
 import { Resultats } from "./Resultats";
@@ -126,6 +126,7 @@ export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = fa
       form.set("image", image.blob, "village.jpg");
       form.set("width", String(image.width));
       form.set("height", String(image.height));
+      if (image.zone) form.set("zone", JSON.stringify(image.zone));
     }
     if (thHint) form.set("townHall", thHint);
     try {
@@ -172,6 +173,7 @@ export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = fa
   };
 
   const majItems = useCallback((items: ItemState[]) => setSession((s) => (s ? { ...s, items } : s)), []);
+  const majZone = useCallback((villageZone: Box) => setSession((s) => (s ? { ...s, villageZone } : s)), []);
 
   const exporter = () => {
     if (!session) return;
@@ -402,7 +404,7 @@ export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = fa
                 {manuel
                   ? <SaisieManuelle session={session} hasTagApi={hasTagApi} onChange={(patch) => setSession((s) => (s ? { ...s, ...patch } : s))}
                       onDone={() => setOnglet("resultats")} />
-                  : <Verification session={session} onItems={majItems} onDone={() => setOnglet("resultats")} />}
+                  : <Verification session={session} onItems={majItems} onZone={majZone} onDone={() => setOnglet("resultats")} />}
               </div>
               <div role="tabpanel" id="panneau-resultats" aria-labelledby="tab-resultats" hidden={onglet !== "resultats"}>
                 {onglet === "resultats" && (
