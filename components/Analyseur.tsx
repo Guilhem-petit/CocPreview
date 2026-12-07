@@ -203,12 +203,12 @@ export function Analyseur({ children, hasAi, hasTagApi = false }: { children: Re
 
       {phase === "import" && (
         <>
-          <section className="hero">
+          <section className="hero hero-vallee">
             <div className="container hero-grid">
               <div className="hero-text">
                 <p className="eyebrow">Clash of Clans · Village principal</p>
                 <h1 tabIndex={-1}>Combien de temps pour maxer ton Hôtel de Ville&nbsp;?</h1>
-                <p className="lead">
+                <p className="lead hero-bulle">
                   Deux façons de faire : importe une capture et laisse l&apos;IA lire tes niveaux, ou
                   saisis-les toi-même, gratuitement. Le site simule ensuite le travail de tes ouvriers.
                 </p>
@@ -224,7 +224,7 @@ export function Analyseur({ children, hasAi, hasTagApi = false }: { children: Re
                   </div>
                 )}
                 {!connecte && !compte.chargement && (
-                  <p className="small muted">
+                  <p className="small hero-note">
                     <Link href="/compte">Crée un compte</Link> pour que ton HDV et tes niveaux restent en mémoire.
                   </p>
                 )}

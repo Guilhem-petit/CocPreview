@@ -19,15 +19,24 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#e8d8ba", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#d9c5a7", width: "device-width", initialScale: 1 };
 
-/** Pictogramme original (marteau d'ouvrier stylisé), aucun asset officiel. */
+/** Emblème original (blason doré, flèche de progression) : aucun asset officiel. */
 function Logo() {
   return (
-    <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="2" y="2" width="28" height="28" rx="8" fill="#8a5a2b" stroke="#140b04" strokeWidth="2" />
-      <path d="M10 23 L19 14" stroke="#fff6e6" strokeWidth="3.5" strokeLinecap="round" />
-      <rect x="16" y="7" width="10" height="7" rx="2" transform="rotate(45 21 10.5)" fill="#ffd34d" stroke="#140b04" strokeWidth="1.5" />
+    <svg width="42" height="46" viewBox="0 0 48 52" aria-hidden="true">
+      <defs>
+        <linearGradient id="logo-or" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffe9a0" /><stop offset=".5" stopColor="#ffd34d" /><stop offset="1" stopColor="#d99208" />
+        </linearGradient>
+        <linearGradient id="logo-bleu" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#5d9cf0" /><stop offset="1" stopColor="#2a55b5" />
+        </linearGradient>
+      </defs>
+      <path d="M24 2 L45 8.5 V24 C45 38.5 35 46.5 24 50.5 C13 46.5 3 38.5 3 24 V8.5Z" fill="url(#logo-or)" stroke="#140b04" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M24 8.5 L38.5 13 V24 C38.5 34 31.5 40 24 43 C16.5 40 9.5 34 9.5 24 V13Z" fill="url(#logo-bleu)" stroke="#140b04" strokeWidth="2" />
+      <path d="M24 13.5 L34 24.5 H28.5 V36 H19.5 V24.5 H14Z" fill="#fff" stroke="#140b04" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M8 11 L22 6.5" stroke="#fff6d0" strokeWidth="2" strokeLinecap="round" opacity=".8" />
     </svg>
   );
 }
@@ -40,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#contenu">Aller au contenu</a>
         <header className="site-header">
           <div className="container">
-            <Link href="/" className="logo"><Logo />Clash Progress</Link>
+            <Link href="/" className="logo" aria-label="Clash Progress, accueil"><Logo /><span className="logo-texte">Clash Progress</span></Link>
             <BoutonCompte />
           </div>
         </header>

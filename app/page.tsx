@@ -36,9 +36,9 @@ const FAQ = [
 ];
 
 const ETAPES = [
-  { t: "Importe ta capture", d: "Une capture d'écran de ton village principal suffit. Tu peux aussi lire ton HDV et tes héros avec ton tag joueur." },
-  { t: "Vérifie l'essentiel", d: "Les éléments douteux et les plus coûteux en temps passent en premier. Les éléments sûrs se valident en un geste." },
-  { t: "Obtiens ton estimation", d: "Temps restant, date de fin, progression par catégorie et comparaisons selon tes ouvriers et le Pass Or." },
+  { icone: "marteau", t: "Importe ta capture", d: "Une capture d'écran de ton village principal suffit. Tu peux aussi lire ton HDV et tes héros avec ton tag joueur." },
+  { icone: "potion", t: "Vérifie l'essentiel", d: "Les éléments douteux et les plus coûteux en temps passent en premier. Les éléments sûrs se valident en un geste." },
+  { icone: "sablier", t: "Obtiens ton estimation", d: "Temps restant, date de fin, progression par catégorie et comparaisons selon tes ouvriers et le Pass Or." },
 ];
 
 export default function Accueil() {
@@ -68,7 +68,11 @@ export default function Accueil() {
         <ol className="steps">
           {ETAPES.map((e, i) => (
             <li key={e.t} className="card">
-              <span className="step-num" aria-hidden="true">{i + 1}</span>
+              <div className="step-tete">
+                <span className="step-num" aria-hidden="true">{i + 1}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element -- pictogramme SVG décoratif, sans optimisation utile */}
+                <img src={`/decor/icone-${e.icone}.svg`} alt="" width={52} height={52} className="step-icone" />
+              </div>
               <h3 className="h4">{e.t}</h3>
               <p className="muted">{e.d}</p>
             </li>

@@ -1,9 +1,9 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: import par tag joueur, laboratoire et familiers** — avec son tag, le
-joueur retrouve HDV, héros, troupes, sorts, engins, brigades et familiers en un clic (API
-officielle) ; le laboratoire et les familiers entrent dans le calcul ; 57 tests, QA 141/141.
+**Dernier commit : style: vallée dessinée, prairie et nouvel en-tête** — l'accueil s'ouvre sur
+un paysage original (îles flottantes, cascade, collines), le reste du site passe sur une prairie,
+en-tête parchemin à lattes irrégulières et nouveau logo ; 57 tests, QA 141/141.
 
 Avancement global : 84 %
 `[█████████████████░░░]` 84 % (saisie gratuite et comptes complets, IA à essayer avec une clé ;
@@ -99,6 +99,11 @@ calibration, SEO et mot de passe oublié à faire)
 - **Moteur plus rapide** — les étapes « HDV suivants » sont mises en cache par HDV visé : la
   suite de tests passe de 6,5 s à 1,1 s.
 
+- **DA v3 « vallée »** — décors originaux générés par `scripts/generer-decors.py` dans
+  `public/decor/` : `vallee.svg` (accueil, tout le premier écran), `bord-parchemin.svg` (bord de
+  l'en-tête), `herbe.svg` (fond), `lisiere.svg` (au-dessus du pied de page), pictogrammes des
+  étapes. Nouveau logo (blason doré, flèche de progression). DESIGN.md passe en version 3.
+
 ## 🚧 En cours
 - Rien : prochaine étape au choix ci-dessous.
 
@@ -117,7 +122,8 @@ calibration, SEO et mot de passe oublié à faire)
 
 7. [M] Mot de passe oublié et vérification de l'e-mail : choisir un service d'envoi d'e-mails.
 8. [M] Hébergement : disque persistant pour `.data/` (ou base hébergée si serverless).
-9. [S] Faire relire la nouvelle DA par designer-ui et un audit de contraste automatique.
+9. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
+   Open Graph tirée de la vallée.
 
 ## 🐞 Bugs connus
 - Aucun bug connu dans le code. Corrigé pendant la QA : le mur était classé « défense » dans

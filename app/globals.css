@@ -1,15 +1,16 @@
 /* Clash Progress — styles globaux. Référence : DESIGN.md. */
 
 :root {
-  /* DA v2 « atelier Clash » (voir DESIGN.md) : bois, parchemin, panneaux violets, or en relief. */
-  --bg: #5a3a1e;
+  /* DA v3 « vallée Clash » (voir DESIGN.md) : prairie, parchemin, panneaux bois et violets, or en relief. */
+  --bg: #2a6a28;
   --surface: #2f1f12;
   --surface-2: #3f2a17;
   --border: #6b4a2b;
   --outline: #140b04;
   --text: #fff6e6;
-  --text-muted: #dcc9a8;
-  --parchment: #e8d8ba;
+  /* Texte secondaire posé sur la prairie ; les cartes bois le redéfinissent (voir .card). */
+  --text-muted: #eef6e4;
+  --parchment: #d9c5a7;
   --parchment-dark: #cdb58c;
   --ink: #2b1a0c;
   --band: #3b2412;
@@ -45,14 +46,10 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
+  /* Nature : prairie verte, touffes d'herbe originales (public/decor/herbe.svg). */
   background-color: var(--bg);
-  /* Bois : planches verticales et grain très discrets (aucune image). */
-  background-image:
-    radial-gradient(rgba(0,0,0,.10) 1.5px, transparent 1.6px),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 140px),
-    linear-gradient(180deg, #6a4524, #4a2f18 60%, #3d2713);
-  background-size: 26px 26px, auto, auto;
-  background-attachment: scroll, scroll, fixed;
+  background-image: url("/decor/herbe.svg"), linear-gradient(180deg, #2f7a2c 0%, #2a6a28 45%, #1f4f1f 100%);
+  background-size: 220px 220px, auto;
   color: var(--text);
   font: 400 1rem/1.55 var(--font);
   min-height: 100dvh;
@@ -113,6 +110,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Cartes ---------- */
 .card {
+  --text-muted: #dcc9a8;
   background: var(--surface); border: 3px solid var(--outline); border-radius: var(--radius); padding: 20px;
   box-shadow: 0 5px 0 rgba(20,11,4,.55);
 }
@@ -135,6 +133,8 @@ img { max-width: 100%; display: block; }
   color-scheme: light;
 }
 .panneau-violet .chip { background: #f6f4ff; }
+/* Carte posée dans un panneau violet : tuile claire, textes du panneau. */
+.panneau-violet .card { --text-muted: #2f2566; background: var(--surface-2); border-color: var(--border); box-shadow: 0 3px 0 rgba(20,11,4,.35); }
 .panneau-violet input[type="text"], .panneau-violet input[type="email"], .panneau-violet input[type="password"],
 .panneau-violet input[type="number"], .panneau-violet select { color: var(--violet-ink); border-color: #5b4fc4; }
 .panneau-violet .btn-ghost { color: var(--violet-ink); }
@@ -172,19 +172,23 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-
 input[type="range"] { width: 100%; accent-color: var(--gold); }
 .check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-weight: 500; }
 
-/* ---------- En-tête (parchemin au bord déchiré), bandeau, pied de page ---------- */
-.site-header { position: relative; z-index: 10; background: var(--parchment); color: var(--ink);
-  filter: drop-shadow(0 4px 0 rgba(20,11,4,.35)); }
+/* ---------- En-tête (parchemin aux lattes irrégulières), bandeau, pied de page ---------- */
+.site-header { position: relative; z-index: 10; color: var(--ink);
+  background-color: var(--parchment);
+  /* fibres verticales du parchemin */
+  background-image:
+    repeating-linear-gradient(90deg, rgba(150,120,80,.10) 0 1px, transparent 1px 7px, rgba(150,120,80,.06) 7px 9px, transparent 9px 23px),
+    linear-gradient(180deg, #e2d0b4, var(--parchment)); }
 .site-header::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 12px;
-  background:
-    linear-gradient(135deg, var(--parchment) 33.33%, transparent 33.33%) 0 0 / 22px 22px repeat-x,
-    linear-gradient(225deg, var(--parchment) 33.33%, transparent 33.33%) 0 0 / 22px 22px repeat-x;
+  /* bord bas : lattes de longueurs irrégulières (public/decor/bord-parchemin.svg) */
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 34px; pointer-events: none;
+  background: url("/decor/bord-parchemin.svg") 0 0 / 1140px 40px repeat-x;
 }
-.site-header .container { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 12px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
-  font: 400 1.4rem/1 var(--font-display); letter-spacing: .02em; white-space: nowrap; }
-.logo svg { flex: none; filter: drop-shadow(0 2px 0 rgba(20,11,4,.5)); }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 12px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; }
+.logo-texte { font: 400 1.55rem/1 var(--font-display); letter-spacing: .02em; color: #fff; text-shadow: var(--stroke-sm); }
+@media (max-width: 419px) { .logo-texte { font-size: 1.25rem; } .logo svg { width: 36px; height: 40px; } }
+.logo svg { flex: none; filter: drop-shadow(0 3px 0 rgba(20,11,4,.45)); }
 .btn-compte {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px 4px 4px; border-radius: 999px;
   background: var(--parchment-dark); border: 2px solid rgba(43,26,12,.35); color: var(--ink);
@@ -197,13 +201,16 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
   background: linear-gradient(180deg, var(--violet-1), #6a5fd0); color: #fff; border: 2px solid var(--outline);
   text-shadow: var(--stroke-sm); font: 400 1.1rem/1 var(--font-display); }
 @media (max-width: 419px) { .btn-compte-label { display: none; } .btn-compte:has(.avatar) { padding-right: 4px; } }
-.bandeau { background: var(--band); color: var(--text); text-align: center; padding: 18px 16px 10px;
+.bandeau { background: var(--band); color: #fff6e6; text-align: center; padding: 38px 16px 12px;
   font-weight: 700; font-size: .95rem; border-bottom: 3px solid var(--outline); }
 .bandeau p { margin: 0; }
 .bandeau .sep { color: var(--gold); margin: 0 6px; }
-.site-footer { margin-top: 72px; padding: 32px 0; color: #d6e3df; font-size: .875rem; border-top: 4px solid var(--outline);
-  background-color: var(--teal);
-  background-image: radial-gradient(rgba(255,255,255,.05) 1.5px, transparent 1.6px); background-size: 24px 24px; }
+.site-footer { position: relative; margin-top: 150px; padding: 28px 0 32px; color: #eadcc4; font-size: .875rem;
+  background-color: #3a2414;
+  background-image: radial-gradient(rgba(0,0,0,.18) 1.5px, transparent 1.6px); background-size: 24px 24px; }
+/* lisière : sapins, palissade et herbe au-dessus du pied de page (public/decor/lisiere.svg) */
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 140px; pointer-events: none;
+  background: url("/decor/lisiere.svg") center bottom / auto 140px repeat-x; }
 .site-footer p { margin: 0 0 .5em; }
 
 /* ---------- Divers ---------- */

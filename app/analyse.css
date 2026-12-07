@@ -17,13 +17,33 @@ legend { font-weight: 600; font-size: .9rem; margin-bottom: 8px; padding: 0; }
 .link-btn { background: none; border: 0; padding: 4px 0; color: var(--gold); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; justify-self: start; }
 
 /* ---------- Accueil ---------- */
+/* Accueil : la vallée (public/decor/vallee.svg, dessin original) derrière le titre et l'outil. */
 .hero { padding: 32px 0 8px; }
-.hero-grid { display: grid; gap: 24px; }
-@media (min-width: 1024px) {
-  .hero { padding: 64px 0 16px; }
-  .hero-grid { grid-template-columns: 1fr 1fr; align-items: start; gap: 48px; }
-  .hero-text { padding-top: 24px; }
+.hero-vallee {
+  position: relative; padding: 56px 0 120px; isolation: isolate;
+  /* sous le décor : la prairie, dans la couleur du bas de la vallée */
+  background: linear-gradient(180deg, #3b8a26, #2f7a2c);
 }
+/* la vallée (dessin original, public/decor/vallee.svg) occupe tout le premier écran */
+.hero-vallee::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; z-index: -1; pointer-events: none;
+  height: max(calc(100svh - 150px), 620px);
+  background: url("/decor/vallee.svg") 30% bottom / cover no-repeat, #2a55b5;
+}
+@media (min-width: 768px) { .hero-vallee::before { background-position: center bottom; } }
+/* fondu vers la prairie du reste du site */
+.hero-vallee::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(47,122,44,0), #2f7a2c); }
+.hero-grid { position: relative; z-index: 1; display: grid; gap: 22px; max-width: 640px; }
+.hero-text { text-align: center; display: grid; justify-items: center; }
+.hero-text h1 { font-size: clamp(2.3rem, 7.5vw, 4.2rem); }
+.hero-vallee .eyebrow { color: #fff; text-shadow: var(--stroke-sm); font-size: .85rem; }
+.hero-bulle { margin: 0 auto; padding: 12px 18px; border-radius: 16px; color: #fff; text-shadow: none;
+  background: rgba(16, 34, 86, .72); border: 2px solid rgba(255,255,255,.35); }
+.hero-note { margin: 12px 0 0; padding: 8px 14px; border-radius: 999px; color: #fff; background: rgba(16, 34, 86, .72); }
+.hero-note a { color: #ffe07a; font-weight: 700; }
+.hero-text .card.resume { margin-top: 12px; text-align: left; }
+@media (min-width: 1024px) { .hero-vallee { padding: 64px 0 140px; } }
 .resume p { margin-bottom: .6em; }
 .import-card { position: relative; }
 .btn-cta { font-size: 1.05rem; min-height: 56px; }
@@ -53,6 +73,9 @@ legend { font-weight: 600; font-size: .9rem; margin-bottom: 8px; padding: 0; }
   background: linear-gradient(180deg, var(--gold-strong), var(--gold-mid)); color: var(--on-gold);
   border: 3px solid var(--outline); font: 400 1.25rem/1 var(--font-display); box-shadow: 0 3px 0 var(--outline);
 }
+.step-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.step-tete .step-num { margin-bottom: 0; }
+.step-icone { width: 52px; height: 52px; filter: drop-shadow(0 3px 0 rgba(20,11,4,.45)); }
 .tips { padding-left: 20px; display: grid; gap: 8px; max-width: 70ch; }
 .faq { display: grid; gap: 12px; margin-bottom: 16px; }
 .faq .card { margin: 0; padding: 0; }

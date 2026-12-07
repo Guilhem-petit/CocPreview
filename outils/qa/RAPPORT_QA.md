@@ -1,6 +1,6 @@
 # Rapport QA — Clash Progress
 
-**Date : 2026-12-07** · Commit : « feat: import par tag joueur, laboratoire et familiers »
+**Date : 2026-12-07** · Commit : « style: vallée dessinée, prairie et nouvel en-tête »
 Outil : `outils/qa/parcours.mjs` (Playwright + Chromium), sur le build de production (`next start`),
 sans clé d'API d'analyse (parcours en démonstration), avec un faux serveur de l'API officielle Clash of Clans pour l'import par tag. Captures : `outils/qa/captures/` (JPEG, densité 2).
 
@@ -76,6 +76,10 @@ node outils/qa/parcours.mjs
 | Écriture depuis un autre site refusée (403) | OK |
 
 ## Défauts trouvés pendant la QA (corrigés)
+- DA v3 : le champ du tag dans le panneau violet était une carte sombre avec un libellé violet
+  illisible → les cartes posées dans un panneau violet deviennent des tuiles claires.
+- DA v3 : le paysage, dimensionné sur toute la hauteur de l'accueil, était trop zoomé (îles
+  coupées) → il occupe désormais exactement le premier écran.
 - Saisie avec le labo à 375 px : 14 px de défilement horizontal (grille sans `minmax(0, 1fr)`,
   menus de niveau trop larges) → corrigé.
 - Champ du tag joueur sans `type="text"` : fond clair par défaut sur le panneau sombre → corrigé.

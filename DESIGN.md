@@ -17,8 +17,18 @@ sombre sobre, polices système) est remplacée.
 | Gros boutons dorés en relief, boutons « prix » noirs en pilule | Captures ou visuels de la boutique |
 | Titres épais blancs cernés de noir | Le nom « Clash of Clans » comme marque du site |
 
+**Version 3 (2026-12-07)** : à la demande du porteur du projet, l'accueil s'ouvre sur une
+**vallée dessinée** (ciel bleu, îles flottantes, cascade, collines, sapins, maisonnette), le
+reste du site passe sur une **prairie** (fond vert à touffes d'herbe) avec une lisière de sapins
+et une palissade au-dessus du pied de page. En-tête : parchemin aux **lattes irrégulières**
+(fibres verticales, ombre en bas) sur bandeau brun. Nouveau logo : blason doré, flèche de
+progression blanche, nom en blanc cerné. Tous les décors sont des dessins originaux générés par
+`scripts/generer-decors.py` (`public/decor/`) : aucune illustration, aucun personnage ni aucune
+troupe de Supercell n'est reproduit ; les « éléments Clash » sont des objets génériques
+(marteau d'ouvrier, potion, sablier, palissade, tour, sapins).
+
 Le site reste **Clash Progress**, site de fan non affilié (mention en pied de page), avec son
-propre logo (marteau d'ouvrier) et une police libre (Lilita One, licence OFL).
+propre logo (blason et flèche de progression) et une police libre (Lilita One, licence OFL).
 
 ## 1. Atmosphère
 
@@ -30,19 +40,19 @@ panneau violet comme une offre de la boutique, l'or réservé à l'action princi
 
 | Jeton | Valeur | Rôle |
 |---|---|---|
-| `--bg` | `#5a3a1e` | Fond bois (motif à pois très discret) |
+| `--bg` | `#2a6a28` | Prairie (dégradé `#2f7a2c` → `#1f4f1f`, texture `herbe.svg`) |
 | `--surface` | `#2f1f12` | Cartes bois sombre |
 | `--surface-2` | `#3f2a17` | Champs, cartes imbriquées |
 | `--border` | `#6b4a2b` | Bordures intérieures |
 | `--outline` | `#140b04` | Contour épais des cartes, boutons et titres |
 | `--text` | `#fff6e6` | Texte principal (14:1 sur `--surface`) |
-| `--text-muted` | `#dcc9a8` | Texte secondaire (9:1 sur `--surface`) |
-| `--parchment` / `--ink` | `#e8d8ba` / `#2b1a0c` | En-tête et encre sur parchemin (12:1) |
+| `--text-muted` | `#eef6e4` sur la prairie (≥ 5,6:1) ; `#dcc9a8` dans les cartes (9:1) | Texte secondaire |
+| `--parchment` / `--ink` | `#d9c5a7` / `#2b1a0c` | En-tête et encre sur parchemin (≥ 10:1) |
 | `--band` | `#3b2412` | Bandeau sous l'en-tête |
 | `--gold` → `--gold-dark` | `#ffd34d` → `#e9a514` / `#b97a06` | Bouton principal en relief |
 | `--violet-1` → `--violet-2` | `#978cf0` → `#cfc8fa` | Panneaux « offre » (outil, temps estimé) |
 | `--violet-ink` | `#1c1446` | Texte dans les panneaux violets (≥ 5,8:1) |
-| `--teal` | `#1f3a3c` | Pied de page |
+| pied de page | `#3a2414` | Terre sombre sous la lisière (sapins, palissade) |
 | `--green` / `--orange` / `--red` / `--gray` | `#6fd47b` / `#ffb24d` / `#ff8a7f` / `#b5ada0` | Fiabilité (sur fond sombre) |
 
 Dans un panneau violet, les jetons sont **redéfinis** (`.panneau-violet`) : texte `--violet-ink`,

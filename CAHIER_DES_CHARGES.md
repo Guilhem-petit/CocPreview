@@ -153,7 +153,10 @@ de vérifier que ce qui est incertain.
 ### Direction artistique (décision du 2026-12-07)
 - Le site adopte une DA **dans l'esprit de la boutique Clash of Clans** (parchemin, bois, panneaux
   violets, boutons dorés en relief, titres épais cernés), avec des éléments originaux uniquement :
-  aucun logo, police, personnage ni image de Supercell. Détails : `DESIGN.md` (version 2).
+  aucun logo, police, personnage ni image de Supercell. Détails : `DESIGN.md` (version 3).
+- **Version 3** : accueil sur une vallée dessinée (îles flottantes, cascade, collines, sapins),
+  reste du site sur une prairie, en-tête parchemin à lattes irrégulières, nouveau logo. Les
+  troupes du jeu ne sont pas dessinées (propriété de Supercell) : décors et objets originaux.
 
 ## 5. Contraintes techniques
 
