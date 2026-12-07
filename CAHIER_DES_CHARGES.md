@@ -1,0 +1,146 @@
+# Cahier des charges — Clash Progress
+
+> Version vivante du cahier des charges. Source d'origine : `docs/cahier-initial-clash-progress.txt`.
+> Méthode de travail (agents, outillage, rapports) : héritée de `PROMPT.md` (Projet HG).
+> Dernière mise à jour : 2026-12-07.
+
+## 1. Contexte
+
+Les joueurs de Clash of Clans veulent savoir combien de temps il leur reste avant d'avoir
+« maxé » leur Hôtel de Ville (HDV). Les calculateurs existants obligent à saisir chaque bâtiment
+à la main. Clash Progress part d'**une seule capture d'écran** du village et ne demande au joueur
+de vérifier que ce qui est incertain.
+
+## 2. Cible
+
+- Joueurs du village principal, de l'HDV intermédiaire à l'HDV maximal, sur mobile surtout.
+- Joueurs francophones (site en français, tutoiement).
+
+## 3. Objectifs
+
+1. Une estimation du temps restant **réaliste** (simulation des ouvriers, pas une somme).
+2. Une vérification **rapide** : le joueur corrige d'abord ce qui est le moins sûr et le plus coûteux.
+3. Une **transparence totale** : hypothèses, données manquantes, limites et calibration affichées.
+4. Une architecture où le **modèle IA est remplaçable** sans refaire le site.
+
+## 4. Parcours utilisateur et fonctionnalités
+
+### F1 — Importer une capture (accueil)
+- Import depuis l'appareil, glisser-déposer, prise de photo sur mobile (`capture`).
+- Tag de joueur facultatif : récupère via l'API officielle les informations publiques utiles
+  (HDV, héros, troupes, sorts, familiers) si une clé serveur est configurée.
+- Conseils de capture : village principal, dézoomé, sans menu, image nette.
+- Bouton principal très visible : **« ANALYSER MON VILLAGE »**.
+
+**Critères d'acceptation**
+- Les trois modes d'import fonctionnent sur mobile et ordinateur ; formats JPEG, PNG, WebP ; ≤ 10 Mo.
+- Un contrôle qualité local (résolution, netteté par variance du laplacien) avertit avant l'envoi
+  si la capture est trop petite ou floue, sans bloquer le joueur.
+- Sans clé d'API d'IA, le site propose le mode démonstration et la saisie manuelle.
+
+### F2 — Analyse par IA
+- Détection de chaque bâtiment visible : type, boîte englobante, niveau estimé, **confiance de
+  reconnaissance** et **confiance du niveau** (distinctes), deux niveaux alternatifs probables.
+- Détection de l'HDV ; si son niveau n'est pas fiable, le joueur doit le confirmer.
+- Cohérence HDV : un niveau supérieur au maximum de l'HDV ou un nombre d'exemplaires supérieur
+  au maximum est rétrogradé en « À vérifier ».
+- Aucun niveau inventé : bâtiment masqué, flou, trop petit → niveau inconnu (« À vérifier » /
+  « Non reconnu »).
+- Signalement des limites : bâtiments attendus pour cet HDV mais non détectés listés comme
+  « absents de la capture ».
+
+**Critères d'acceptation**
+- La sortie de tout fournisseur respecte le schéma `AnalysisResult` (validé côté serveur).
+- Les scores affichés passent par la calibration ; sans calibration mesurée, l'interface affiche
+  « scores non calibrés ».
+
+### F3 — Vérification guidée par fiabilité (fonctionnalité clé)
+- Seuils initiaux (réglables dans `lib/verification/thresholds.ts`) :
+  **vert** 90–100 % (prévalidé, modifiable) · **orange** 65–89 % (conseillé) ·
+  **rouge** 0–64 % (prioritaire) · **gris** inconnu (intervention nécessaire).
+- Ordre : gris et rouges d'abord, puis tri par **priorité = probabilité d'erreur × impact en temps**
+  (écart de temps restant entre le niveau estimé et les alternatives).
+- Pour chaque élément : recadrage de la capture, type, niveau estimé, confiance du niveau,
+  deux alternatives, liste de sélection, boutons « Confirmer » et « Modifier ».
+- Clic direct sur un bâtiment dans l'image pour ouvrir sa fiche.
+- Ajout manuel d'un bâtiment non reconnu ou absent de la capture.
+
+**Critères d'acceptation**
+- Un bâtiment à 50 % représentant 20 jours d'amélioration passe avant un bâtiment à 40 %
+  représentant 1 heure.
+- Les éléments verts sont prévalidés mais modifiables ; le compteur « reste à vérifier » est visible.
+
+### F4 — Calcul du temps restant
+- Entrées : niveaux actuels, maximums de l'HDV, améliorations restantes, durées, prérequis
+  (chaînes de niveaux), ouvriers (2 à 6), Pass Or, boosts déclarés (potions d'ouvrier, livres
+  de construction), catégories choisies (bâtiments ; héros ; laboratoire ; familiers ; murs).
+- Simulation : ordonnancement par liste (priorité au chemin restant le plus long) sur N ouvriers ;
+  laboratoire et maison des familiers simulés comme files séparées ; murs signalés comme limités
+  par les ressources (temps de construction nul).
+- Les durées, bonus et règles viennent de `data/game/` (versionné, sourcé, daté).
+- Le résultat précise le **périmètre** (bâtiments seuls ou village complet) et marque toute
+  **estimation partielle**.
+
+**Critères d'acceptation (tests automatiques)**
+- Tout au maximum ⇒ 0. Plus d'ouvriers ⇒ temps ≤. Pass Or ⇒ temps ≤.
+- Le résultat ≥ max(plus longue chaîne, travail total ÷ ouvriers) (borne basse) et reste proche.
+- Un bâtiment de niveau inconnu non vérifié rend l'estimation « partielle ».
+
+### F5 — Résultats
+- Temps restant estimé, date prévisionnelle, HDV, ouvriers, Pass Or, nombre d'améliorations
+  restantes, progression globale et par catégorie, améliorations les plus longues,
+  comparaison avec / sans Pass Or, simulation à 2, 5 et 6 ouvriers.
+- Hypothèses, données manquantes et limites affichées à côté du résultat.
+- Toujours formulé comme une **estimation**, jamais comme une date garantie.
+
+### F6 — Paramètres du joueur
+- Modifier ouvriers, Pass Or, boosts ; corriger les niveaux ; ajouter des bâtiments ; compléter
+  les informations invisibles ; recalcul instantané (côté client) ; sauvegarde locale
+  (`localStorage`) et export JSON.
+
+## 5. Contraintes techniques
+
+- Next.js (App Router) + TypeScript ; CSS natif ; dépendances minimales et justifiées.
+- `lib/engine/` pur et testé ; `/api/calcul` réutilise le même moteur côté serveur.
+- `lib/vision/` : interface `VisionProvider` ; fournisseurs `claude` (vision Anthropic) et `demo`.
+  Choix par variable d'environnement `VISION_PROVIDER`.
+- Clés côté serveur uniquement (`ANTHROPIC_API_KEY`, `COC_API_TOKEN`).
+- Images : traitées en mémoire, jamais stockées côté serveur sans consentement.
+- Accessibilité WCAG AA ; mobile-first ; `prefers-reduced-motion` respecté.
+
+## 6. Charte graphique
+
+- Univers inspiré de Clash of Clans, sans asset officiel : **or** (accent), **marron**
+  (surfaces chaudes), **vert** (progression), **gris foncé** (fond).
+- Cartes arrondies, interface aérée, animations discrètes, barres de progression lisibles.
+- Couleurs de fiabilité toujours doublées d'un libellé (« Sûr », « À vérifier », « Prioritaire », « Inconnu »).
+- Boutons ≥ 44 px de haut sur mobile. Référence détaillée : `DESIGN.md`.
+
+## 7. Règles de contenu
+
+- Français, tutoiement, ton clair et direct.
+- Mention : « Clash Progress est un site de fan non officiel, ni affilié à Supercell, ni
+  approuvé par Supercell. » (politique de contenu de fans de Supercell).
+- Aucune statistique de précision non mesurée ; aucun faux témoignage.
+
+## 8. Fiabilité, tests et limites
+
+- Jeu de captures annotées (`eval/`) : type et niveau de chaque bâtiment vérifiés.
+- Mesures séparées : précision/rappel de détection, exactitude des niveaux.
+- Calibration (par tranches de score) des deux scores sur ces mesures ; table versionnée.
+- Tests unitaires du moteur et de la priorisation ; tests Playwright du parcours (375/768/1280 px).
+
+## 9. Outils de développement
+
+Voir `AGENTS.md` (skills, agents, grille S/M/L, status line, tableau de bord, hook pre-commit).
+
+## 10. Planning par phases
+
+| Phase | Contenu | Statut |
+|---|---|---|
+| 0 | Outillage : agents, skills, status line, grille d'effort, tableau de bord, rapports, hook | en cours |
+| 1 | Socle Next.js, base de données du jeu, moteur de simulation + tests | à faire |
+| 2 | Analyse IA (interface, Claude vision, démo, calibration, contrôle qualité) + API | à faire |
+| 3 | Interface : accueil, vérification guidée, résultats, paramètres, sauvegarde | à faire |
+| 4 | QA Playwright, audit accessibilité, SEO / AI SEO | à faire |
+| 5 | Jeu de captures annotées, mesure, calibration réelle, ajustement des seuils | à faire (nécessite des captures) |

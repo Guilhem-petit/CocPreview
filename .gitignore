@@ -1,0 +1,28 @@
+# Dépendances et builds
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets (clés Anthropic, API Clash of Clans…)
+.env
+.env.*
+!.env.example
+
+# Données locales des outils (générées en continu)
+.claude/cache/
+.claude/settings.local.json
+outils/dashboard/activity.json
+outils/dashboard/tokens.json
+outils/dashboard/*.lock
+outils/dashboard/*.tmp
+
+# Playwright
+test-results/
+playwright-report/
+.playwright-cli/
+
+# Système
+.DS_Store
