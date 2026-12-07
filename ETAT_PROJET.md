@@ -1,12 +1,12 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : chore: outillage, agents, status line et tableau de bord** — phase 0 terminée :
-équipe d'agents adaptée à Clash Progress, skills installés, status line, grille d'effort S/M/L,
-tableau de bord d'activité, rapports d'état et hook pre-commit.
+**Dernier commit : feat: base de données du jeu, moteur de calcul et analyse IA** — base HDV 19
+sourcée (expert-coc), moteur de simulation des ouvriers avec fusions, priorisation de la
+vérification, interface VisionProvider (Claude + démo), calibration, routes d'API, 28 tests.
 
-Avancement global : 15 %
-`[███░░░░░░░░░░░░░░░░░]` 15 % (phase 0 faite ; phases 1 à 5 à faire)
+Avancement global : 40 %
+`[████████░░░░░░░░░░░░]` 40 % (phase 0 faite ; socle, données, moteur et API faits ; interface à faire)
 
 ## ✅ Fonctionnalités terminées
 - **Équipe d'agents** (7) — `.claude/agents/` : chef-de-projet, expert-coc (remplace coach-expert),
@@ -22,25 +22,44 @@ Avancement global : 15 %
   `docs/equipe-agents.html`, générés par `scripts/generer-schemas.py`.
 - **Rapports** — `ETAT_PROJET.md`, `CAHIER_DES_CHARGES.md`, hook `.githooks/pre-commit`.
 
+- **Base de données du jeu** — `data/game/` (expert-coc, niveau L) : HDV 1 à 19, 64 bâtiments,
+  1 117 niveaux dont 895 vérifiés (80,1 %), Pass Or 20 % sourcé, fusions (`mergeFrom`).
+  Sources et limites : `data/game/RAPPORT_DONNEES.md`. Régénération : `scripts/build-game-data.py`.
+  Contrôle : `npm run data:check`.
+- **Moteur de calcul** — `lib/engine/` : chaînes de niveaux, files ouvriers / labo / familiers,
+  fusions (dépendances entre chaînes), Pass Or, potions, livres, taux d'activité, estimation
+  partielle + fourchette haute, hypothèses en français. Borne basse affichée.
+- **Priorisation de la vérification** — `lib/verification/` : seuils vert/orange/rouge/gris,
+  priorité = impact attendu en temps (alternatives × écart de temps restant × confiance du type).
+- **Analyse IA** — `lib/vision/` : interface `VisionProvider`, fournisseur Claude (sortie
+  structurée Zod, repli en cas de refus, coordonnées en pixels sur image redimensionnée),
+  fournisseur de démonstration, calibration (`data/calibration.json`, vide = « non calibré »),
+  post-traitement (cohérence HDV, doublons, bâtiments absents), contrôle qualité d'image.
+- **API** — `app/api/analyse` (capture → analyse), `app/api/calcul` (moteur), `app/api/joueur`
+  (tag → HDV et héros via l'API officielle, si `COC_API_TOKEN`).
+- **Tests** — `tests/` : 28 tests Vitest (moteur, fusions, priorisation, base réelle HDV 1–19,
+  démonstration, niveau impossible retiré).
+
 ## 🚧 En cours
-- **Base de données du jeu** (`data/game/`) — expert-coc, niveau L : recherche de sources
-  fiables et récentes (bâtiments, niveaux max par HDV, durées, Pass Or).
+- **Interface** (designer-ui + dev-frontend) : DESIGN.md, accueil, vérification, résultats.
 
 ## ⏳ Reste à faire (par priorité)
-1. [L] Socle Next.js + types de la base de données + validation (`npm run data:check`).
-2. [L] Moteur de simulation des ouvriers (chaînes, labo, familiers, Pass Or, boosts) + tests.
-3. [M] Priorisation de la vérification (confiance × impact) + tests.
-4. [L] Interface `VisionProvider`, fournisseurs Claude et démo, calibration, contrôle qualité image,
-   route `/api/analyse`.
-5. [M] DESIGN.md (UI UX Pro Max + awesome-design-md + charte) et `app/globals.css`.
-6. [M] Pages : accueil / import, vérification guidée, résultats, paramètres, sauvegarde.
-7. [M] Route `/api/joueur` (API officielle via tag, clé serveur).
-8. [M] SEO, AI SEO, mentions « site de fan », image Open Graph (canvas-design).
-9. [M] QA Playwright 375/768/1280, audit Web Design Guidelines.
-10. [L] Jeu de captures annotées (`eval/`), mesure, calibration réelle, ajustement des seuils.
+1. [M] DESIGN.md (UI UX Pro Max + awesome-design-md + charte) et `app/globals.css`.
+2. [M] Pages : accueil / import, vérification guidée, résultats, paramètres, sauvegarde.
+3. [M] Brancher le tag joueur dans l'interface.
+4. [M] SEO, AI SEO, mentions « site de fan », image Open Graph (canvas-design).
+5. [M] QA Playwright 375/768/1280, audit Web Design Guidelines.
+6. [L] Jeu de captures annotées (`eval/`), mesure, calibration réelle, ajustement des seuils.
+
+7. [L] `research.json` (troupes, sorts, familiers) : les durées de labo de la source semblent
+   décalées d'un niveau, à analyser avant conversion (voir RAPPORT_DONNEES.md).
+8. [M] Apprenti ouvrier : effet à confirmer avant de l'intégrer au calcul.
 
 ## 🐞 Bugs connus
-- Aucun pour l'instant.
+- Aucun bug connu dans le code.
+- Données à confirmer (non bloquant, signalé dans les hypothèses) : 222 niveaux non recoupés
+  (surtout HDV 19), nombre de gardiens à l'HDV 19, Établi de défenses, HDV requis de la Tour
+  artificière, rôle exact des ouvriers pour les héros.
 
 ## 📝 Choix faits sans te demander
 - **Méthode reprise du Projet HG, produit remplacé** : `PROMPT.md` (Projet HG) sert pour la
@@ -78,9 +97,19 @@ Avancement global : 15 %
 - **DESIGN.md source** : base `spotify` d'awesome-design-md (thème sombre « le contenu
   d'abord », une seule couleur d'accent fonctionnelle), à fusionner avec la charte or / marron /
   vert / gris foncé à l'étape design.
-- **Commits poussés sur la branche de travail** `claude/epic-gates-fjvuoh` (pas sur `main`) :
-  la session tourne dans un conteneur temporaire, un travail non poussé serait perdu.
-  `PROMPT.md` disait de ne pas pousser ; tu restes seul à fusionner dans `main`.
+- **Aucun push** : comme le demande `PROMPT.md`, les commits restent locaux sur la branche
+  `claude/epic-gates-fjvuoh`. Attention : la session tourne dans un conteneur temporaire,
+  il faut pousser avant qu'il soit recyclé.
+- **Fusions** : une fusion restante (ex. Tour multi-archères) est comptée dans l'estimation
+  centrale et démarre quand ses bâtiments sources sont au maximum ; on suppose qu'une fusion
+  absente de la capture n'est pas encore faite.
+- **Hôtel de Ville** : « maxer l'HDV » n'inclut jamais le passage à l'HDV suivant.
+- **Héros** : comptés par défaut (périmètre modifiable) ; labo et familiers désactivés tant que
+  `research.json` est vide (signalé comme estimation partielle s'ils sont demandés).
+- **Potions** : supposées utilisées quand tous les ouvriers travaillent (gain de 9 h chacune).
+- **Livres de construction** : appliqués aux plus longues améliorations.
+- **Modèle de vision par défaut** : `claude-opus-5-5`, effort `high`, repli automatique en cas
+  de refus ; modifiable via `VISION_MODEL`.
 
 ## 🔁 Placeholders à remplacer
 - `IMAGE_TO_CODE_REPO` : l'URL du dépôt Image-to-Code n'était pas renseignée dans `PROMPT.md`

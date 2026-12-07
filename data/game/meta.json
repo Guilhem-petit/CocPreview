@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026.12.0",
+  "gameUpdate": "The Clash of Titans Update (Hôtel de Ville 19), novembre 2026 : fichiers du client extraits le 2026-11-15/16, sortie annoncée le 2026-11-16",
+  "maxTownHall": 19,
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "name": "ClashKingInc/ClashKingAssets (assets/static_data/*.json, assets/translations/FR.json et EN.json)",
+      "url": "https://github.com/ClashKingInc/ClashKingAssets",
+      "consultedAt": "2026-12-07",
+      "covers": "SOURCE PRINCIPALE. Données extraites des CSV du client (bâtiments, pièges, héros, gardiens, table de l'HDV, objets magiques, assistants) et noms officiels FR/EN. Commit main 996a639 (2026-11-23). Données statiques mises à jour pour l'HDV19 le 2026-11-15 (commit 6212ddd), dernière modification le 2026-11-16 (commit 6da8ce8). La version antérieure à l'HDV19 (commit a55aa02, 2026-10-21) a servi à identifier les valeurs modifiées par la mise à jour."
+    },
+    {
+      "name": "chiefpansancolt/clash-of-clans-data (data/home, v0.19.1)",
+      "url": "https://github.com/chiefpansancolt/clash-of-clans-data",
+      "consultedAt": "2026-12-07",
+      "covers": "SOURCE DE CONTRÔLE indépendante (saisie d'après le wiki), à jour au 2026-10-29, jusqu'à l'HDV18, donc ANTÉRIEURE à la mise à jour HDV19. Sert à positionner verified=true quand durée et HDV requis concordent."
+    },
+    {
+      "name": "Recherches web (résumés de guides HDV19 : clashrecord.com, coc.tools, clashclock.com, clash.ninja, cocbasedrop.com, goblinsfarm.com, gamsgo.com)",
+      "url": "https://www.clashrecord.com/blog/town-hall-19-max-levels",
+      "consultedAt": "2026-12-07",
+      "covers": "Recoupement ponctuel de valeurs postérieures à l'HDV19 : HDV18 (20 M, 10 j), HDV19 (27 M, 13 j), Tour à piques 1-2, Laboratoire 17, Défense anti-aérienne 17, Arc-X 14, Cabane d'ouvrier 9, Tour artificière 1 ; date de sortie de l'HDV19 ; total des niveaux 6-10 du Destructeur (65 j)."
+    },
+    {
+      "name": "Recherches web (Pass Or : Sportskeeda fév. 2026, LDShop avr. 2026, GameMarket août 2026, guides HDV19 nov. 2026)",
+      "url": "https://www.sportskeeda.com/mobile-games/clash-clans-february-2026-update-prospector-ranked-mode-changes",
+      "consultedAt": "2026-12-07",
+      "covers": "Réduction du Pass Or (20 % max, par paliers depuis février 2026). Aucune source officielle Supercell n'a pu être consultée (supercell.com bloqué)."
+    }
+  ],
+  "notes": [
+    "Une valeur verified=false n'est pas forcément fausse : elle provient des fichiers du jeu (source principale) mais n'a pas pu être recoupée par une 2e source. La quasi-totalité de ces valeurs correspond aux niveaux modifiés ou ajoutés par la mise à jour HDV19 (la source de contrôle s'arrête avant).",
+    "Armes de l'HDV : les niveaux d'arme (Giga-Tesla, Giga-Inferno, Artillerie infernale) ont été supprimés par Supercell : HDV12-15 en octobre 2025 (presse), HDV17 avec la mise à jour HDV19 (annoncé par un créateur de contenu, et confirmé par les fichiers du jeu : l'HDV17 porte désormais directement les DPS du niveau 5 de l'Artillerie infernale, 60, contre 0 avant la mise à jour). Les fichiers actuels ne contiennent plus aucun niveau d'arme : l'HDV est modélisé avec ses seuls niveaux 1 à 19.",
+    "Niveau N de l'HDV : th = N-1 (l'amélioration est lancée depuis l'HDV N-1). Le niveau 17 de l'HDV exige la fusion de l'Aigle artilleur niveau 7 (champ mergeFrom).",
+    "Les durées des héros et des gardiens sont décalées d'un cran dans les fichiers du jeu (durée du niveau L vers L+1) ; elles ont été réalignées : seconds = durée pour ATTEINDRE le niveau.",
+    "Supercharges : champ optionnel 'supercharge' sur les bâtiments concernés (niveaux supplémentaires sur le niveau max, avec un ouvrier).",
+    "Non modélisés : modules des défenses fabriquées (saisonniers), équipements (forgeron, sans minuteur), gear-up (maître ouvrier de la base des ouvriers), troupes/sorts/familiers (research.json non produit), base des ouvriers et capitale de clan."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "goldPass": {
+    "builderTimeReduction": 0.2,
+    "labTimeReduction": 0.2,
+    "builderCostReduction": 0.2,
+    "labCostReduction": 0.2,
+    "verified": true,
+    "progressive": {
+      "steps": [0.1, 0.15, 0.2],
+      "verified": false,
+      "notes": "Depuis le « Pass Or 2.0 » (février 2026), la réduction se débloque par paliers au fil de la saison (10 %, puis 15 %, puis 20 %) en gagnant des points/tampons. Les seuils exacts ont changé plusieurs fois (mars et avril 2026) et ne sont pas confirmés par une source officielle : ne pas les utiliser dans le calcul."
+    },
+    "source": "Sources secondaires concordantes (supercell.com inaccessible depuis l'environnement) : Sportskeeda, « Clash of Clans February 2026 update » (février 2026, « jusqu'à 20 % de réduction de temps et de coût, Builder Boost et Research Boost ») ; LDShop « April 2026 Gold Pass » (avril 2026, 20 % débloqué au jour 8) ; GameMarket « August 2026 Gold Pass » (août 2026, boosts de 20 % construction/recherche/entraînement) ; guides HDV19 de novembre 2026 (clashrecord.com / coc.tools) : « avec le Pass Or, économie jusqu'à 5 400 000 d'or et 2 j 14 h 24 min » sur l'HDV19 (27 M, 13 j) = exactement 20 %. Recherche web du 2026-12-07.",
+    "sourceDate": "2026-11 (dernière source concordante : guides HDV19, novembre 2026)",
+    "notes": "Valeur maximale de fin de saison. La réduction s'applique aussi aux améliorations déjà en cours (comportement historique, non revérifié en 2026). Le périmètre exact du Builder Boost pour les héros et les gardiens n'a pas été confirmé."
+  },
+  "builderPotion": {
+    "durationHours": 1,
+    "speedMultiplier": 10,
+    "secondsSavedPerBuilder": 32400,
+    "verified": true,
+    "source": "Fichiers du jeu (globals BOOSTER_BUILDERS_DURATION = 3600 s, BOOSTER_BUILDERS_SPEEDUP = 10) via ClashKingInc/ClashKingAssets assets/static_data/magic_items.json (2026-11-16) ; texte officiel FR TID_BOOSTER_BUILDERS_INFO : « Multipliez x10 la vitesse des ouvriers pendant <time> dans le village principal. L'apprenti ouvrier n'est pas affecté. » ; recoupé avec chiefpansancolt/clash-of-clans-data (builder-potion.json, multiplier 10, durationHours 1).",
+    "notes": "x10 pendant 1 h = 10 h de progression, soit 9 h gagnées sur chaque amélioration d'ouvrier en cours (héros compris, comportement à confirmer pour les gardiens). N'affecte pas l'apprenti ouvrier. Stock max 5."
+  },
+  "bookOfBuilding": {
+    "nameFr": "Livre des bâtiments",
+    "effect": "termine instantanément une amélioration de bâtiment en cours",
+    "verified": true,
+    "source": "Texte officiel FR du jeu TID_BOOSTER_FINISH_BUILDING_UPGRADE_INFO : « Terminez n'importe quelle amélioration de bâtiment instantanément. Fonctionne dans les deux villages ! » (ClashKingAssets translations/FR.json) ; recoupé avec chiefpansancolt/clash-of-clans-data (book-of-building.json). Stock max 1."
+  },
+  "bookOfHeroes": {
+    "nameFr": "Livre des héros",
+    "effect": "termine instantanément une amélioration de héros ou de familier en cours",
+    "verified": true,
+    "source": "Texte officiel FR TID_BOOSTER_FINISH_HERO_UPGRADE_INFO ; recoupé avec chiefpansancolt/clash-of-clans-data (book-of-heroes.json)."
+  },
+  "bookOfEverything": {
+    "nameFr": "Livre universel",
+    "effect": "termine instantanément n'importe quelle amélioration en cours",
+    "verified": true,
+    "source": "Texte officiel FR TID_BOOSTER_FINISH_ANY_UPGRADE_INFO ; recoupé avec chiefpansancolt/clash-of-clans-data (book-of-everything.json)."
+  },
+  "hammerOfBuilding": {
+    "effect": "améliore instantanément un bâtiment au niveau suivant, sans coût",
+    "verified": false,
+    "source": "chiefpansancolt/clash-of-clans-data (hammer-of-building.json) uniquement ; texte FR non trouvé dans les traductions disponibles."
+  },
+  "builderApprentice": {
+    "nameFr": "Apprenti ouvrier",
+    "unlockTh": 10,
+    "usesPerDay": 1,
+    "workSeconds": 3600,
+    "levels": [
+      {"level": 1, "th": 10, "hoursSavedPerUse": 1},
+      {"level": 2, "th": 10, "hoursSavedPerUse": 2},
+      {"level": 3, "th": 11, "hoursSavedPerUse": 3},
+      {"level": 4, "th": 11, "hoursSavedPerUse": 4},
+      {"level": 5, "th": 12, "hoursSavedPerUse": 5},
+      {"level": 6, "th": 12, "hoursSavedPerUse": 6},
+      {"level": 7, "th": 13, "hoursSavedPerUse": 7},
+      {"level": 8, "th": 14, "hoursSavedPerUse": 8}
+    ],
+    "verified": true,
+    "source": "Fichiers du jeu via ClashKingAssets static_data/helpers.json (boost_time_seconds 3600, boost_multiplier 1 à 8, HDV requis) ; recoupé niveau par niveau avec chiefpansancolt/clash-of-clans-data (builders-apprentice.json, workRate 1 à 8, mêmes HDV et coûts en gemmes) ; texte officiel FR TID_BUILDER_APPRENTICE_INFO : « Assignez-le une fois par jour ».",
+    "notes": "Interprétation : au niveau N, l'apprenti travaille 1 h à N fois la vitesse d'un ouvrier, soit N heures gagnées par jour sur l'amélioration à laquelle il est assigné. Cette interprétation (« heures gagnées ») est la lecture usuelle du « workRate », mais n'a pas été confirmée par une source officielle. Non accéléré par la Potion de l'ouvrier. Amélioré avec des gemmes (pas de minuteur)."
+  },
+  "maxBuilders": 6,
+  "maxBuildersDetail": {
+    "builderHuts": 5,
+    "bobHut": 1,
+    "verified": true,
+    "source": "Table de l'HDV du jeu (ClashKingAssets : 5 Cabanes d'ouvrier + 1 Cabane de B.O.B) ; recoupé avec chiefpansancolt/clash-of-clans-data.",
+    "notes": "Les 5 cabanes d'ouvrier s'obtiennent (en partie) avec des gemmes ; la 6e (Cabane de B.O.B) se débloque par la progression de la base des ouvriers, pas par l'HDV."
+  },
+  "notes": [
+    "Les événements temporaires (ex. Hammer Jam, -50 % de coût et de durée sur certaines améliorations en novembre 2026 selon la presse) ne sont pas modélisés.",
+    "La Potion de l'ouvrier, l'Apprenti et le Pass Or se cumulent en jeu ; l'ordre d'application exact (réduction du Pass Or sur la durée totale, puis accélérations) n'a pas été vérifié.",
+    "Les murs (id wall) s'améliorent instantanément (durée 0 dans les fichiers du jeu) avec de l'or, de l'élixir ou des anneaux de rempart ; ils n'immobilisent donc aucun ouvrier dans le temps. Selon la presse, les anneaux de rempart n'exigent plus d'ouvrier libre depuis une mise à jour d'août ; pour les améliorations payées en ressources, ce point n'a pas été revérifié."
+  ]
+}
