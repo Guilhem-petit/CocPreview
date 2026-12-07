@@ -4,7 +4,7 @@
  * nombres d'exemplaires présents, références de fusion valides. Affiche le taux de niveaux vérifiés.
  * Sort en erreur (code 1) au moindre problème bloquant.
  */
-import { GAME_DATA } from "../lib/game-data/index.ts";
+import { GAME_DATA } from "../lib/game-data";
 
 const erreurs: string[] = [];
 const ids = new Set<string>();

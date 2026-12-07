@@ -1,0 +1,69 @@
+OK  375px : bouton ANALYSER MON VILLAGE visible
+OK  375px : accueil sans défilement horizontal
+OK  375px : données structurées présentes
+OK  375px : aperçu de la capture affiché
+OK  375px : avertissement de qualité affiché
+OK  375px : démonstration annoncée
+OK  375px : vérification sans défilement horizontal
+OK  375px : l'élément non reconnu passe en premier
+OK  375px : confirmation impossible sans niveau
+OK  375px : la correction retire l'élément de la file (149 → 148)
+OK  375px : « Laisser inconnu » sort l'élément de la file (147 restants)
+OK  375px : « Confirmer » valide l'élément (147 → 146)
+OK  375px : validation groupée des éléments sûrs (97 restants)
+OK  375px : temps estimé affiché (112 j 20 h)
+OK  375px : estimation partielle signalée (absents et inconnus)
+OK  375px : 6 ouvriers recalcule le temps (112 j 20 h → 94 j)
+OK  375px : le Pass Or recalcule le temps (94 j → 75 j 4 h)
+OK  375px : résultats sans défilement horizontal
+OK  375px : la session survit au rechargement
+OK  375px : la sauvegarde est proposée à la reprise
+OK  375px : le focus revient sur le titre après « Nouvelle analyse »
+OK  375px : lien d'évitement au clavier
+OK  375px : aucune erreur console
+OK  768px : bouton ANALYSER MON VILLAGE visible
+OK  768px : accueil sans défilement horizontal
+OK  768px : données structurées présentes
+OK  768px : aperçu de la capture affiché
+OK  768px : avertissement de qualité affiché
+OK  768px : démonstration annoncée
+OK  768px : vérification sans défilement horizontal
+OK  768px : l'élément non reconnu passe en premier
+OK  768px : confirmation impossible sans niveau
+OK  768px : la correction retire l'élément de la file (149 → 148)
+OK  768px : « Laisser inconnu » sort l'élément de la file (147 restants)
+OK  768px : « Confirmer » valide l'élément (147 → 146)
+OK  768px : validation groupée des éléments sûrs (97 restants)
+OK  768px : temps estimé affiché (112 j 20 h)
+OK  768px : estimation partielle signalée (absents et inconnus)
+OK  768px : 6 ouvriers recalcule le temps (112 j 20 h → 94 j)
+OK  768px : le Pass Or recalcule le temps (94 j → 75 j 4 h)
+OK  768px : résultats sans défilement horizontal
+OK  768px : la session survit au rechargement
+OK  768px : la sauvegarde est proposée à la reprise
+OK  768px : le focus revient sur le titre après « Nouvelle analyse »
+OK  768px : lien d'évitement au clavier
+OK  768px : aucune erreur console
+OK  1280px : bouton ANALYSER MON VILLAGE visible
+OK  1280px : accueil sans défilement horizontal
+OK  1280px : données structurées présentes
+OK  1280px : aperçu de la capture affiché
+OK  1280px : avertissement de qualité affiché
+OK  1280px : démonstration annoncée
+OK  1280px : vérification sans défilement horizontal
+OK  1280px : l'élément non reconnu passe en premier
+OK  1280px : confirmation impossible sans niveau
+OK  1280px : la correction retire l'élément de la file (149 → 148)
+OK  1280px : « Laisser inconnu » sort l'élément de la file (147 restants)
+OK  1280px : « Confirmer » valide l'élément (147 → 146)
+OK  1280px : validation groupée des éléments sûrs (97 restants)
+OK  1280px : temps estimé affiché (112 j 20 h)
+OK  1280px : estimation partielle signalée (absents et inconnus)
+OK  1280px : 6 ouvriers recalcule le temps (112 j 20 h → 94 j)
+OK  1280px : le Pass Or recalcule le temps (94 j → 75 j 4 h)
+OK  1280px : résultats sans défilement horizontal
+OK  1280px : la session survit au rechargement
+OK  1280px : la sauvegarde est proposée à la reprise
+OK  1280px : le focus revient sur le titre après « Nouvelle analyse »
+OK  1280px : lien d'évitement au clavier
+OK  1280px : aucune erreur console

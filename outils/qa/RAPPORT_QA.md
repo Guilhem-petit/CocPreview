@@ -1,0 +1,71 @@
+# Rapport QA — Clash Progress
+
+**Date : 2026-12-07** · Commit : « feat: interface d'analyse, vérification guidée et résultats »
+Outil : `outils/qa/parcours.mjs` (Playwright + Chromium), sur le build de production (`next start`),
+sans clé d'API (parcours en démonstration). Captures : `outils/qa/captures/` (JPEG, densité 2).
+
+```bash
+npm run build
+node outils/qa/parcours.mjs
+```
+
+## Résultat : 69 / 69 vérifications réussies (23 par largeur : 375, 768, 1280 px)
+
+| Vérification | 375 | 768 | 1280 |
+|---|---|---|---|
+| Bouton « ANALYSER MON VILLAGE » visible au premier écran | OK | OK | OK |
+| Pas de défilement horizontal (accueil, vérification, résultats) | OK | OK | OK |
+| Données structurées (WebApplication + FAQPage) présentes | OK | OK | OK |
+| Import d'image : aperçu affiché | OK | OK | OK |
+| Contrôle qualité : avertissement « image petite » | OK | OK | OK |
+| Démonstration annoncée comme telle | OK | OK | OK |
+| L'élément non reconnu passe en premier dans la file | OK | OK | OK |
+| « Confirmer » impossible tant que le niveau est inconnu | OK | OK | OK |
+| Une correction (type + niveau) retire l'élément de la file | OK | OK | OK |
+| « Laisser inconnu » : niveau jamais deviné, élément sorti de la file | OK | OK | OK |
+| « Confirmer » valide l'élément | OK | OK | OK |
+| Validation groupée des éléments sûrs (≥ 90 %) | OK | OK | OK |
+| Temps estimé affiché, estimation partielle signalée | OK | OK | OK |
+| 6 ouvriers : recalcul immédiat (112 j 20 h → 94 j) | OK | OK | OK |
+| Pass Or : recalcul immédiat (94 j → 75 j 4 h) | OK | OK | OK |
+| La session survit au rechargement | OK | OK | OK |
+| Sauvegarde proposée à la reprise après « Nouvelle analyse » | OK | OK | OK |
+| Focus clavier sur le titre après changement d'étape | OK | OK | OK |
+| Lien d'évitement atteint au premier Tab | OK | OK | OK |
+| Aucune erreur dans la console | OK | OK | OK |
+
+## Défauts trouvés pendant la QA (corrigés)
+
+1. **Données** : le mur était classé « défense » au lieu de « mur » ; il aurait été exigé un par
+   un dans les « absents » et compté dans la vérification. Corrigé dans le script de conversion et
+   dans `buildings.json`, avec un test.
+2. **Focus perdu** après « Nouvelle analyse » (le bouton disparaissait) : le focus va désormais
+   au titre de l'étape.
+3. **Numéros de priorité rognés** en haut du plan : placés à l'intérieur des boîtes.
+4. **Mobile** : les réglages se trouvaient sous tous les résultats ; ils suivent maintenant
+   directement le temps estimé (à droite et collants sur ordinateur).
+5. **Mobile** : la file de vérification (97 lignes) repoussait les « absents » tout en bas :
+   10 lignes affichées, puis « Voir les N autres » ; les absents passent avant la file.
+6. **En-tête à 375 px** : le logo passait sur deux lignes ; la pastille « Estimation, pas
+   garantie » est masquée sous 420 px (le message reste dans les résultats et le pied de page).
+
+## Accessibilité (relecture manuelle, Web Design Guidelines)
+
+- Fiabilité jamais portée par la seule couleur : libellé (Sûr / À vérifier / Prioritaire /
+  Inconnu), forme de pastille différente et, sur le plan, style de bordure différent
+  (plein, tirets, épais, pointillés).
+- Cibles tactiles ≥ 44 px (boutons, cases, sélecteurs, segments d'ouvriers).
+- Onglets ARIA (`tablist`/`tab`/`tabpanel`), annonces `aria-live` après l'analyse et la
+  sauvegarde, `aria-busy` pendant l'analyse et le recalcul.
+- Le tableau des ouvriers garde les valeurs en texte (les barres sont décoratives).
+- `prefers-reduced-motion` respecté.
+
+## Non testé / limites
+
+- **Analyse réelle par Claude** : aucune clé d'API dans l'environnement de test. Le contrat
+  (`VisionProvider` + Zod) est testé avec le fournisseur de démonstration ; une vraie capture
+  reste à essayer (et c'est le jeu `eval/` qui mesurera la qualité).
+- **Lecture par tag** (`/api/joueur`) : nécessite `COC_API_TOKEN`, non testée de bout en bout.
+- Pas d'audit automatique axe-core (non installé) ; contrastes vérifiés sur les jetons de
+  DESIGN.md.
+- Safari / Firefox non testés (Chromium uniquement).

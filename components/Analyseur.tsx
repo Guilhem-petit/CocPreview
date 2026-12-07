@@ -1,0 +1,312 @@
+"use client";
+/**
+ * Parcours complet côté navigateur : import → analyse → vérification guidée → résultats.
+ * L'état (Session) est gardé en sessionStorage pour survivre à un rechargement ; la sauvegarde
+ * durable (localStorage) n'a lieu que sur demande du joueur.
+ */
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { GAME_DATA } from "@/lib/game-data";
+import { findBuilding } from "@/lib/game-data/rules";
+import {
+  clearWorking, deleteSaved, loadSaved, loadWorking, newSession, saveSaved, saveWorking,
+  type ItemState, type Session,
+} from "@/lib/session";
+import type { AnalysisResult } from "@/lib/vision/types";
+import { Uploader, type PreparedImage } from "./Uploader";
+import { Verification } from "./Verification";
+import { Resultats } from "./Resultats";
+import { TownHallConfirm } from "./TownHallConfirm";
+
+type Phase = "import" | "analyse" | "travail";
+type Onglet = "verifier" | "resultats";
+
+interface JoueurApi {
+  name: string | null;
+  townHall: number | null;
+  heroes: { buildingId: string; level: number }[];
+}
+
+const MAX_TH = GAME_DATA.meta.maxTownHall;
+
+/** Applique les informations de l'API officielle (HDV, héros) : elles priment sur l'IA. */
+function appliquerJoueur(s: Session, j: JoueurApi | null): Session {
+  if (!j) return s;
+  const items: ItemState[] = [...s.items];
+  for (const h of j.heroes) {
+    const idx = items.findIndex((i) => i.buildingId === h.buildingId && !i.ignored);
+    const maj: ItemState = { uid: items[idx]?.uid ?? `api:${h.buildingId}`, buildingId: h.buildingId, level: h.level,
+      confirmed: true, manual: idx < 0, source: "api" };
+    if (idx >= 0) items[idx] = maj;
+    else items.push(maj);
+  }
+  return { ...s, items, townHall: j.townHall ?? s.townHall, townHallConfirmed: j.townHall !== null || s.townHallConfirmed };
+}
+
+export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boolean }) {
+  const [phase, setPhase] = useState<Phase>("import");
+  const [onglet, setOnglet] = useState<Onglet>("verifier");
+  const [session, setSession] = useState<Session | null>(null);
+  const [image, setImage] = useState<PreparedImage | null>(null);
+  const [thHint, setThHint] = useState<string>("");
+  const [tag, setTag] = useState("");
+  const [joueur, setJoueur] = useState<JoueurApi | null>(null);
+  const [tagMsg, setTagMsg] = useState<string | null>(null);
+  const [erreur, setErreur] = useState<string | null>(null);
+  const [sauvegarde, setSauvegarde] = useState<Session | null>(null);
+  const [annonce, setAnnonce] = useState("");
+  const thId = useId();
+  const tagId = useId();
+
+  // Reprise après rechargement, et sauvegarde éventuelle. Lecture du stockage du navigateur :
+  // uniquement après l'hydratation (le serveur n'y a pas accès).
+  useEffect(() => {
+    const enCours = loadWorking();
+    /* eslint-disable react-hooks/set-state-in-effect -- synchronisation unique avec le stockage du navigateur */
+    if (enCours) {
+      setSession(enCours);
+      setPhase("travail");
+    }
+    setSauvegarde(loadSaved());
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+
+  useEffect(() => {
+    if (session) saveWorking(session);
+  }, [session]);
+
+  // À chaque changement d'étape : retour en haut et focus sur le titre (lecteurs d'écran, clavier).
+  const premierRendu = useRef(true);
+  useEffect(() => {
+    if (premierRendu.current) { premierRendu.current = false; return; }
+    window.scrollTo({ top: 0 });
+    document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
+  }, [phase]);
+
+  const lireTag = async () => {
+    setTagMsg(null);
+    const t = tag.trim();
+    if (!t) return;
+    try {
+      const res = await fetch(`/api/joueur?tag=${encodeURIComponent(t)}`);
+      const body = (await res.json()) as JoueurApi & { error?: string };
+      if (!res.ok) throw new Error(body.error ?? "Lecture impossible.");
+      setJoueur(body);
+      if (body.townHall) setThHint(String(body.townHall));
+      setTagMsg(`${body.name ?? "Joueur"} : HDV ${body.townHall ?? "?"}, ${body.heroes.length} héros lus.`);
+    } catch (e) {
+      setJoueur(null);
+      setTagMsg(e instanceof Error ? e.message : "Lecture impossible.");
+    }
+  };
+
+  const analyser = async (demo: boolean) => {
+    setErreur(null);
+    setPhase("analyse");
+    const form = new FormData();
+    if (demo) form.set("demo", "1");
+    else if (image) {
+      form.set("image", image.blob, "village.jpg");
+      form.set("width", String(image.width));
+      form.set("height", String(image.height));
+    }
+    if (thHint) form.set("townHall", thHint);
+    try {
+      const res = await fetch("/api/analyse", { method: "POST", body: form });
+      const body = (await res.json()) as AnalysisResult & { error?: string };
+      if (!res.ok) throw new Error(body.error ?? "L'analyse a échoué.");
+      const taille = body.isDemo ? { width: 1600, height: 1000 } : { width: image?.width ?? 1, height: image?.height ?? 1 };
+      let s = newSession(body, body.isDemo ? null : image?.dataUrl ?? null, taille);
+      if (thHint && !body.isDemo) s = { ...s, townHall: Number(thHint), townHallConfirmed: true };
+      s = appliquerJoueur(s, body.isDemo ? null : joueur);
+      setSession(s);
+      setOnglet("verifier");
+      setPhase("travail");
+      setAnnonce("Analyse terminée. Commence par vérifier les éléments prioritaires.");
+    } catch (e) {
+      setErreur(e instanceof Error ? e.message : "L'analyse a échoué. Réessaie.");
+      setPhase("import");
+    }
+  };
+
+  const recommencer = () => {
+    clearWorking();
+    setSession(null);
+    setImage(null);
+    setJoueur(null);
+    setTagMsg(null);
+    setPhase("import");
+  };
+
+  const majItems = useCallback((items: ItemState[]) => setSession((s) => (s ? { ...s, items } : s)), []);
+
+  const exporter = () => {
+    if (!session) return;
+    const { imageUrl: _image, ...sansImage } = session;
+    const blob = new Blob([JSON.stringify(sansImage, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `clash-progress-hdv${session.townHall ?? "x"}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const sauvegarder = () => {
+    if (!session) return;
+    const ok = saveSaved(session);
+    setSauvegarde(ok ? session : sauvegarde);
+    setAnnonce(ok ? "Village sauvegardé sur cet appareil." : "Sauvegarde impossible : stockage du navigateur indisponible.");
+  };
+
+  const restantes = useMemo(() => {
+    if (!session) return 0;
+    return session.items.filter((i) => !i.ignored && !i.confirmed && i.buildingId !== "wall"
+      && findBuilding(GAME_DATA, i.buildingId ?? "")?.category !== "mur").length;
+  }, [session]);
+
+  return (
+    <>
+      <p className="visually-hidden" role="status" aria-live="polite">{annonce}</p>
+
+      {phase === "import" && (
+        <>
+          <section className="hero">
+            <div className="container hero-grid">
+              <div className="hero-text">
+                <p className="eyebrow">Clash of Clans · Village principal</p>
+                <h1 tabIndex={-1}>Combien de temps pour maxer ton Hôtel de Ville&nbsp;?</h1>
+                <p className="lead">
+                  Importe une capture de ton village. L&apos;IA repère tes bâtiments et estime leurs niveaux,
+                  tu vérifies d&apos;abord ce qui compte le plus, puis le site simule le travail de tes ouvriers.
+                </p>
+                {sauvegarde && (
+                  <div className="card resume">
+                    <p>
+                      Tu as une sauvegarde : HDV {sauvegarde.townHall ?? "?"}, du{" "}
+                      {new Date(sauvegarde.createdAt).toLocaleDateString("fr-FR")}.
+                    </p>
+                    <div className="row">
+                      <button type="button" className="btn btn-sm" onClick={() => { setSession(sauvegarde); setOnglet("resultats"); setPhase("travail"); }}>
+                        Reprendre
+                      </button>
+                      <button type="button" className="btn btn-sm btn-ghost" onClick={() => { deleteSaved(); setSauvegarde(null); }}>
+                        Supprimer
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <form className="card import-card stack" onSubmit={(e) => { e.preventDefault(); void analyser(false); }}>
+                <h2 className="h3">1. Ta capture</h2>
+                <Uploader onReady={setImage} />
+                <details className="options">
+                  <summary>Options (facultatif)</summary>
+                  <div className="stack">
+                    <div className="field">
+                      <label htmlFor={thId}>Niveau de ton Hôtel de Ville</label>
+                      <select id={thId} value={thHint} onChange={(e) => setThHint(e.target.value)}>
+                        <option value="">Laisser l&apos;IA le lire</option>
+                        {Array.from({ length: MAX_TH }, (_, i) => MAX_TH - i).map((n) => (
+                          <option key={n} value={n}>HDV {n}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="field">
+                      <label htmlFor={tagId}>Tag joueur</label>
+                      <div className="row">
+                        <input id={tagId} value={tag} onChange={(e) => setTag(e.target.value)} placeholder="#2PP8Y0LQ"
+                          autoComplete="off" spellCheck={false} inputMode="text" />
+                        <button type="button" className="btn btn-sm" onClick={() => void lireTag()} disabled={!tag.trim()}>Lire</button>
+                      </div>
+                      <p className="small muted">Lit ton HDV et tes héros via l&apos;API officielle. Les bâtiments, eux, viennent de la capture.</p>
+                      {tagMsg && <p className="small" role="status">{tagMsg}</p>}
+                    </div>
+                  </div>
+                </details>
+                {erreur && <p className="alert alert-warn" role="alert">{erreur}</p>}
+                {!hasAi && (
+                  <p className="alert alert-info">
+                    L&apos;analyse par IA n&apos;est pas configurée sur ce serveur : tu peux essayer la démonstration.
+                  </p>
+                )}
+                <button type="submit" className="btn btn-primary btn-block btn-cta" disabled={!image || !hasAi}>
+                  ANALYSER MON VILLAGE
+                </button>
+                <button type="button" className="btn btn-ghost btn-block" onClick={() => void analyser(true)}>
+                  Essayer avec un village de démonstration
+                </button>
+              </form>
+            </div>
+          </section>
+          {children}
+        </>
+      )}
+
+      {phase === "analyse" && (
+        <section className="container analyse-wait" aria-busy="true">
+          <div className="card stack">
+            <div className="spinner" aria-hidden="true" />
+            <h1 className="h2" tabIndex={-1}>Analyse de ton village…</h1>
+            <p className="muted">
+              L&apos;IA repère chaque bâtiment, lit son niveau et donne deux scores : la confiance sur le type de
+              bâtiment et la confiance sur le niveau. Compte 20 à 60 secondes.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {phase === "travail" && session && (
+        <section className="container travail">
+          <div className="travail-head">
+            <div>
+              <h1 className="h2" tabIndex={-1}>Ton village{session.townHall ? ` · HDV ${session.townHall}` : ""}</h1>
+              <p className="muted small">
+                {session.analysis.isDemo ? "Village de démonstration (données fictives). " : ""}
+                {session.items.filter((i) => !i.ignored).length} éléments
+                {restantes > 0 ? ` · ${restantes} à vérifier` : " · tout est vérifié"}
+              </p>
+            </div>
+            <div className="row">
+              <button type="button" className="btn btn-sm" onClick={sauvegarder}>Sauvegarder</button>
+              <button type="button" className="btn btn-sm" onClick={exporter}>Exporter</button>
+              <button type="button" className="btn btn-sm btn-ghost" onClick={recommencer}>Nouvelle analyse</button>
+            </div>
+          </div>
+
+          {[...session.analysis.warnings, ...session.analysis.imageIssues].length > 0 && (
+            <div className="alert alert-warn">
+              <ul>{[...session.analysis.warnings, ...session.analysis.imageIssues].map((w) => <li key={w}>{w}</li>)}</ul>
+            </div>
+          )}
+
+          <TownHallConfirm session={session} onConfirm={(th) => setSession({ ...session, townHall: th, townHallConfirmed: true })} />
+
+          {session.townHall !== null && (
+            <>
+              <div className="tabs" role="tablist" aria-label="Étapes">
+                <button type="button" role="tab" id="tab-verifier" aria-controls="panneau-verifier"
+                  aria-selected={onglet === "verifier"} className="tab" onClick={() => setOnglet("verifier")}>
+                  Vérifier{restantes > 0 ? <span className="tab-count">{restantes}</span> : null}
+                </button>
+                <button type="button" role="tab" id="tab-resultats" aria-controls="panneau-resultats"
+                  aria-selected={onglet === "resultats"} className="tab" onClick={() => setOnglet("resultats")}>
+                  Résultats
+                </button>
+              </div>
+              <div role="tabpanel" id="panneau-verifier" aria-labelledby="tab-verifier" hidden={onglet !== "verifier"}>
+                <Verification session={session} onItems={majItems} onDone={() => setOnglet("resultats")} />
+              </div>
+              <div role="tabpanel" id="panneau-resultats" aria-labelledby="tab-resultats" hidden={onglet !== "resultats"}>
+                {onglet === "resultats" && (
+                  <Resultats session={session} onSettings={(settings) => setSession({ ...session, settings })}
+                    onVerifier={() => setOnglet("verifier")} />
+                )}
+              </div>
+            </>
+          )}
+        </section>
+      )}
+    </>
+  );
+}

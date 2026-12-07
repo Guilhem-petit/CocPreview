@@ -1317,7 +1317,7 @@
   "id": "wall",
   "nameFr": "Rempart",
   "nameEn": "Wall",
-  "category": "defense",
+  "category": "mur",
   "queue": "none",
   "gameId": 1000010,
   "countByTh": {

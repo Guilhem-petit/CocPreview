@@ -26,3 +26,4 @@ playwright-report/
 
 # Système
 .DS_Store
+__pycache__/

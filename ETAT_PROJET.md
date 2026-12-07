@@ -1,12 +1,13 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: base de données du jeu, moteur de calcul et analyse IA** — base HDV 19
-sourcée (expert-coc), moteur de simulation des ouvriers avec fusions, priorisation de la
-vérification, interface VisionProvider (Claude + démo), calibration, routes d'API, 28 tests.
+**Dernier commit : feat: interface d'analyse, vérification guidée et résultats** — accueil avec
+import de capture, vérification guidée (plan cliquable, deux scores, alternatives), réglages,
+résultats avec comparaisons, sauvegarde locale ; QA Playwright 69/69 à 375/768/1280 px.
 
-Avancement global : 40 %
-`[████████░░░░░░░░░░░░]` 40 % (phase 0 faite ; socle, données, moteur et API faits ; interface à faire)
+Avancement global : 70 %
+`[██████████████░░░░░░]` 70 % (parcours complet utilisable en démonstration ; analyse réelle à
+essayer avec une clé, calibration et SEO à faire)
 
 ## ✅ Fonctionnalités terminées
 - **Équipe d'agents** (7) — `.claude/agents/` : chef-de-projet, expert-coc (remplace coach-expert),
@@ -40,23 +41,49 @@ Avancement global : 40 %
 - **Tests** — `tests/` : 28 tests Vitest (moteur, fusions, priorisation, base réelle HDV 1–19,
   démonstration, niveau impossible retiré).
 
+- **Design** — `DESIGN.md` (UI UX Pro Max + base Spotify d'awesome-design-md + charte or /
+  marron / vert / gris foncé), jetons dans `app/globals.css`, styles du parcours dans
+  `app/analyse.css`. Polices système, aucun asset officiel.
+- **Accueil** — `app/page.tsx` : bouton « ANALYSER MON VILLAGE », import par fichier,
+  glisser-déposer ou photo (`capture="environment"`), HDV et tag joueur facultatifs, démonstration,
+  « Comment ça marche », conseils de capture, FAQ + données structurées (WebApplication, FAQPage).
+- **Import** — `components/Uploader.tsx` : redimensionnement aux limites du modèle de vision avant
+  envoi, contrôle qualité local (taille, netteté, orientation), avertissements non bloquants.
+- **Vérification guidée** — `components/Verification.tsx` : plan cliquable (capture ou plan
+  schématique en démo) avec numéros de priorité, fiche de l'élément (vignette recadrée, score du
+  type et score du niveau séparés, niveaux alternatifs, choix du type et du niveau), Confirmer /
+  Laisser inconnu / Plus tard / Fausse détection, validation groupée des éléments sûrs,
+  bâtiments absents à ajouter, éléments déjà vérifiés. HDV à confirmer si l'IA n'est pas sûre
+  (`components/TownHallConfirm.tsx`).
+- **Résultats** — `components/Resultats.tsx` + `components/Reglages.tsx` : temps, date de fin,
+  estimation complète / partielle avec ses raisons, fourchette haute, progression globale et par
+  catégorie, avec / sans Pass Or, 2 à 6 ouvriers, plus longues améliorations, hypothèses et
+  limites ; réglages ouvriers, Pass Or, potions, livres, rythme de jeu, périmètre. Recalcul
+  immédiat (environ 80 ms pour les 6 variantes d'un HDV 15).
+- **Session et sauvegarde** — `lib/session.ts`, `lib/village.ts` : copie de travail qui survit au
+  rechargement, sauvegarde sur l'appareil à la demande, reprise, export JSON (sans l'image).
+- **Tag joueur** branché dans l'interface (HDV et héros de l'API officielle, prioritaires sur l'IA).
+- **QA** — `outils/qa/parcours.mjs`, rapport `outils/qa/RAPPORT_QA.md`, captures
+  `outils/qa/captures/` : 69/69 vérifications à 375, 768 et 1280 px.
+
 ## 🚧 En cours
-- **Interface** (designer-ui + dev-frontend) : DESIGN.md, accueil, vérification, résultats.
+- Rien : prochaine étape au choix ci-dessous.
 
 ## ⏳ Reste à faire (par priorité)
-1. [M] DESIGN.md (UI UX Pro Max + awesome-design-md + charte) et `app/globals.css`.
-2. [M] Pages : accueil / import, vérification guidée, résultats, paramètres, sauvegarde.
-3. [M] Brancher le tag joueur dans l'interface.
-4. [M] SEO, AI SEO, mentions « site de fan », image Open Graph (canvas-design).
-5. [M] QA Playwright 375/768/1280, audit Web Design Guidelines.
-6. [L] Jeu de captures annotées (`eval/`), mesure, calibration réelle, ajustement des seuils.
+1. [M] Essayer l'analyse réelle avec une vraie capture (`ANTHROPIC_API_KEY` dans `.env.local`).
+2. [L] Jeu de captures annotées (`eval/`), script `npm run eval`, calibration réelle, ajustement
+   des seuils (tant que c'est vide, le site affiche « scores non calibrés »).
+3. [M] SEO technique et AI SEO (seo-marketing) : URL canonique, `robots.txt`, `sitemap.xml`,
+   `llms.txt`, image Open Graph originale (canvas-design), relecture des textes.
+4. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
 
-7. [L] `research.json` (troupes, sorts, familiers) : les durées de labo de la source semblent
+5. [L] `research.json` (troupes, sorts, familiers) : les durées de labo de la source semblent
    décalées d'un niveau, à analyser avant conversion (voir RAPPORT_DONNEES.md).
-8. [M] Apprenti ouvrier : effet à confirmer avant de l'intégrer au calcul.
+6. [M] Apprenti ouvrier : effet à confirmer avant de l'intégrer au calcul.
 
 ## 🐞 Bugs connus
-- Aucun bug connu dans le code.
+- Aucun bug connu dans le code. Corrigé pendant la QA : le mur était classé « défense » dans
+  les données (il aurait été exigé un par un parmi les absents) ; voir `outils/qa/RAPPORT_QA.md`.
 - Données à confirmer (non bloquant, signalé dans les hypothèses) : 222 niveaux non recoupés
   (surtout HDV 19), nombre de gardiens à l'HDV 19, Établi de défenses, HDV requis de la Tour
   artificière, rôle exact des ouvriers pour les héros.
@@ -110,6 +137,20 @@ Avancement global : 40 %
 - **Livres de construction** : appliqués aux plus longues améliorations.
 - **Modèle de vision par défaut** : `claude-opus-5-5`, effort `high`, repli automatique en cas
   de refus ; modifiable via `VISION_MODEL`.
+
+- **Interface sur une seule page** (`/`) avec étapes import → analyse → Vérifier / Résultats,
+  plutôt que plusieurs pages : l'état (image, corrections) reste en mémoire sans aller-retour serveur.
+- **Vérification** : choisir un niveau dans la liste vaut confirmation ; l'élément reste affiché
+  (bouton « Suivant ») pour que le joueur voie l'effet. « Laisser inconnu » garde le niveau
+  inconnu : il sort de la file mais reste exclu de l'estimation centrale.
+- **Murs** : exclus du plan et de la file de vérification (sans durée, ils ne changent pas le
+  temps) ; leur nombre est indiqué sous le plan.
+- **Scores affichés** : toujours ceux de l'IA (même après correction, avec la mention « Corrigé
+  par toi »), jamais un 100 % fabriqué.
+- **Laboratoire et familiers** : cases désactivées avec « données à venir » tant que
+  `research.json` est vide.
+- **Captures QA en JPEG** (qualité 80) pour limiter le poids du dépôt (4,4 Mo par passage).
+- **Textes d'interface et FAQ** rédigés directement (pas encore relus par seo-marketing).
 
 ## 🔁 Placeholders à remplacer
 - `IMAGE_TO_CODE_REPO` : l'URL du dépôt Image-to-Code n'était pas renseignée dans `PROMPT.md`

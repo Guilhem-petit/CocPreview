@@ -72,3 +72,9 @@ describe("analyse de démonstration", () => {
     expect(out.level).toBeNull();
   });
 });
+
+describe("catégories", () => {
+  it("le mur est dans la catégorie « mur » (exclu de la vérification et des exemplaires attendus)", () => {
+    expect(GAME_DATA.buildings.find((b) => b.id === "wall")?.category).toBe("mur");
+  });
+});

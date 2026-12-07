@@ -56,4 +56,42 @@ python3 scripts/generer-schemas.py
 
 ## Lancer le site
 
-Le site (Next.js) arrive en phase 1 : les commandes seront documentées ici.
+Il faut Node.js 20 ou plus récent.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Puis ouvre <http://localhost:3000>. Sans clé d'API, seul le village de démonstration est
+disponible. Pour l'analyse réelle et la lecture par tag, crée `.env.local` à partir de
+`.env.example` :
+
+```bash
+cp .env.example .env.local
+```
+
+- `ANTHROPIC_API_KEY` : analyse des captures (côté serveur uniquement) ;
+- `COC_API_TOKEN` : lecture de l'HDV et des héros par tag joueur (jeton lié à l'IP du serveur,
+  sur developer.clashofclans.com).
+
+## Vérifier le projet
+
+```bash
+npm run typecheck && npm run lint && npm test && npm run data:check
+```
+
+QA du parcours complet (Playwright, captures dans `outils/qa/captures/`) :
+
+```bash
+npm run build && node outils/qa/parcours.mjs
+```
+
+## Modifier les données du jeu
+
+Les données vivent dans `data/game/` (sources et dates dans `meta.json` et
+`RAPPORT_DONNEES.md`). Pour les régénérer depuis la source : `python3 scripts/build-game-data.py`,
+puis contrôle avec `npm run data:check`.

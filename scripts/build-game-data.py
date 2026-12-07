@@ -75,7 +75,7 @@ ID_MAP = {
     1000102: ("super_wizard_tower", "defense", "builder"),
     1000107: ("spiky_tower", "defense", "builder"),
     1000108: ("firecracker_tower", "defense", "builder"),
-    1000010: ("wall", "defense", "none"),
+    1000010: ("wall", "mur", "none"),
     # gardiens (unités défensives améliorées par un ouvrier)
     107000000: ("longshot", "defense", "builder"),
     107000001: ("smasher", "defense", "builder"),

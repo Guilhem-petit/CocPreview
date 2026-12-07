@@ -1,0 +1,169 @@
+"use client";
+/**
+ * Résultats : temps estimé, date, progression, plus longues améliorations, comparaisons
+ * (Pass Or, nombre d'ouvriers), hypothèses et limites. Recalcul immédiat à chaque réglage.
+ * Une estimation partielle est toujours annoncée comme telle, avec ses raisons.
+ */
+import { useDeferredValue, useMemo } from "react";
+import { GAME_DATA } from "@/lib/game-data";
+import { findBuilding } from "@/lib/game-data/rules";
+import type { EngineSettings } from "@/lib/engine/types";
+import { CATEGORY_LABEL, formatDuration, formatEta, formatPercent } from "@/lib/format";
+import type { Session } from "@/lib/session";
+import { computeResults, toVerificationItems } from "@/lib/village";
+import { reliabilityOf } from "@/lib/verification/thresholds";
+import { Reglages } from "./Reglages";
+
+const nom = (id: string) => findBuilding(GAME_DATA, id)?.nameFr ?? id;
+
+export function Resultats({ session, onSettings, onVerifier }: {
+  session: Session;
+  onSettings: (s: EngineSettings) => void;
+  onVerifier: () => void;
+}) {
+  const differe = useDeferredValue(session);
+  const r = useMemo(() => computeResults(GAME_DATA, differe), [differe]);
+  const enCours = differe !== session;
+
+  const nonVerifiesPrioritaires = useMemo(() => toVerificationItems(session).filter((i) =>
+    !i.confirmed && i.buildingId !== null && findBuilding(GAME_DATA, i.buildingId)?.category !== "mur"
+    && (reliabilityOf(i.levelConfidence) === "rouge" || reliabilityOf(i.levelConfidence) === "gris"
+      || (i.recognitionConfidence ?? 0) < 0.65)).length, [session]);
+
+  if (!r) return null;
+  const { main } = r;
+  const demo = session.analysis.isDemo;
+  const maxB = Math.max(...r.byBuilders.map((b) => b.result.totalSeconds), 1);
+  const gainPass = r.withoutPass.totalSeconds - r.withPass.totalSeconds;
+
+  return (
+    <div className="resultats" aria-busy={enCours}>
+      <div className="res-grid">
+        <div className="stack res-main">
+          <section className="card res-hero" aria-labelledby="res-titre">
+            <p className="eyebrow">Temps estimé pour maxer l&apos;HDV {session.townHall}</p>
+            <h2 id="res-titre" className="res-time tabular">
+              {main.totalSeconds === 0 && !main.partial ? "Déjà maxé" : formatDuration(main.totalSeconds)}
+            </h2>
+            {main.totalSeconds > 0 && (
+              <p className="res-date">Fin estimée : <strong>{formatEta(main.totalSeconds)}</strong></p>
+            )}
+            <div className="row res-chips">
+              {main.partial
+                ? <span className="chip rel-orange"><span className="chip-dot" aria-hidden="true" />Estimation partielle</span>
+                : <span className="chip rel-vert"><span className="chip-dot" aria-hidden="true" />Estimation complète</span>}
+              {demo && <span className="chip rel-gris"><span className="chip-dot" aria-hidden="true" />Démonstration</span>}
+              {!session.analysis.calibrated && !demo && <span className="chip">Scores IA non calibrés</span>}
+              <span className="chip">{main.remainingUpgrades} améliorations restantes</span>
+            </div>
+            {main.upperBoundSeconds !== undefined && main.upperBoundSeconds > main.totalSeconds && (
+              <p className="small">
+                Fourchette haute : <strong className="tabular">{formatDuration(main.upperBoundSeconds)}</strong> si les
+                niveaux inconnus étaient au niveau 1 et les absents à construire.
+              </p>
+            )}
+            <div className="progress-global">
+              <div className="score-head"><span>Progression vers le max</span><span className="tabular">{formatPercent(main.progress)}</span></div>
+              <div className="bar gold" role="img" aria-label={`Progression globale : ${formatPercent(main.progress)}`}>
+                <span style={{ width: `${Math.round(main.progress * 100)}%` }} />
+              </div>
+              <p className="small muted">Pondérée par le temps d&apos;amélioration, sur les niveaux connus.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <aside className="res-side" aria-label="Réglages du calcul">
+          <Reglages settings={session.settings} onChange={onSettings} />
+        </aside>
+
+        <div className="stack res-detail">
+          {(main.partial || nonVerifiesPrioritaires > 0) && (
+            <section className="alert alert-warn" aria-labelledby="res-partiel">
+              <h2 id="res-partiel" className="h4">Ce que cette estimation ne couvre pas</h2>
+              <ul>
+                {nonVerifiesPrioritaires > 0 && <li>{nonVerifiesPrioritaires} élément(s) prioritaire(s) non vérifié(s) : le résultat peut encore bouger.</li>}
+                {main.partialReasons.map((x) => <li key={x}>{x}</li>)}
+              </ul>
+              <button type="button" className="btn btn-sm" onClick={onVerifier}>Compléter la vérification</button>
+            </section>
+          )}
+
+          <section className="card stack" aria-labelledby="res-cat">
+            <h2 id="res-cat" className="h3">Progression par catégorie</h2>
+            <ul className="cat-list">
+              {main.byCategory.filter((c) => c.totalSeconds > 0 || c.remainingUpgrades > 0).map((c) => {
+                const ratio = c.totalSeconds > 0 ? c.doneSeconds / c.totalSeconds : 1;
+                return (
+                  <li key={c.category}>
+                    <div className="score-head">
+                      <span>{CATEGORY_LABEL[c.category] ?? c.category}</span>
+                      <span className="tabular">{formatPercent(ratio)} · {c.remainingUpgrades} restantes</span>
+                    </div>
+                    <div className="bar gold" aria-hidden="true"><span style={{ width: `${Math.round(ratio * 100)}%` }} /></div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section className="card stack" aria-labelledby="res-comp">
+            <h2 id="res-comp" className="h3">Et si…</h2>
+            <div className="compare">
+              <div className={`compare-cell${session.settings.goldPass ? "" : " is-current"}`}>
+                <p className="small muted">Sans Pass Or</p>
+                <p className="compare-val tabular">{formatDuration(r.withoutPass.totalSeconds)}</p>
+              </div>
+              <div className={`compare-cell${session.settings.goldPass ? " is-current" : ""}`}>
+                <p className="small muted">Avec Pass Or</p>
+                <p className="compare-val tabular">{formatDuration(r.withPass.totalSeconds)}</p>
+                {gainPass > 0 && <p className="small gain">−{formatDuration(gainPass)}</p>}
+              </div>
+            </div>
+            <h3 className="h4">Selon le nombre d&apos;ouvriers</h3>
+            <table className="builders-table">
+              <caption className="visually-hidden">Temps estimé selon le nombre d&apos;ouvriers</caption>
+              <thead><tr><th scope="col">Ouvriers</th><th scope="col">Temps estimé</th></tr></thead>
+              <tbody>
+                {r.byBuilders.map(({ builders, result }) => (
+                  <tr key={builders} className={builders === session.settings.builders ? "is-current" : ""}>
+                    <th scope="row">{builders}{builders === session.settings.builders ? <span className="visually-hidden"> (ton réglage)</span> : null}</th>
+                    <td>
+                      <div className="hbar"><span style={{ width: `${(result.totalSeconds / maxB) * 100}%` }} /></div>
+                      <span className="tabular">{formatDuration(result.totalSeconds)}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          {main.longestUpgrades.length > 0 && (
+            <section className="card stack" aria-labelledby="res-long">
+              <h2 id="res-long" className="h3">Les améliorations les plus longues</h2>
+              <ol className="long-list">
+                {main.longestUpgrades.map((j) => (
+                  <li key={`${j.instanceUid}-${j.toLevel}`}>
+                    <span>{nom(j.buildingId)} <span className="muted small">niv. {j.fromLevel} → {j.toLevel}</span></span>
+                    <span className="tabular">{formatDuration(j.seconds)}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="small muted">Durées après Pass Or et livres, selon tes réglages.</p>
+            </section>
+          )}
+
+          <details className="card">
+            <summary><h2 className="h4 inline">Hypothèses et limites</h2></summary>
+            <ul className="small">
+              {main.assumptions.map((a) => <li key={a}>{a}</li>)}
+              <li>Le calcul s&apos;arrête au maximum de l&apos;HDV actuel : le passage à l&apos;HDV suivant n&apos;est pas compté.</li>
+              <li>{session.analysis.calibrationNote}</li>
+              <li>Analyse : {session.analysis.provider}. Données du jeu : {GAME_DATA.meta.dataVersion}.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  );
+}
