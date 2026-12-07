@@ -355,3 +355,9 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 /* Temps par file */
 .res-files { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .res-files li.is-limite strong { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Don d'une capture vérifiée (entraînement du détecteur du site) */
+.contribution { margin-top: 32px; }
+.check-haut { align-items: flex-start; font-weight: 400; }
+.check-haut input { margin-top: 2px; flex-shrink: 0; }
+.code-suppression { font-family: ui-monospace, monospace; word-break: break-all; background: rgba(0, 0, 0, 0.08); padding: 1px 6px; border-radius: 4px; }

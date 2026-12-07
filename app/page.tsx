@@ -4,6 +4,7 @@
  */
 import { Analyseur } from "@/components/Analyseur";
 import { hasRealProvider } from "@/lib/vision";
+import { collecteActive } from "@/lib/vision/contribution-stockage";
 import { GAME_DATA } from "@/lib/game-data";
 
 export const dynamic = "force-dynamic";
@@ -62,7 +63,7 @@ export default function Accueil() {
   };
 
   return (
-    <Analyseur hasAi={hasRealProvider()} hasTagApi={Boolean(process.env.COC_API_TOKEN)}>
+    <Analyseur hasAi={hasRealProvider()} hasTagApi={Boolean(process.env.COC_API_TOKEN)} hasCollecte={collecteActive()}>
       <section className="container section" aria-labelledby="comment">
         <h2 id="comment">Comment ça marche</h2>
         <ol className="steps">

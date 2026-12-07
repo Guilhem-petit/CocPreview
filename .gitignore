@@ -30,3 +30,11 @@ __pycache__/
 
 # Base de données locale des comptes
 .data/
+
+# Détecteur propre au site : modèles entraînés et jeux d'entraînement exportés
+modeles/*
+!modeles/README.md
+entrainement/donnees/
+entrainement/runs/
+eval/captures/*
+!eval/captures/.gitkeep

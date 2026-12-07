@@ -150,6 +150,21 @@ de vérifier que ce qui est incertain.
 - Limites affichées : amélioration en cours invisible dans l'API, niveau du laboratoire non
   attendu, assistant du labo, potions et livres de recherche non comptés.
 
+### F10 — Détecteur de villages propre au site (décision du 2026-12-07)
+- En plus de Claude, le site a **son propre détecteur** : un réseau repère chaque bâtiment et
+  son type, un second lit son niveau sur le bâtiment découpé. Les deux scores restent distincts.
+  Il tourne sur le serveur (ONNX), sans appel externe.
+- Son résultat alimente la **même vérification guidée** : niveaux préremplis, fiabilité de
+  chaque bâtiment, correction en un geste. Un niveau que le détecteur n'a pas appris, ou qu'il
+  lit mal, reste « à renseigner » : jamais deviné.
+- Mode **hybride** : le détecteur seul quand il est sûr de lui ; dès qu'un bâtiment est douteux,
+  Claude relit la capture et complète (niveaux douteux, bâtiments manqués).
+- **Don de captures vérifiées** : après la vérification, le joueur peut, en cochant une case
+  d'accord puis en cliquant, donner sa capture et ses corrections pour entraîner le détecteur.
+  Il reçoit un code et peut retirer sa contribution à tout moment. Rien n'est envoyé sans ce geste.
+- Le détecteur n'est activé qu'avec un modèle entraîné et ses scores restent affichés « non
+  calibrés » tant que `npm run eval` ne les a pas mesurés (≥ 30 exemples par tranche).
+
 ### Direction artistique (décision du 2026-12-07)
 - Le site adopte une DA **dans l'esprit de la boutique Clash of Clans** (parchemin, bois, panneaux
   violets, boutons dorés en relief, titres épais cernés), avec des éléments originaux uniquement :
@@ -162,10 +177,12 @@ de vérifier que ce qui est incertain.
 
 - Next.js (App Router) + TypeScript ; CSS natif ; dépendances minimales et justifiées.
 - `lib/engine/` pur et testé ; `/api/calcul` réutilise le même moteur côté serveur.
-- `lib/vision/` : interface `VisionProvider` ; fournisseurs `claude` (vision Anthropic) et `demo`.
-  Choix par variable d'environnement `VISION_PROVIDER`.
+- `lib/vision/` : interface `VisionProvider` ; fournisseurs `claude` (vision Anthropic),
+  `detecteur` (modèle propre au site, ONNX), `hybride` (détecteur + Claude) et `demo`.
+  Choix par variable d'environnement `VISION_PROVIDER`, avec repli sur ce qui est disponible.
 - Clés côté serveur uniquement (`ANTHROPIC_API_KEY`, `COC_API_TOKEN`).
-- Images : traitées en mémoire, jamais stockées côté serveur sans consentement.
+- Images : traitées en mémoire, jamais stockées côté serveur sans consentement ; avec l'accord
+  explicite du joueur (don de capture vérifiée), stockées hors dépôt et supprimables par son code.
 - Accessibilité WCAG AA ; mobile-first ; `prefers-reduced-motion` respecté.
 
 ## 6. Charte graphique

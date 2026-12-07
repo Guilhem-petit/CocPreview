@@ -1,0 +1,30 @@
+OK  375px : analyse par le détecteur (pas la démo)
+OK  375px : HDV 15 lu par le détecteur
+OK  375px : carte « Apprends au site à lire les villages » affichée
+OK  375px : envoi impossible tant que rien n'est vérifié
+OK  375px : capture complète après vérification
+OK  375px : bouton désactivé sans accord
+OK  375px : rien n'est envoyé sans accord
+OK  375px : pas de défilement horizontal
+OK  375px : envoi confirmé au joueur
+OK  375px : capture et annotations enregistrées sur le serveur
+OK  375px : code de suppression affiché
+OK  375px : envoi retrouvé après rechargement
+OK  375px : retrait confirmé
+OK  375px : fichiers supprimés du serveur
+OK  375px : aucune erreur dans la console
+OK  1280px : analyse par le détecteur (pas la démo)
+OK  1280px : HDV 15 lu par le détecteur
+OK  1280px : carte « Apprends au site à lire les villages » affichée
+OK  1280px : envoi impossible tant que rien n'est vérifié
+OK  1280px : capture complète après vérification
+OK  1280px : bouton désactivé sans accord
+OK  1280px : rien n'est envoyé sans accord
+OK  1280px : pas de défilement horizontal
+OK  1280px : envoi confirmé au joueur
+OK  1280px : capture et annotations enregistrées sur le serveur
+OK  1280px : code de suppression affiché
+OK  1280px : envoi retrouvé après rechargement
+OK  1280px : retrait confirmé
+OK  1280px : fichiers supprimés du serveur
+OK  1280px : aucune erreur dans la console

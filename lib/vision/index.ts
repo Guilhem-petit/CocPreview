@@ -1,28 +1,33 @@
 /**
  * Choix du fournisseur de vision (côté serveur uniquement).
- * VISION_PROVIDER = "claude" (défaut si une clé est présente) ou "demo".
+ *
+ * VISION_PROVIDER :
+ *   "claude"    Claude vision (clé ANTHROPIC_API_KEY) — défaut quand une clé est présente ;
+ *   "detecteur" le détecteur propre au site (paquet de modèles dans MODELE_DETECTION_DIR) ;
+ *   "hybride"   le détecteur d'abord, Claude en renfort sur ses doutes ;
+ *   "demo"      données fictives.
+ * Si le fournisseur demandé n'est pas utilisable, on se rabat sur ce qui l'est, puis sur la démo.
  */
 import "server-only";
 import type { GameData } from "../game-data/types";
-import { maxLevelAt } from "../game-data/rules";
+import { choisirFournisseur } from "./choix";
 import { ClaudeVisionProvider } from "./providers/claude";
 import { DemoVisionProvider } from "./providers/demo";
-import type { CatalogEntry, VisionProvider } from "./types";
+import { DetecteurVisionProvider } from "./providers/detecteur";
+import { HybrideVisionProvider } from "./providers/hybride";
+import type { VisionProvider } from "./types";
+
+export { catalogFor } from "./catalogue";
+export { choisirFournisseur, type ChoixFournisseur } from "./choix";
 
 export function hasRealProvider(): boolean {
-  return (process.env.VISION_PROVIDER ?? "claude") === "claude" && Boolean(process.env.ANTHROPIC_API_KEY);
+  return choisirFournisseur() !== "demo";
 }
 
 export function getProvider(data: GameData, demo: boolean): VisionProvider {
-  if (demo || !hasRealProvider()) return new DemoVisionProvider(data);
-  return new ClaudeVisionProvider();
-}
-
-/** Catalogue transmis au modèle : bâtiments, avec le niveau max de l'HDV indiqué (sinon du jeu). */
-export function catalogFor(data: GameData, th?: number): CatalogEntry[] {
-  const t = th ?? data.meta.maxTownHall;
-  return data.buildings
-    .filter((b) => b.category !== "mur")
-    .map((b) => ({ id: b.id, nameFr: b.nameFr, nameEn: b.nameEn, maxLevel: maxLevelAt(b, t) }))
-    .filter((c) => c.maxLevel > 0);
+  const choix = demo ? "demo" : choisirFournisseur();
+  if (choix === "detecteur") return new DetecteurVisionProvider();
+  if (choix === "hybride") return new HybrideVisionProvider();
+  if (choix === "claude") return new ClaudeVisionProvider();
+  return new DemoVisionProvider(data);
 }

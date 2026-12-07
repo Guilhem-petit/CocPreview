@@ -1,6 +1,6 @@
 # Rapport QA — Clash Progress
 
-**Date : 2026-12-07** · Commit : « style: vallée dessinée, prairie et nouvel en-tête »
+**Date : 2026-12-07** · Commit : « feat: détecteur de villages propre au site et don de captures vérifiées »
 Outil : `outils/qa/parcours.mjs` (Playwright + Chromium), sur le build de production (`next start`),
 sans clé d'API d'analyse (parcours en démonstration), avec un faux serveur de l'API officielle Clash of Clans pour l'import par tag. Captures : `outils/qa/captures/` (JPEG, densité 2).
 
@@ -75,7 +75,35 @@ node outils/qa/parcours.mjs
 | Après suppression du compte, la connexion est refusée | OK |
 | Écriture depuis un autre site refusée (403) | OK |
 
+## Détecteur propre au site et don de captures (375 et 1280 px)
+
+`QA_MODELE_DIR=<paquet> node outils/qa/detecteur.mjs` : build de production en
+`VISION_PROVIDER=detecteur`, avec un paquet de modèles **factice** (deux réseaux ONNX à sorties
+constantes : HDV, canon en double, mortier). On vérifie le câblage, pas la précision.
+**30 / 30 vérifications réussies.**
+
+| Vérification | 375 | 1280 |
+|---|---|---|
+| Analyse faite par le détecteur (pas la démonstration) | OK | OK |
+| HDV 15 lu sur sa propre détection | OK | OK |
+| Carte « Apprends au site à lire les villages » affichée | OK | OK |
+| Envoi impossible tant qu'aucun bâtiment n'est vérifié | OK | OK |
+| Après vérification : « capture complète » | OK | OK |
+| Bouton désactivé et rien n'est envoyé sans la case d'accord | OK | OK |
+| Pas de défilement horizontal | OK | OK |
+| Envoi confirmé, capture + annotations écrites sur le serveur | OK | OK |
+| Code de suppression affiché ; envoi retrouvé après rechargement | OK | OK |
+| « Retirer ma contribution » supprime les fichiers du serveur | OK | OK |
+| Aucune erreur dans la console | OK | OK |
+
+Hors navigateur (curl sur le build) : accord manquant → 400, autre origine → 403, image qui ne
+correspond pas à l'analyse → 400, faux fichier image → 415, mauvais code de suppression → 404.
+Export (`scripts/exporter-dataset.ts`) et mesure (`npm run eval`) essayés sur une capture de test :
+appariement des cadres, type et niveau mesurés séparément, niveau illisible laissé au joueur.
+
 ## Défauts trouvés pendant la QA (corrigés)
+- Détecteur : la lecture dynamique des dossiers du modèle et des contributions faisait embarquer
+  tout le projet dans le build serveur (avertissement Turbopack) → chemins exclus du traçage.
 - DA v3 : le champ du tag dans le panneau violet était une carte sombre avec un libellé violet
   illisible → les cartes posées dans un panneau violet deviennent des tuiles claires.
 - DA v3 : le paysage, dimensionné sur toute la hauteur de l'accueil, était trop zoomé (îles

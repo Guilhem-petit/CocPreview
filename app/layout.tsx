@@ -66,8 +66,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
             <p>
               Tous les temps affichés sont des estimations calculées à partir de données de jeu versionnées ;
-              ils peuvent changer à chaque mise à jour du jeu. Ta capture est transmise au service d&apos;analyse
-              d&apos;image (Anthropic) le temps de l&apos;analyse ; Clash Progress ne la conserve pas. Ta sauvegarde
+              ils peuvent changer à chaque mise à jour du jeu. Ta capture est analysée par le détecteur du site ou
+              transmise au service d&apos;analyse d&apos;image (Anthropic) le temps de l&apos;analyse ; Clash Progress
+              ne la conserve pas, sauf si tu choisis de la donner, vérifiée, pour entraîner son détecteur (retrait
+              possible à tout moment avec ton code de suppression). Ta sauvegarde
               reste dans ton navigateur, ou sur ton compte si tu en crées un (e-mail, mot de passe chiffré et
               village uniquement ; suppression possible à tout moment).
             </p>

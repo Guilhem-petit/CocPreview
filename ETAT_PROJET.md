@@ -1,15 +1,38 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : style: vallée dessinée, prairie et nouvel en-tête** — l'accueil s'ouvre sur
-un paysage original (îles flottantes, cascade, collines), le reste du site passe sur une prairie,
-en-tête parchemin à lattes irrégulières et nouveau logo ; 57 tests, QA 141/141.
+**Dernier commit : feat: détecteur de villages propre au site et don de captures vérifiées** —
+le site sait analyser une capture avec son propre détecteur (deux réseaux ONNX : bâtiments + type,
+puis niveau), seul ou en renfort de Claude (mode hybride) ; les joueurs peuvent donner leur
+capture vérifiée pour l'entraîner ; export, entraînement (Colab) et mesure/calibration prêts.
+81 tests, QA 141/141 + 30/30 sur le détecteur (paquet de modèles factice).
 
-Avancement global : 84 %
-`[█████████████████░░░]` 84 % (saisie gratuite et comptes complets, IA à essayer avec une clé ;
-calibration, SEO et mot de passe oublié à faire)
+Avancement global : 86 %
+`[█████████████████░░░]` 86 % (chaîne du détecteur complète mais pas encore de modèle entraîné :
+il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de passe oublié à faire)
 
 ## ✅ Fonctionnalités terminées
+- **Détecteur de villages propre au site** (`lib/vision/detecteur/`, fournisseurs `detecteur` et
+  `hybride`) — deux réseaux ONNX : un détecteur YOLO repère chaque bâtiment et son **type**
+  (confiance de reconnaissance), un classifieur lit le **niveau** sur le bâtiment découpé
+  (confiance du niveau), limité aux niveaux possibles de ce type à cet HDV. Niveau jamais deviné :
+  type jamais appris ou lecteur qui « voit » un autre bâtiment → niveau à renseigner. L'HDV vient
+  de sa propre détection. Le résultat passe par le même post-traitement que Claude, donc par la
+  même vérification guidée (préremplissage, fiabilité, correction). Mode **hybride** : le
+  détecteur seul quand il est sûr, Claude relit la capture dès qu'un bâtiment est douteux et la
+  fusion garde le meilleur des deux. `VISION_PROVIDER=claude|detecteur|hybride|demo`, avec repli
+  automatique ; le moteur `onnxruntime-node` est facultatif (installé seulement avec un modèle).
+- **Don de captures vérifiées** (`components/Contribution.tsx`, `/api/contribution`) — après la
+  vérification, case d'accord explicite + bouton : la capture et les bâtiments confirmés (type,
+  niveau, cadre) sont enregistrés dans `DATASET_DIR` ; code de suppression (gardé dans le
+  navigateur) et bouton « Retirer ma contribution ». Contrôles : origine, 10 envois par heure,
+  vrai format d'image, dimensions cohérentes avec l'analyse. Désactivable (`COLLECTE_CONTRIBUTIONS=0`).
+- **Chaîne d'entraînement** — `scripts/exporter-dataset.ts` (jeu YOLO pour les captures
+  complètes + découpes par type et niveau, mêmes découpes qu'à l'analyse),
+  `entrainement/entrainer.py` (Colab, GPU ; refuse d'écrire une mesure sans images de
+  validation), `scripts/verifier-detecteur.ts` (essayer un modèle sur une capture),
+  `npm run eval` (`eval/evaluer.ts` : bâtiments retrouvés, type et niveau corrects, ECE, écrit
+  `data/calibration.json` et `eval/RAPPORT_EVAL.md`). Guide : `entrainement/README.md`.
 - **Équipe d'agents** (7) — `.claude/agents/` : chef-de-projet, expert-coc (remplace coach-expert),
   ingenieur-ia (nouveau), designer-ui, dev-frontend, seo-marketing, qa-testeur ; grille S/M/L
   dans `AGENTS.md` et `chef-de-projet.md`.
@@ -109,8 +132,11 @@ calibration, SEO et mot de passe oublié à faire)
 
 ## ⏳ Reste à faire (par priorité)
 1. [M] Essayer l'analyse réelle avec une vraie capture (`ANTHROPIC_API_KEY` dans `.env.local`).
-2. [L] Jeu de captures annotées (`eval/`), script `npm run eval`, calibration réelle, ajustement
-   des seuils (tant que c'est vide, le site affiche « scores non calibrés »).
+2. [L] Entraîner le premier détecteur : récolter des captures vérifiées (analyse Claude +
+   vérification + don), exporter, entraîner sur Colab, installer le paquet en mode `hybride`,
+   puis mesurer et calibrer avec `npm run eval` sur des captures jamais vues (`eval/captures/`).
+   Il faut quelques centaines de captures complètes pour les cadres, et beaucoup plus pour lire
+   tous les niveaux. Option à étudier : dessiner un cadre pour un bâtiment manqué.
 3. [M] SEO technique et AI SEO (seo-marketing) : URL canonique, `robots.txt`, `sitemap.xml`,
    `llms.txt`, image Open Graph originale (canvas-design), relecture des textes.
 4. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
@@ -133,6 +159,16 @@ calibration, SEO et mot de passe oublié à faire)
   artificière, rôle exact des ouvriers pour les héros.
 
 ## 📝 Choix faits sans te demander
+- **Détecteur en deux réseaux** (cadres + type, puis niveau sur la découpe) plutôt qu'un seul
+  réseau à « type × niveau » classes : les deux scores restent distincts et le lecteur de niveaux
+  profite de toutes les captures, même incomplètes.
+- **ONNX + `onnxruntime-node`** (CPU, sur le serveur) : la capture ne quitte pas le serveur en
+  mode `detecteur` ; dépendance facultative (≈ 300 Mo) installée seulement avec un modèle.
+  `sharp` devient une dépendance directe (préparation des images).
+- **Seule une capture « complète »** (tout vérifié ou écarté, aucun bâtiment ajouté à la main)
+  entraîne le détecteur de cadres : un bâtiment non encadré serait appris comme du décor.
+- **Collecte active par défaut** mais toujours sur action du joueur (case + bouton) ; les
+  captures sont stockées hors git (`.data/dataset/`), les modèles aussi (`modeles/`).
 - **Import par tag** : les bâtiments ne sont pas dans l'API officielle, ils restent à saisir (ou à
   lire sur la capture). Une unité absente du profil alors que d'autres du même groupe y sont est
   comptée « pas encore débloquée » ; si tout un groupe manque (ex. brigades), rien n'est deviné.

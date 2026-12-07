@@ -22,6 +22,7 @@ import { aRenseigner, newManualSession, synchroniser } from "@/lib/saisie";
 import { appliquerProfil, type ProfilJoueur } from "@/lib/profil";
 import { ImportTag } from "./ImportTag";
 import { useCompte } from "./CompteProvider";
+import { Contribution } from "./Contribution";
 
 type Phase = "import" | "analyse" | "travail";
 type Onglet = "verifier" | "resultats";
@@ -30,7 +31,9 @@ type Voie = "ia" | "manuel";
 
 const MAX_TH = GAME_DATA.meta.maxTownHall;
 
-export function Analyseur({ children, hasAi, hasTagApi = false }: { children: ReactNode; hasAi: boolean; hasTagApi?: boolean }) {
+export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = false }: {
+  children: ReactNode; hasAi: boolean; hasTagApi?: boolean; hasCollecte?: boolean;
+}) {
   const [phase, setPhase] = useState<Phase>("import");
   const [onglet, setOnglet] = useState<Onglet>("verifier");
   const [session, setSession] = useState<Session | null>(null);
@@ -403,6 +406,7 @@ export function Analyseur({ children, hasAi, hasTagApi = false }: { children: Re
                     onVerifier={() => setOnglet("verifier")} />
                 )}
               </div>
+              {!manuel && hasCollecte && <Contribution session={session} />}
             </>
           )}
         </section>
