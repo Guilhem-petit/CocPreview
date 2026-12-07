@@ -98,6 +98,22 @@ de vérifier que ce qui est incertain.
   les informations invisibles ; recalcul instantané (côté client) ; sauvegarde locale
   (`localStorage`) et export JSON.
 
+### F7 — Version gratuite : saisie à la main (décision du 2026-12-07)
+- Deux voies proposées dès l'accueil : **Capture + IA** (rapide, l'analyse a un coût) et
+  **À la main** (gratuite, sans IA). Sans IA configurée, la voie gratuite est proposée d'abord.
+- Le joueur touche son HDV : le site affiche aussitôt **les bâtiments de cet HDV**, avec le bon
+  nombre d'exemplaires et le niveau maximum de chacun, groupés par catégorie (murs exclus :
+  sans durée).
+- Un sélecteur de niveau par exemplaire (« ? » par défaut, « Non construit », 1 à max), un
+  réglage « même niveau pour tous » par bâtiment, et « Mettre les cases vides au max ».
+- Fusions (Tour multi-archères, Canon à ricochet…) : le joueur indique combien sont déjà
+  construites ; les bâtiments sources absorbés disparaissent de la liste et les fusions
+  restantes sont comptées.
+- Changer d'HDV met la liste à jour en gardant les niveaux déjà saisis.
+- Une case laissée sur « ? » n'est jamais devinée : l'estimation est signalée comme partielle.
+- Mêmes résultats, réglages, sauvegarde et export que la voie IA.
+- Plus tard (non décidé) : une éventuelle offre payante pour la voie IA afin d'en couvrir le coût.
+
 ## 5. Contraintes techniques
 
 - Next.js (App Router) + TypeScript ; CSS natif ; dépendances minimales et justifiées.

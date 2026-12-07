@@ -16,9 +16,13 @@ import { Uploader, type PreparedImage } from "./Uploader";
 import { Verification } from "./Verification";
 import { Resultats } from "./Resultats";
 import { TownHallConfirm } from "./TownHallConfirm";
+import { SaisieManuelle } from "./SaisieManuelle";
+import { newManualSession } from "@/lib/saisie";
 
 type Phase = "import" | "analyse" | "travail";
 type Onglet = "verifier" | "resultats";
+/** Deux voies : capture analysée par l'IA (rapide) ou saisie à la main (gratuite). */
+type Voie = "ia" | "manuel";
 
 interface JoueurApi {
   name: string | null;
@@ -48,6 +52,7 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
   const [session, setSession] = useState<Session | null>(null);
   const [image, setImage] = useState<PreparedImage | null>(null);
   const [thHint, setThHint] = useState<string>("");
+  const [voie, setVoie] = useState<Voie>(hasAi ? "ia" : "manuel");
   const [tag, setTag] = useState("");
   const [joueur, setJoueur] = useState<JoueurApi | null>(null);
   const [tagMsg, setTagMsg] = useState<string | null>(null);
@@ -128,6 +133,13 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
     }
   };
 
+  const commencerSaisie = (th: number) => {
+    setSession(newManualSession(GAME_DATA, th));
+    setOnglet("verifier");
+    setPhase("travail");
+    setAnnonce(`HDV ${th} : la liste de tes bâtiments est prête. Renseigne leurs niveaux.`);
+  };
+
   const recommencer = () => {
     clearWorking();
     setSession(null);
@@ -158,8 +170,10 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
     setAnnonce(ok ? "Village sauvegardé sur cet appareil." : "Sauvegarde impossible : stockage du navigateur indisponible.");
   };
 
+  const manuel = session?.mode === "manuel";
   const restantes = useMemo(() => {
     if (!session) return 0;
+    if (session.mode === "manuel") return session.items.filter((i) => i.level === null).length;
     return session.items.filter((i) => !i.ignored && !i.confirmed && i.buildingId !== "wall"
       && findBuilding(GAME_DATA, i.buildingId ?? "")?.category !== "mur").length;
   }, [session]);
@@ -176,8 +190,8 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
                 <p className="eyebrow">Clash of Clans · Village principal</p>
                 <h1 tabIndex={-1}>Combien de temps pour maxer ton Hôtel de Ville&nbsp;?</h1>
                 <p className="lead">
-                  Importe une capture de ton village. L&apos;IA repère tes bâtiments et estime leurs niveaux,
-                  tu vérifies d&apos;abord ce qui compte le plus, puis le site simule le travail de tes ouvriers.
+                  Deux façons de faire : importe une capture et laisse l&apos;IA lire tes niveaux, ou
+                  saisis-les toi-même, gratuitement. Le site simule ensuite le travail de tes ouvriers.
                 </p>
                 {sauvegarde && (
                   <div className="card resume">
@@ -197,8 +211,41 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
                 )}
               </div>
 
-              <form className="card import-card stack" onSubmit={(e) => { e.preventDefault(); void analyser(false); }}>
-                <h2 className="h3">1. Ta capture</h2>
+              <div className="card import-card stack">
+              <div className="voies" role="tablist" aria-label="Façon de renseigner ton village">
+                <button type="button" role="tab" id="voie-ia" aria-controls="panneau-voie" aria-selected={voie === "ia"}
+                  className="voie" onClick={() => setVoie("ia")}>
+                  <span className="voie-titre">Capture + IA</span>
+                  <span className="voie-sous">Rapide · environ 2 min</span>
+                </button>
+                <button type="button" role="tab" id="voie-manuel" aria-controls="panneau-voie" aria-selected={voie === "manuel"}
+                  className="voie" onClick={() => setVoie("manuel")}>
+                  <span className="voie-titre">À la main</span>
+                  <span className="voie-sous">Gratuit · 5 à 10 min</span>
+                </button>
+              </div>
+
+              {voie === "manuel" ? (
+                <div role="tabpanel" id="panneau-voie" aria-labelledby="voie-manuel" className="stack">
+                  <h2 className="h3">Choisis ton Hôtel de Ville</h2>
+                  <p className="small muted">
+                    Le site affiche aussitôt les bâtiments de cet HDV, avec le bon nombre d&apos;exemplaires
+                    et leur niveau maximum. Tu n&apos;as plus qu&apos;à saisir leurs niveaux.
+                  </p>
+                  <div className="th-grid">
+                    {Array.from({ length: MAX_TH }, (_, i) => MAX_TH - i).map((n) => (
+                      <button key={n} type="button" className="th-btn" onClick={() => commencerSaisie(n)}
+                        aria-label={`Hôtel de Ville ${n}`}>
+                        <span className="th-btn-label" aria-hidden="true">HDV</span>
+                        <span className="th-btn-num">{n}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+              <form role="tabpanel" id="panneau-voie" aria-labelledby="voie-ia" className="stack"
+                onSubmit={(e) => { e.preventDefault(); void analyser(false); }}>
+                <h2 className="h3">Ta capture</h2>
                 <Uploader onReady={setImage} />
                 <details className="options">
                   <summary>Options (facultatif)</summary>
@@ -237,6 +284,8 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
                   Essayer avec un village de démonstration
                 </button>
               </form>
+              )}
+              </div>
             </div>
           </section>
           {children}
@@ -263,14 +312,15 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
               <h1 className="h2" tabIndex={-1}>Ton village{session.townHall ? ` · HDV ${session.townHall}` : ""}</h1>
               <p className="muted small">
                 {session.analysis.isDemo ? "Village de démonstration (données fictives). " : ""}
+                {manuel ? "Saisie manuelle · " : ""}
                 {session.items.filter((i) => !i.ignored).length} éléments
-                {restantes > 0 ? ` · ${restantes} à vérifier` : " · tout est vérifié"}
+                {restantes > 0 ? ` · ${restantes} ${manuel ? "à renseigner" : "à vérifier"}` : manuel ? " · tout est renseigné" : " · tout est vérifié"}
               </p>
             </div>
             <div className="row">
               <button type="button" className="btn btn-sm" onClick={sauvegarder}>Sauvegarder</button>
               <button type="button" className="btn btn-sm" onClick={exporter}>Exporter</button>
-              <button type="button" className="btn btn-sm btn-ghost" onClick={recommencer}>Nouvelle analyse</button>
+              <button type="button" className="btn btn-sm btn-ghost" onClick={recommencer}>{manuel ? "Recommencer" : "Nouvelle analyse"}</button>
             </div>
           </div>
 
@@ -287,7 +337,7 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
               <div className="tabs" role="tablist" aria-label="Étapes">
                 <button type="button" role="tab" id="tab-verifier" aria-controls="panneau-verifier"
                   aria-selected={onglet === "verifier"} className="tab" onClick={() => setOnglet("verifier")}>
-                  Vérifier{restantes > 0 ? <span className="tab-count">{restantes}</span> : null}
+                  {manuel ? "Mes niveaux" : "Vérifier"}{restantes > 0 ? <span className="tab-count">{restantes}</span> : null}
                 </button>
                 <button type="button" role="tab" id="tab-resultats" aria-controls="panneau-resultats"
                   aria-selected={onglet === "resultats"} className="tab" onClick={() => setOnglet("resultats")}>
@@ -295,7 +345,10 @@ export function Analyseur({ children, hasAi }: { children: ReactNode; hasAi: boo
                 </button>
               </div>
               <div role="tabpanel" id="panneau-verifier" aria-labelledby="tab-verifier" hidden={onglet !== "verifier"}>
-                <Verification session={session} onItems={majItems} onDone={() => setOnglet("resultats")} />
+                {manuel
+                  ? <SaisieManuelle session={session} onChange={(patch) => setSession((s) => (s ? { ...s, ...patch } : s))}
+                      onDone={() => setOnglet("resultats")} />
+                  : <Verification session={session} onItems={majItems} onDone={() => setOnglet("resultats")} />}
               </div>
               <div role="tabpanel" id="panneau-resultats" aria-labelledby="tab-resultats" hidden={onglet !== "resultats"}>
                 {onglet === "resultats" && (

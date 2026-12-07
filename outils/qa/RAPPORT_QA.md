@@ -1,6 +1,6 @@
 # Rapport QA — Clash Progress
 
-**Date : 2026-12-07** · Commit : « feat: interface d'analyse, vérification guidée et résultats »
+**Date : 2026-12-07** · Commit : « feat: version gratuite avec saisie manuelle des niveaux »
 Outil : `outils/qa/parcours.mjs` (Playwright + Chromium), sur le build de production (`next start`),
 sans clé d'API (parcours en démonstration). Captures : `outils/qa/captures/` (JPEG, densité 2).
 
@@ -9,7 +9,7 @@ npm run build
 node outils/qa/parcours.mjs
 ```
 
-## Résultat : 69 / 69 vérifications réussies (23 par largeur : 375, 768, 1280 px)
+## Résultat : 96 / 96 vérifications réussies (32 par largeur : 375, 768, 1280 px)
 
 | Vérification | 375 | 768 | 1280 |
 |---|---|---|---|
@@ -32,6 +32,13 @@ node outils/qa/parcours.mjs
 | Sauvegarde proposée à la reprise après « Nouvelle analyse » | OK | OK | OK |
 | Focus clavier sur le titre après changement d'étape | OK | OK | OK |
 | Lien d'évitement atteint au premier Tab | OK | OK | OK |
+| Sans IA, la voie gratuite est proposée d'abord | OK | OK | OK |
+| Saisie gratuite : HDV 12 → liste des bâtiments de l'HDV 12 | OK | OK | OK |
+| Saisie sans défilement horizontal | OK | OK | OK |
+| « Cases vides au max » remplit tout → « Déjà maxé » | OK | OK | OK |
+| Résultat marqué « Niveaux saisis à la main » | OK | OK | OK |
+| Un canon au niveau 1 → temps recalculé | OK | OK | OK |
+| Changer d'HDV (12 → 13) met la liste à jour, nouveaux exemplaires à renseigner | OK | OK | OK |
 | Aucune erreur dans la console | OK | OK | OK |
 
 ## Défauts trouvés pendant la QA (corrigés)

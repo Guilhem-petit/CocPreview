@@ -1,13 +1,13 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: interface d'analyse, vérification guidée et résultats** — accueil avec
-import de capture, vérification guidée (plan cliquable, deux scores, alternatives), réglages,
-résultats avec comparaisons, sauvegarde locale ; QA Playwright 69/69 à 375/768/1280 px.
+**Dernier commit : feat: version gratuite avec saisie manuelle des niveaux** — choix de l'HDV,
+liste automatique des bâtiments de cet HDV (exemplaires, maximums, fusions), saisie des niveaux,
+mêmes résultats que la voie IA ; 35 tests, QA Playwright 96/96.
 
-Avancement global : 70 %
-`[██████████████░░░░░░]` 70 % (parcours complet utilisable en démonstration ; analyse réelle à
-essayer avec une clé, calibration et SEO à faire)
+Avancement global : 75 %
+`[███████████████░░░░░]` 75 % (deux voies utilisables : saisie gratuite complète, IA à essayer
+avec une clé ; calibration et SEO à faire)
 
 ## ✅ Fonctionnalités terminées
 - **Équipe d'agents** (7) — `.claude/agents/` : chef-de-projet, expert-coc (remplace coach-expert),
@@ -63,8 +63,12 @@ essayer avec une clé, calibration et SEO à faire)
 - **Session et sauvegarde** — `lib/session.ts`, `lib/village.ts` : copie de travail qui survit au
   rechargement, sauvegarde sur l'appareil à la demande, reprise, export JSON (sans l'image).
 - **Tag joueur** branché dans l'interface (HDV et héros de l'API officielle, prioritaires sur l'IA).
+- **Version gratuite (saisie à la main)** — `lib/saisie.ts`, `components/SaisieManuelle.tsx` :
+  choix de l'HDV par une grille de boutons, liste immédiate des bâtiments de cet HDV (bon nombre
+  d'exemplaires, niveau max), fusions déjà faites, « même niveau pour tous », « cases vides au
+  max », changement d'HDV sans perte, progression de la saisie. 6 tests (`tests/saisie.test.ts`).
 - **QA** — `outils/qa/parcours.mjs`, rapport `outils/qa/RAPPORT_QA.md`, captures
-  `outils/qa/captures/` : 69/69 vérifications à 375, 768 et 1280 px.
+  `outils/qa/captures/` : 96/96 vérifications à 375, 768 et 1280 px (voies IA en démo et saisie gratuite).
 
 ## 🚧 En cours
 - Rien : prochaine étape au choix ci-dessous.
@@ -124,9 +128,8 @@ essayer avec une clé, calibration et SEO à faire)
 - **DESIGN.md source** : base `spotify` d'awesome-design-md (thème sombre « le contenu
   d'abord », une seule couleur d'accent fonctionnelle), à fusionner avec la charte or / marron /
   vert / gris foncé à l'étape design.
-- **Aucun push** : comme le demande `PROMPT.md`, les commits restent locaux sur la branche
-  `claude/epic-gates-fjvuoh`. Attention : la session tourne dans un conteneur temporaire,
-  il faut pousser avant qu'il soit recyclé.
+- **Push** : fait le 2026-12-07 à ta demande, sur la branche `claude/epic-gates-fjvuoh`
+  (`PROMPT.md` demandait au départ de ne pas pousser).
 - **Fusions** : une fusion restante (ex. Tour multi-archères) est comptée dans l'estimation
   centrale et démarre quand ses bâtiments sources sont au maximum ; on suppose qu'une fusion
   absente de la capture n'est pas encore faite.
@@ -150,6 +153,9 @@ essayer avec une clé, calibration et SEO à faire)
 - **Laboratoire et familiers** : cases désactivées avec « données à venir » tant que
   `research.json` est vide.
 - **Captures QA en JPEG** (qualité 80) pour limiter le poids du dépôt (4,4 Mo par passage).
+- **Voie par défaut** : « Capture + IA » si une clé est configurée, sinon « À la main ».
+- **Saisie manuelle** : sélecteurs natifs (rapides au pouce sur mobile) plutôt que des champs
+  numériques ; « ? » par défaut pour ne jamais présenter un niveau non saisi comme connu.
 - **Textes d'interface et FAQ** rédigés directement (pas encore relus par seo-marketing).
 
 ## 🔁 Placeholders à remplacer

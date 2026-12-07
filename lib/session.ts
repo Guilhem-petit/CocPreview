@@ -23,6 +23,8 @@ export interface ItemState {
 
 export interface Session {
   version: 1;
+  /** "manuel" : niveaux saisis par le joueur (version gratuite, sans IA). Absent = analyse d'image. */
+  mode?: "ia" | "manuel";
   createdAt: string;
   /** Image affichée (data URL redimensionnée) ; absente en démonstration. */
   imageUrl: string | null;

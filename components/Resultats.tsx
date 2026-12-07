@@ -25,10 +25,11 @@ export function Resultats({ session, onSettings, onVerifier }: {
   const r = useMemo(() => computeResults(GAME_DATA, differe), [differe]);
   const enCours = differe !== session;
 
-  const nonVerifiesPrioritaires = useMemo(() => toVerificationItems(session).filter((i) =>
+  const manuel = session.mode === "manuel";
+  const nonVerifiesPrioritaires = useMemo(() => manuel ? 0 : toVerificationItems(session).filter((i) =>
     !i.confirmed && i.buildingId !== null && findBuilding(GAME_DATA, i.buildingId)?.category !== "mur"
     && (reliabilityOf(i.levelConfidence) === "rouge" || reliabilityOf(i.levelConfidence) === "gris"
-      || (i.recognitionConfidence ?? 0) < 0.65)).length, [session]);
+      || (i.recognitionConfidence ?? 0) < 0.65)).length, [session, manuel]);
 
   if (!r) return null;
   const { main } = r;
@@ -53,7 +54,8 @@ export function Resultats({ session, onSettings, onVerifier }: {
                 ? <span className="chip rel-orange"><span className="chip-dot" aria-hidden="true" />Estimation partielle</span>
                 : <span className="chip rel-vert"><span className="chip-dot" aria-hidden="true" />Estimation complète</span>}
               {demo && <span className="chip rel-gris"><span className="chip-dot" aria-hidden="true" />Démonstration</span>}
-              {!session.analysis.calibrated && !demo && <span className="chip">Scores IA non calibrés</span>}
+              {manuel && <span className="chip">Niveaux saisis à la main</span>}
+              {!session.analysis.calibrated && !demo && !manuel && <span className="chip">Scores IA non calibrés</span>}
               <span className="chip">{main.remainingUpgrades} améliorations restantes</span>
             </div>
             {main.upperBoundSeconds !== undefined && main.upperBoundSeconds > main.totalSeconds && (
@@ -85,7 +87,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
                 {nonVerifiesPrioritaires > 0 && <li>{nonVerifiesPrioritaires} élément(s) prioritaire(s) non vérifié(s) : le résultat peut encore bouger.</li>}
                 {main.partialReasons.map((x) => <li key={x}>{x}</li>)}
               </ul>
-              <button type="button" className="btn btn-sm" onClick={onVerifier}>Compléter la vérification</button>
+              <button type="button" className="btn btn-sm" onClick={onVerifier}>{manuel ? "Compléter mes niveaux" : "Compléter la vérification"}</button>
             </section>
           )}
 

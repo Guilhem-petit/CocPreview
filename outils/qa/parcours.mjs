@@ -48,6 +48,9 @@ try {
     page.on("pageerror", (e) => erreurs.push(String(e)));
 
     await page.goto(BASE);
+    // Sans clé d'API, la voie gratuite (saisie à la main) est proposée par défaut.
+    ok(await page.getByRole("tab", { name: /À la main/ }).getAttribute("aria-selected") === "true", `${largeur}px : sans IA, la saisie gratuite est proposée d'abord`);
+    await page.getByRole("tab", { name: /Capture \+ IA/ }).click();
     const debordement = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(await page.getByRole("button", { name: "ANALYSER MON VILLAGE" }).isVisible(), `${largeur}px : bouton ANALYSER MON VILLAGE visible`);
     ok((await debordement()) <= 0, `${largeur}px : accueil sans défilement horizontal`);
@@ -129,6 +132,30 @@ try {
     await page.reload();
     await page.keyboard.press("Tab");
     ok((await page.evaluate(() => document.activeElement?.textContent)) === "Aller au contenu", `${largeur}px : lien d'évitement au clavier`);
+
+    // Version gratuite : HDV 12 → la liste des bâtiments de l'HDV 12 → niveaux → résultats.
+    await page.getByRole("tab", { name: /À la main/ }).click();
+    await page.getByRole("button", { name: "Hôtel de Ville 12", exact: true }).click();
+    await page.getByRole("tab", { name: /Mes niveaux/ }).waitFor();
+    const nbCases = await page.locator("select.lvl").count();
+    ok(nbCases > 40, `${largeur}px : HDV 12 → ${nbCases} cases de niveau affichées`);
+    ok((await debordement()) <= 0, `${largeur}px : saisie sans défilement horizontal`);
+    await page.screenshot({ path: `${OUT}saisie-${largeur}.jpg`, fullPage: false, type: "jpeg", quality: 80 });
+    await page.getByRole("button", { name: "Mettre les cases vides au max" }).click();
+    ok((await page.locator("select.lvl.is-empty").count()) === 0, `${largeur}px : « cases vides au max » remplit tout`);
+    await page.getByRole("tab", { name: "Résultats" }).click();
+    ok((await page.locator(".res-time").textContent()) === "Déjà maxé", `${largeur}px : village saisi au max → « Déjà maxé »`);
+    ok(await page.getByText("Niveaux saisis à la main").isVisible(), `${largeur}px : résultat marqué « saisi à la main »`);
+    await page.getByRole("tab", { name: /Mes niveaux/ }).click();
+    await page.getByLabel("Canon n° 1 : niveau").selectOption("1");
+    await page.getByRole("tab", { name: "Résultats" }).click();
+    await page.waitForTimeout(300);
+    const tCanon = await page.locator(".res-time").textContent();
+    ok(/\d/.test(tCanon ?? ""), `${largeur}px : un canon au niveau 1 → ${tCanon}`);
+    await page.getByRole("tab", { name: /Mes niveaux/ }).click();
+    await page.getByLabel("Hôtel de Ville", { exact: true }).selectOption("13");
+    ok(await page.getByRole("heading", { name: /HDV 13/ }).isVisible(), `${largeur}px : changer d'HDV met la liste à jour`);
+    ok((await page.locator("select.lvl.is-empty").count()) > 0, `${largeur}px : les nouveaux exemplaires de l'HDV 13 sont à renseigner`);
 
     ok(erreurs.length === 0, `${largeur}px : aucune erreur console${erreurs.length ? ` (${erreurs.join(" | ")})` : ""}`);
     await ctx.close();
