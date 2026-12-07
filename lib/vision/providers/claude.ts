@@ -3,8 +3,12 @@
  *
  * - Sortie structurée validée par Zod (`betaZodOutputFormat`) : le site ne reçoit jamais de
  *   texte libre à interpréter.
- * - L'image arrive déjà redimensionnée aux limites du modèle (lib/vision/image-size.ts) :
- *   les coordonnées en pixels renvoyées correspondent à l'image envoyée.
+ * - Deux temps (VISION_TUILES, défaut 2) : une vue d'ensemble repère la zone du village, l'HDV
+ *   et les défauts de la capture ; puis la zone est découpée en n × n tuiles agrandies, analysées
+ *   en parallèle (lib/vision/tuiles.ts). Sur une vue entière, un bâtiment ne fait que quelques
+ *   dizaines de pixels : le modèle en manquait l'essentiel. VISION_TUILES=1 : un seul appel.
+ * - Chaque image envoyée respecte les limites du modèle (lib/vision/image-size.ts) et les
+ *   boîtes renvoyées sont ramenées dans le repère de la capture reçue.
  * - Repli serveur en cas de refus (`fallbacks: "default"`), activé par défaut.
  * - Les scores renvoyés sont BRUTS : ils sont calibrés ensuite (postprocess.ts).
  *
@@ -13,7 +17,15 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import { ModelAnalysisSchema, type CatalogEntry, type RawAnalysis, type VisionInput, type VisionProvider } from "../types";
+import sharp from "sharp";
+import type { z } from "zod";
+import { resizedSize } from "../image-size";
+import { AGRANDISSEMENT_MAX, dedoublonner, grille, nomTuile, tuilesParCote, versCapture } from "../tuiles";
+import {
+  ModelAnalysisSchema, type CatalogEntry, type Consommation, type RawAnalysis, type RawDetection, type VisionInput, type VisionProvider,
+} from "../types";
+
+type Sortie = z.infer<typeof ModelAnalysisSchema>;
 
 const DEFAULT_MODEL = "claude-opus-5-5";
 
@@ -68,7 +80,77 @@ export class ClaudeVisionProvider implements VisionProvider {
     const hint = input.townHallHint
       ? `HDV confirmé par le joueur : ${input.townHallHint}.`
       : "HDV non confirmé : lis-le sur l'image.";
+    const n = tuilesParCote(process.env.VISION_TUILES);
+    const W = input.width;
+    const H = input.height;
+    // Repère unique : celui de la capture reçue (orientation appliquée, dimensions annoncées).
+    const capture = await sharp(input.image).rotate().resize(W, H, { fit: "fill" }).png().toBuffer();
 
+    // 1. Vue d'ensemble, réduite aux limites du modèle si besoin.
+    const vueTaille = resizedSize(W, H);
+    const vueImage = vueTaille.width === W && vueTaille.height === H
+      ? { data: input.image, mime: input.mimeType }
+      : { data: await sharp(capture).resize(vueTaille.width, vueTaille.height).jpeg({ quality: 92 }).toBuffer(), mime: "image/jpeg" as const };
+    const texteVue = n > 1
+      ? `Image de ${vueTaille.width} × ${vueTaille.height} px. ${hint} ÉTAPE 1 SUR 2, vue d'ensemble : renvoie isHomeVillage, townHall, villageZone et imageIssues, et laisse detections VIDE. Les bâtiments seront relevés ensuite sur des agrandissements du village, morceau par morceau.`
+      : `Image de ${vueTaille.width} × ${vueTaille.height} px. ${hint} Analyse le village.`;
+    const vue = await this.appeler(vueImage.data, vueImage.mime, texteVue, catalog);
+    const kVue = vueTaille.width / W;
+    const ensemble: Sortie = {
+      ...vue.sortie,
+      villageZone: vue.sortie.villageZone ? versCapture(vue.sortie.villageZone, { x: 0, y: 0, width: W, height: H }, kVue) : null,
+      detections: vue.sortie.detections.map((d) => ({ ...d, box: versCapture(d.box, { x: 0, y: 0, width: W, height: H }, kVue) })),
+    };
+    if (n === 1 || !ensemble.isHomeVillage) return { ...ensemble, consommation: vue.conso };
+
+    // 2. Tuiles agrandies, en parallèle (le catalogue est déjà en cache après la vue d'ensemble).
+    const tuiles = grille(ensemble.villageZone, W, H, n);
+    const resultats = await Promise.allSettled(tuiles.map(async (t, i) => {
+      const cible = resizedSize(Math.round(t.width * AGRANDISSEMENT_MAX), Math.round(t.height * AGRANDISSEMENT_MAX));
+      const echelle = cible.width / t.width;
+      const image = await sharp(capture)
+        .extract({ left: t.x, top: t.y, width: t.width, height: t.height })
+        .resize(cible.width, cible.height, { kernel: "lanczos3" })
+        .jpeg({ quality: 92 })
+        .toBuffer();
+      const texte = `ÉTAPE 2, tuile « ${nomTuile(i, n)} » : agrandissement ×${echelle.toFixed(1)} d'une partie du village `
+        + `(image de ${cible.width} × ${cible.height} px, un peu adoucie par l'agrandissement : ce n'est pas un défaut de la capture). ${hint} `
+        + "Relève TOUS les bâtiments, héros et pièges visibles dans cette tuile, même petits. Un bâtiment coupé par un bord de la tuile : "
+        + "signale-le seulement si plus de la moitié est visible (sinon une tuile voisine le montre en entier). "
+        + "villageZone : null ; imageIssues : liste vide ; townHall : son niveau seulement si l'Hôtel de Ville est dans cette tuile, sinon null.";
+      const r = await this.appeler(image, "image/jpeg", texte, catalog);
+      return { ...r, detections: r.sortie.detections.map((d) => ({ ...d, box: versCapture(d.box, t, echelle) })) };
+    }));
+
+    const issues = [...ensemble.imageIssues];
+    const conso = { ...vue.conso };
+    const detections: RawDetection[] = [];
+    let townHall = ensemble.townHall;
+    let reussies = 0;
+    resultats.forEach((r, i) => {
+      if (r.status === "rejected") {
+        console.error(`[analyse] tuile « ${nomTuile(i, n)} » en échec`, r.reason);
+        issues.push(`La partie « ${nomTuile(i, n)} » du village n'a pas pu être analysée : ajoute à la main ce qui y manque.`);
+        return;
+      }
+      reussies++;
+      detections.push(...r.value.detections);
+      conso.inputTokens += r.value.conso.inputTokens;
+      conso.outputTokens += r.value.conso.outputTokens;
+      conso.cacheReadTokens += r.value.conso.cacheReadTokens;
+      conso.cacheWriteTokens += r.value.conso.cacheWriteTokens;
+      const th = r.value.sortie.townHall;
+      if (th.level !== null && (townHall.level === null || (th.confidence ?? 0) > (townHall.confidence ?? 0))) townHall = th;
+    });
+    if (reussies === 0) {
+      const premier = resultats[0];
+      throw premier && premier.status === "rejected" ? premier.reason : new VisionError("Analyse du village impossible.", "service");
+    }
+    return { ...ensemble, townHall, detections: dedoublonner(detections), imageIssues: issues, consommation: conso };
+  }
+
+  /** Un appel au modèle : sortie structurée validée et jetons consommés. */
+  private async appeler(image: Buffer, mime: VisionInput["mimeType"], texte: string, catalog: CatalogEntry[]): Promise<{ sortie: Sortie; conso: Consommation }> {
     // Diffusion (streaming) obligatoire : une réponse aussi longue dépasserait le délai d'une
     // requête classique ; finalMessage() rassemble la réponse et la valide avec le schéma Zod.
     const response = await this.client.beta.messages.stream({
@@ -88,8 +170,8 @@ export class ClaudeVisionProvider implements VisionProvider {
         {
           role: "user",
           content: [
-            { type: "image", source: { type: "base64", media_type: input.mimeType, data: input.image.toString("base64") } },
-            { type: "text", text: `Image de ${input.width} × ${input.height} px. ${hint} Analyse le village.` },
+            { type: "image", source: { type: "base64", media_type: mime, data: image.toString("base64") } },
+            { type: "text", text: texte },
           ],
         },
       ],
@@ -106,8 +188,8 @@ export class ClaudeVisionProvider implements VisionProvider {
     }
     const u = response.usage;
     return {
-      ...response.parsed_output,
-      consommation: {
+      sortie: response.parsed_output,
+      conso: {
         model: response.model,
         inputTokens: u.input_tokens,
         outputTokens: u.output_tokens,

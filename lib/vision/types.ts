@@ -74,7 +74,7 @@ export type Consommation = z.infer<typeof ConsommationSchema>;
 export interface VisionInput {
   image: Buffer;
   mimeType: "image/jpeg" | "image/png" | "image/webp";
-  /** Dimensions de l'image envoyée (déjà redimensionnée côté client aux limites du modèle). */
+  /** Dimensions de l'image reçue (côté long ≤ 4096 px) : le repère des boîtes renvoyées. */
   width: number;
   height: number;
   /** HDV déclaré par le joueur ou lu via l'API officielle, s'il est connu. */

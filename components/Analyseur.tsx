@@ -338,7 +338,7 @@ export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = fa
             <h1 className="h2" tabIndex={-1}>Analyse de ton village…</h1>
             <p className="muted">
               L&apos;IA repère chaque bâtiment, lit son niveau et donne deux scores : la confiance sur le type de
-              bâtiment et la confiance sur le niveau. Compte 20 à 60 secondes.
+              bâtiment et la confiance sur le niveau. Compte 1 à 3 minutes : le village est relu morceau par morceau.
             </p>
           </div>
         </section>

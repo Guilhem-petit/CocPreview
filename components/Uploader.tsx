@@ -1,8 +1,9 @@
 "use client";
 /**
  * Étape 1 — importer une capture : fichier, glisser-déposer ou photo (mobile).
- * Avant l'envoi : redimensionnement aux limites du modèle de vision et contrôle qualité local
- * (résolution, netteté). Les avertissements n'empêchent pas l'analyse.
+ * Avant l'envoi : réduction des très grandes images (côté long ≤ 4096 px ; le serveur découpe
+ * ensuite le village en tuiles agrandies, chaque pixel d'origine compte) et contrôle qualité
+ * local (résolution, netteté). Les avertissements n'empêchent pas l'analyse.
  */
 import { useCallback, useId, useRef, useState } from "react";
 import { resizedSize } from "@/lib/vision/image-size";
@@ -18,12 +19,14 @@ export interface PreparedImage {
 
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_BYTES = 25 * 1024 * 1024; // avant redimensionnement
+/** Côté long maximal envoyé au serveur (au-delà, le fichier dépasserait la limite d'envoi). */
+const COTE_MAX = 4096;
 
 /** Charge, redimensionne et évalue l'image dans le navigateur. */
 async function prepare(file: File): Promise<PreparedImage> {
   const bitmap = await createImageBitmap(file);
   const original = { width: bitmap.width, height: bitmap.height };
-  const { width, height } = resizedSize(bitmap.width, bitmap.height);
+  const { width, height } = resizedSize(bitmap.width, bitmap.height, COTE_MAX, Number.POSITIVE_INFINITY);
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -44,7 +47,7 @@ async function prepare(file: File): Promise<PreparedImage> {
   bitmap.close();
 
   const blob: Blob = await new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Conversion impossible"))), "image/jpeg", 0.9));
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Conversion impossible"))), "image/jpeg", 0.92));
   return {
     blob,
     dataUrl: canvas.toDataURL("image/jpeg", 0.8),

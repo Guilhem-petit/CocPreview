@@ -1,16 +1,27 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : fix: analyse Claude en diffusion (streaming)** — la limite de réponse portée
-à 32 000 jetons faisait refuser la requête par la bibliothèque Anthropic AVANT l'envoi (« Erreur
-inattendue », rien de facturé) ; l'analyse passe désormais en diffusion. Commit précédent :
-archivage de chaque analyse Claude et cadres ajustables (87 tests, QA 141/141 + 42/42).
+**Dernier commit : feat: analyse Claude par tuiles agrandies** — la première vraie analyse
+(village HDV 17 complet) n'a relevé que 16 bâtiments sur environ 150, tous sans niveau : sur une
+vue entière, un bâtiment ne fait que quelques dizaines de pixels. Désormais une vue d'ensemble
+repère la zone du village, l'HDV et les défauts, puis la zone est relue en 2 × 2 tuiles agrandies
+(en parallèle) et les doublons entre tuiles sont retirés (98 tests).
 
 Avancement global : 87 %
 `[█████████████████░░░]` 87 % (chaîne du détecteur complète mais pas encore de modèle entraîné :
 il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de passe oublié à faire)
 
 ## ✅ Fonctionnalités terminées
+- **Analyse Claude par tuiles** (`lib/vision/tuiles.ts`, `providers/claude.ts`) — 1) vue
+  d'ensemble (village principal ?, HDV, zone constructible, défauts ; aucune détection) ; si ce
+  n'est pas le village principal, on s'arrête là (un seul appel facturé) ; 2) la zone est
+  découpée en `VISION_TUILES` × `VISION_TUILES` tuiles (défaut 2) qui se recouvrent de 25 %,
+  chacune agrandie jusqu'à ×3 aux limites du modèle, analysées en parallèle (catalogue en cache) ;
+  3) boîtes ramenées dans le repère de la capture ; doublons retirés (même type : la boîte
+  entière l'emporte sur celle coupée par un bord ; types différents superposés : le plus sûr, avec
+  le désaccord noté). Une tuile en échec n'annule pas l'analyse : le joueur est prévenu de la
+  partie manquante. La capture est envoyée jusqu'à 4096 px de côté (au lieu des limites du
+  modèle) pour que les tuiles disposent des vrais pixels. Coût : environ 5 appels au lieu d'un.
 - **Rien de ce qu'une analyse a coûté n'est perdu** — `ARCHIVER_ANALYSES=1` (serveur
   personnel) : chaque analyse est archivée dans `.data/dataset/analyses/` (image, sortie brute du
   modèle, jetons, coût estimé). Claude renvoie aussi la **zone constructible du village** et des
@@ -168,6 +179,10 @@ il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de p
    Open Graph tirée de la vallée.
 
 ## 🐞 Bugs connus
+- 2026-12-07 : première analyse réussie mais très incomplète (16 bâtiments, aucun niveau lu,
+  murs du centre pris pour « une grille de pièges ou de pièces d'or »). Cause : village entier
+  trop petit dans une seule image. Corrigé par l'analyse par tuiles ; à confirmer sur une capture
+  réelle (nombre de bâtiments relevés, niveaux, coût).
 - 2026-12-07 : première vraie analyse → « Erreur inattendue » : requête non diffusée avec
   `max_tokens` 32 000, refusée par le SDK avant envoi (aucun coût). Corrigé (streaming) ;
   vérifié avec une fausse clé (la requête atteint l'API : 401 attendu).

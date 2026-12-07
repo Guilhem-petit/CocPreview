@@ -2,7 +2,8 @@
  * POST /api/analyse — analyse une capture du village.
  *
  * Corps (multipart/form-data) :
- *   image    : fichier JPEG/PNG/WebP déjà redimensionné aux limites du modèle (≤ 10 Mo)
+ *   image    : fichier JPEG/PNG/WebP, côté long ≤ 4096 px (≤ 10 Mo) ; chaque fournisseur le
+ *              réduit ou le découpe selon ses besoins
  *   width    : largeur de l'image envoyée (px)
  *   height   : hauteur de l'image envoyée (px)
  *   townHall : HDV confirmé par le joueur (facultatif)
@@ -22,7 +23,8 @@ import { coutEstime } from "@/lib/vision/tarifs";
 import type { VisionInput } from "@/lib/vision/types";
 
 export const runtime = "nodejs";
-export const maxDuration = 120;
+// Vue d'ensemble puis tuiles analysées en parallèle : compter jusqu'à quelques minutes.
+export const maxDuration = 300;
 
 const TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 const MAX_BYTES = 10 * 1024 * 1024;
