@@ -133,6 +133,8 @@ export function Resultats({ session, onSettings, onVerifier }: {
           {!dernier && (
             <section className="card stack" aria-labelledby="res-etapes">
               <h2 id="res-etapes" className="h3">HDV par HDV jusqu&apos;à l&apos;HDV {jm.targetTownHall}</h2>
+              {/* Zone défilante : sur un petit écran, le tableau défile au lieu d'élargir la page. */}
+              <div className="table-defile" role="region" aria-label="Tableau HDV par HDV" tabIndex={0}>
               <table className="etapes-table">
                 <caption className="visually-hidden">Temps par étape jusqu&apos;au dernier HDV</caption>
                 <thead>
@@ -152,6 +154,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
                   ))}
                 </tbody>
               </table>
+              </div>
               <ul className="small muted">{jm.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
             </section>
           )}

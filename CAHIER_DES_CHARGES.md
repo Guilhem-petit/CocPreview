@@ -2,7 +2,7 @@
 
 > Version vivante du cahier des charges. Source d'origine : `docs/cahier-initial-clash-progress.txt`.
 > Méthode de travail (agents, outillage, rapports) : héritée de `PROMPT.md` (Projet HG).
-> Dernière mise à jour : 2026-12-07.
+> Dernière mise à jour : 2026-12-08.
 
 ## 1. Contexte
 
@@ -24,6 +24,14 @@ de vérifier que ce qui est incertain.
 4. Une architecture où le **modèle IA est remplaçable** sans refaire le site.
 
 ## 4. Parcours utilisateur et fonctionnalités
+
+> **Décision du 2026-12-08 — v1 sans analyse de capture.** La v1 repose uniquement sur la
+> saisie des bâtiments (F7), avec l'import par tag (F9), les comptes (F8) et les résultats (F4 à
+> F6). L'analyse de capture (F1, F2, F3, F10) est **en pause** : la première vraie analyse ne
+> relevait qu'une petite partie du village et aucun niveau. Son code reste en place et testé ;
+> elle n'est proposée que si le serveur l'active (`ANALYSE_IMAGE=1`). Tant qu'elle est en pause,
+> le site ne mentionne ni capture, ni IA, et les routes `/api/analyse` et `/api/contribution`
+> sont fermées.
 
 ### F1 — Importer une capture (accueil)
 - Import depuis l'appareil, glisser-déposer, prise de photo sur mobile (`capture`).
@@ -104,6 +112,8 @@ de vérifier que ce qui est incertain.
   (`localStorage`) et export JSON.
 
 ### F7 — Version gratuite : saisie à la main (décision du 2026-12-07)
+- **v1 (2026-12-08) : seule voie proposée**, directement sous l'accroche ; la description qui
+  suit vaut quand l'analyse de capture est réactivée.
 - Deux voies proposées dès l'accueil : **Capture + IA** (rapide, l'analyse a un coût) et
   **À la main** (gratuite, sans IA). Sans IA configurée, la voie gratuite est proposée d'abord.
 - Le joueur touche son HDV : le site affiche aussitôt **les bâtiments de cet HDV**, avec le bon

@@ -15,6 +15,7 @@
  * ARCHIVER_ANALYSES=1 : l'image et la sortie brute sont alors archivées (entraînement du détecteur).
  */
 import { NextResponse } from "next/server";
+import { analyseImageActive } from "@/lib/options";
 import { GAME_DATA } from "@/lib/game-data";
 import { catalogFor, getProvider } from "@/lib/vision";
 import { postprocess } from "@/lib/vision/postprocess";
@@ -52,6 +53,8 @@ function lireZone(valeur: FormDataEntryValue | null, width: number, height: numb
 }
 
 export async function POST(req: Request) {
+  // Analyse de capture en pause (v1) : seule la saisie des bâtiments est proposée.
+  if (!analyseImageActive()) return erreur("L'analyse de capture n'est pas disponible : renseigne tes bâtiments à la main.", 404);
   let form: FormData;
   try {
     form = await req.formData();

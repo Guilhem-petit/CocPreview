@@ -26,20 +26,23 @@ import { Contribution } from "./Contribution";
 
 type Phase = "import" | "analyse" | "travail";
 type Onglet = "verifier" | "resultats";
-/** Deux voies : capture analysée par l'IA (rapide) ou saisie à la main (gratuite). */
+/**
+ * Deux voies : saisie des bâtiments (la seule de la v1) ou capture analysée par l'IA, en pause
+ * et proposée seulement si le serveur l'active (ANALYSE_IMAGE=1, voir lib/options.ts).
+ */
 type Voie = "ia" | "manuel";
 
 const MAX_TH = GAME_DATA.meta.maxTownHall;
 
-export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = false }: {
-  children: ReactNode; hasAi: boolean; hasTagApi?: boolean; hasCollecte?: boolean;
+export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = false, hasCollecte = false }: {
+  children: ReactNode; hasAi: boolean; analyseImage?: boolean; hasTagApi?: boolean; hasCollecte?: boolean;
 }) {
   const [phase, setPhase] = useState<Phase>("import");
   const [onglet, setOnglet] = useState<Onglet>("verifier");
   const [session, setSession] = useState<Session | null>(null);
   const [image, setImage] = useState<PreparedImage | null>(null);
   const [thHint, setThHint] = useState<string>("");
-  const [voie, setVoie] = useState<Voie>(hasAi ? "ia" : "manuel");
+  const [voie, setVoie] = useState<Voie>(analyseImage && hasAi ? "ia" : "manuel");
   const [joueur, setJoueur] = useState<ProfilJoueur | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [sauvegarde, setSauvegarde] = useState<Session | null>(null);
@@ -214,8 +217,11 @@ export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = fa
                 <p className="eyebrow">Clash of Clans · Village principal</p>
                 <h1 tabIndex={-1}>Combien de temps pour maxer ton Hôtel de Ville&nbsp;?</h1>
                 <p className="lead hero-bulle">
-                  Deux façons de faire : importe une capture et laisse l&apos;IA lire tes niveaux, ou
-                  saisis-les toi-même, gratuitement. Le site simule ensuite le travail de tes ouvriers.
+                  {analyseImage
+                    ? <>Deux façons de faire : importe une capture et laisse l&apos;IA lire tes niveaux, ou
+                      saisis-les toi-même, gratuitement. Le site simule ensuite le travail de tes ouvriers.</>
+                    : <>Choisis ton Hôtel de Ville, indique le niveau de tes bâtiments, et le site simule le
+                      travail de tes ouvriers jusqu&apos;au dernier niveau. Gratuit, sans inscription.</>}
                 </p>
                 {connecte && compte.village && (
                   <div className="card resume">
@@ -252,6 +258,7 @@ export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = fa
               </div>
 
               <div className="card panneau-violet import-card stack">
+              {analyseImage && (
               <div className="voies" role="tablist" aria-label="Façon de renseigner ton village">
                 <button type="button" role="tab" id="voie-ia" aria-controls="panneau-voie" aria-selected={voie === "ia"}
                   className="voie" onClick={() => setVoie("ia")}>
@@ -264,9 +271,10 @@ export function Analyseur({ children, hasAi, hasTagApi = false, hasCollecte = fa
                   <span className="voie-sous">Gratuit · 5 à 10 min</span>
                 </button>
               </div>
+              )}
 
-              {voie === "manuel" ? (
-                <div role="tabpanel" id="panneau-voie" aria-labelledby="voie-manuel" className="stack">
+              {!analyseImage || voie === "manuel" ? (
+                <div className="stack" {...(analyseImage ? { role: "tabpanel", id: "panneau-voie", "aria-labelledby": "voie-manuel" } : {})}>
                   {hasTagApi && (
                     <div className="card tag-rapide stack">
                       <ImportTag libelle="Le plus rapide : ton tag joueur" bouton="Importer"

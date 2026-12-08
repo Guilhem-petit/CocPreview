@@ -1,0 +1,38 @@
+OK  375px : accueil sans capture, IA ni démonstration
+OK  375px : aucun champ d'envoi d'image
+OK  375px : plus de choix « Capture + IA / À la main »
+OK  375px : accroche de la saisie
+OK  375px : données structurées sans capture
+OK  375px : description sans capture
+OK  375px : accueil sans défilement horizontal
+OK  375px : HDV 14 → liste des bâtiments à renseigner
+OK  375px : un canon au niveau 1 → temps restant affiché (5 j 10 h)
+OK  375px : résultats sans mention de capture ni d'IA
+OK  375px : résultats sans défilement horizontal
+OK  375px : aucune erreur dans la console
+OK  768px : accueil sans capture, IA ni démonstration
+OK  768px : aucun champ d'envoi d'image
+OK  768px : plus de choix « Capture + IA / À la main »
+OK  768px : accroche de la saisie
+OK  768px : données structurées sans capture
+OK  768px : description sans capture
+OK  768px : accueil sans défilement horizontal
+OK  768px : HDV 14 → liste des bâtiments à renseigner
+OK  768px : un canon au niveau 1 → temps restant affiché (5 j 10 h)
+OK  768px : résultats sans mention de capture ni d'IA
+OK  768px : résultats sans défilement horizontal
+OK  768px : aucune erreur dans la console
+OK  1280px : accueil sans capture, IA ni démonstration
+OK  1280px : aucun champ d'envoi d'image
+OK  1280px : plus de choix « Capture + IA / À la main »
+OK  1280px : accroche de la saisie
+OK  1280px : données structurées sans capture
+OK  1280px : description sans capture
+OK  1280px : accueil sans défilement horizontal
+OK  1280px : HDV 14 → liste des bâtiments à renseigner
+OK  1280px : un canon au niveau 1 → temps restant affiché (5 j 10 h)
+OK  1280px : résultats sans mention de capture ni d'IA
+OK  1280px : résultats sans défilement horizontal
+OK  1280px : aucune erreur dans la console
+OK  API : /api/analyse fermée (404), même avec une clé configurée
+OK  API : /api/contribution fermée (404)

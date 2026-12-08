@@ -1,18 +1,27 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: cadrer et recadrer la zone du village** — le cadre automatique de
-la zone du village était mal placé (il coupait la partie gauche du village, que les tuiles
-n'auraient donc jamais lue). Le joueur peut maintenant cadrer le village AVANT l'analyse
-(l'analyse ne lit que sa zone, sans vue d'ensemble : un appel de moins) et recadrer la zone
-pendant la vérification (pour le jeu de données). Commit précédent : analyse Claude par tuiles
-agrandies (100 tests).
+**Dernier commit : feat: v1 basée sur la saisie des bâtiments, analyse de capture en pause** —
+décision du porteur du projet (2026-12-08) : lancer une v1 sans proposer l'analyse de capture,
+trop peu fiable en l'état (16 bâtiments sur 150 relevés, aucun niveau lu). L'accueil ne propose
+plus que la saisie (choix de l'HDV, ou tag joueur pour les héros, le labo et les familiers) ;
+textes, FAQ, conseils, description et données structurées réécrits ; `/api/analyse` et
+`/api/contribution` répondent 404. Tout le code de l'analyse reste en place et testé : il se
+réactive avec `ANALYSE_IMAGE=1`. Corrigé au passage : la page de résultats débordait de 2 px à
+375 px quand il restait du travail (QA v1 38/38, QA complète avec l'analyse réactivée 141/141,
+99 tests).
 
-Avancement global : 87 %
-`[█████████████████░░░]` 87 % (chaîne du détecteur complète mais pas encore de modèle entraîné :
-il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de passe oublié à faire)
+Avancement global de la v1 : 90 %
+`[██████████████████░░]` 90 % (v1 prête à héberger ; restent le SEO technique, l'hébergement,
+le mot de passe oublié et l'essai réel de l'import par tag)
 
 ## ✅ Fonctionnalités terminées
+- **v1 : saisie des bâtiments uniquement** (`lib/options.ts`) — sans `ANALYSE_IMAGE=1`, aucune
+  trace de l'analyse de capture : ni onglet « Capture + IA », ni envoi d'image, ni démonstration ;
+  accroche, étapes, conseils (« Renseigner ton village plus vite »), FAQ (dont « À quoi sert mon
+  tag joueur ? » quand l'API officielle est configurée), description et JSON-LD parlent de la
+  saisie ; le pied de page ne mentionne plus l'envoi de captures. Une clé Anthropic présente ne
+  rouvre rien. QA dédiée : `node outils/qa/v1.mjs` (38 vérifications à 375, 768 et 1280 px).
 - **Cadrer le village** — à l'import, « Cadrer le village » (conseillé) : le joueur trace la zone
   du village sur l'aperçu ; elle est envoyée à `/api/analyse` (`zone`, normalisée, contrôlée) et
   Claude ne lit que les tuiles de cette zone, sans vue d'ensemble. Pendant la vérification, « La
@@ -161,28 +170,29 @@ il faut des captures vérifiées ; IA à essayer avec une clé ; SEO et mot de p
 - Rien : prochaine étape au choix ci-dessous.
 
 ## ⏳ Reste à faire (par priorité)
-1. [M] Essayer l'analyse réelle avec une vraie capture (`ANTHROPIC_API_KEY` dans `.env.local`).
-2. [M] Générateur de faux villages : découper automatiquement les bâtiments vérifiés et les
+v1 (saisie des bâtiments) :
+1. [M] SEO technique et AI SEO (seo-marketing) : URL canonique, `robots.txt`, `sitemap.xml`,
+   `llms.txt`, image Open Graph originale (canvas-design), relecture des textes.
+2. [M] Hébergement : disque persistant pour `.data/` (comptes) ou base hébergée.
+3. [M] Essayer l'import par tag avec une vraie clé de l'API officielle.
+4. [M] Mot de passe oublié et vérification de l'e-mail.
+5. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
+6. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
+   avant de les intégrer au calcul. Attendre le niveau du laboratoire avant ses recherches.
+7. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
+   Open Graph tirée de la vallée.
+
+Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
+- [M] Essayer l'analyse par tuiles et le cadrage du village avec une vraie capture.
+- [M] Images de référence tirées des corrections du joueur, jointes à l'analyse Claude.
+- [M] Générateur de faux villages : découper automatiquement les bâtiments vérifiés et les
    fonds d'herbe (dans la zone du village), puis assembler des milliers de villages artificiels
    pour l'entraînement.
-3. [L] Entraîner le premier détecteur : récolter des captures vérifiées (analyse Claude +
+- [L] Entraîner le premier détecteur : récolter des captures vérifiées (analyse Claude +
    vérification + don), exporter, entraîner sur Colab, installer le paquet en mode `hybride`,
    puis mesurer et calibrer avec `npm run eval` sur des captures jamais vues (`eval/captures/`).
    Il faut quelques centaines de captures complètes pour les cadres, et beaucoup plus pour lire
    tous les niveaux.
-4. [M] SEO technique et AI SEO (seo-marketing) : URL canonique, `robots.txt`, `sitemap.xml`,
-   `llms.txt`, image Open Graph originale (canvas-design), relecture des textes.
-5. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
-
-6. [M] Essayer l'import par tag avec une vraie clé de l'API officielle (developer.clashofclans.com,
-   liée à l'adresse IP du serveur) ; vérifier que les brigades figurent bien dans la réponse.
-7. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
-   avant de les intégrer au calcul. Attendre le niveau du laboratoire avant ses recherches.
-
-8. [M] Mot de passe oublié et vérification de l'e-mail : choisir un service d'envoi d'e-mails.
-9. [M] Hébergement : disque persistant pour `.data/` (ou base hébergée si serverless).
-10. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
-   Open Graph tirée de la vallée.
 
 ## 🐞 Bugs connus
 - 2026-12-07 : première analyse réussie mais très incomplète (16 bâtiments, aucun niveau lu,

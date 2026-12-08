@@ -41,7 +41,7 @@ const fausseApi = createServer((req, res) => {
 
 const serveur = spawn("npx", ["next", "start", "-p", String(PORT), "-H", "127.0.0.1"], {
   stdio: ["ignore", "ignore", "pipe"],
-  env: { ...process.env, ANTHROPIC_API_KEY: "", DATABASE_PATH: ":memory:",
+  env: { ...process.env, ANALYSE_IMAGE: "1", ANTHROPIC_API_KEY: "", DATABASE_PATH: ":memory:",
     COC_API_TOKEN: "qa-jeton", COC_API_BASE: `http://127.0.0.1:${PORT_API}/v1` },
   detached: true, // groupe de processus : on arrête aussi next-server, pas seulement npx
 });

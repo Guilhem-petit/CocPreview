@@ -11,6 +11,7 @@
  * DELETE /api/contribution  { id, jeton } — retire l'image et ses annotations.
  */
 import { NextResponse } from "next/server";
+import { analyseImageActive } from "@/lib/options";
 import sharp from "sharp";
 import { GAME_DATA } from "@/lib/game-data";
 import { erreur, ipDe, origineRefusee, tropDEssais } from "@/lib/compte/http";
@@ -25,6 +26,7 @@ const MAX_BYTES = 10 * 1024 * 1024;
 const FORMATS: Record<string, TypeImage> = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
 
 export async function POST(req: Request) {
+  if (!analyseImageActive()) return erreur("Le don de captures n'est pas disponible.", 404);
   if (!collecteActive()) return erreur("La collecte de captures est désactivée sur ce serveur.", 503);
   if (origineRefusee(req)) return erreur("Origine refusée.", 403);
   if (tropDEssais(`contribution:${ipDe(req)}`, 10, 60 * 60_000)) {

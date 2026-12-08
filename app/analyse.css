@@ -98,7 +98,7 @@ details.card > ul { padding-left: 40px; }
 @keyframes tourne { to { transform: rotate(360deg); } }
 
 /* ---------- Espace de travail ---------- */
-.travail { padding-top: 28px; display: grid; gap: 16px; }
+.travail { padding-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .travail > .card + .card { margin-top: 0; }
 .travail-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; }
 .travail-head h1 { margin: 0; }
@@ -190,11 +190,11 @@ details.card > ul { padding-left: 40px; }
 /* ---------- Résultats ---------- */
 .resultats { padding-top: 8px; }
 .resultats[aria-busy="true"] .res-hero { opacity: .75; }
-.res-grid { display: grid; gap: 16px; }
+.res-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .res-grid > .stack > .card + .card, .res-grid > .stack > * + * { margin-top: 12px; }
 /* Mobile : temps → réglages → détails. Bureau : réglages collants à droite. */
 @media (min-width: 1024px) {
-  .res-grid { grid-template-columns: 1.6fr 1fr; grid-template-areas: "main side" "detail side"; align-items: start; }
+  .res-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "main side" "detail side"; align-items: start; }
   .res-main { grid-area: main; }
   .res-detail { grid-area: detail; }
   .res-side { grid-area: side; position: sticky; top: 64px; }
@@ -333,7 +333,9 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 .etapes-table tr.is-current th, .etapes-table tr.is-current td { color: var(--gold); }
 .etapes-table td:last-child, .etapes-table th:last-child { text-align: right; }
 .etapes-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
-@media (max-width: 420px) { .etapes-table { font-size: .8rem; } .etapes-table th, .etapes-table td { padding: 8px 3px; } }
+@media (max-width: 420px) { .etapes-table { font-size: .78rem; } .etapes-table th, .etapes-table td { padding: 8px 2px; } }
+.table-defile { overflow-x: auto; max-width: 100%; }
+.table-defile:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
 
 /* Import par tag joueur */
 .import-tag { display: grid; gap: 6px; }

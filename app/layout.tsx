@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { BoutonCompte, CompteProvider } from "@/components/CompteProvider";
+import { analyseImageActive } from "@/lib/options";
 // Police libre (OFL) auto-hébergée : aucun appel à un service externe.
 import "@fontsource/lilita-one/latin-400.css";
 import "./globals.css";
@@ -9,11 +10,11 @@ import "./analyse.css";
 export const metadata: Metadata = {
   title: "Clash Progress — Temps pour maxer ton HDV",
   description:
-    "Importe une capture de ton village Clash of Clans : l'IA estime tes niveaux, tu vérifies l'essentiel, et tu obtiens le temps estimé pour maxer ton Hôtel de Ville.",
+    "Choisis ton Hôtel de Ville, indique le niveau de tes bâtiments et obtiens le temps estimé pour maxer ton HDV dans Clash of Clans, avec tes ouvriers, le Pass Or, les potions et les livres.",
   applicationName: "Clash Progress",
   openGraph: {
     title: "Clash Progress — Combien de temps pour maxer ton HDV ?",
-    description: "Une capture, une vérification guidée, une estimation réaliste avec tes ouvriers et le Pass Or.",
+    description: "Tes niveaux, tes ouvriers, le Pass Or : une estimation réaliste du temps restant avant le max de ton HDV.",
     locale: "fr_FR",
     type: "website",
   },
@@ -66,12 +67,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
             <p>
               Tous les temps affichés sont des estimations calculées à partir de données de jeu versionnées ;
-              ils peuvent changer à chaque mise à jour du jeu. Ta capture est analysée par le détecteur du site ou
-              transmise au service d&apos;analyse d&apos;image (Anthropic) le temps de l&apos;analyse ; Clash Progress
-              ne la conserve pas, sauf si tu choisis de la donner, vérifiée, pour entraîner son détecteur (retrait
-              possible à tout moment avec ton code de suppression). Ta sauvegarde
-              reste dans ton navigateur, ou sur ton compte si tu en crées un (e-mail, mot de passe chiffré et
-              village uniquement ; suppression possible à tout moment).
+              ils peuvent changer à chaque mise à jour du jeu.{analyseImageActive() && <>{" "}Ta capture est analysée par le
+              détecteur du site ou transmise au service d&apos;analyse d&apos;image (Anthropic) le temps de
+              l&apos;analyse ; Clash Progress ne la conserve pas, sauf si tu choisis de la donner, vérifiée, pour
+              entraîner son détecteur (retrait possible à tout moment avec ton code de suppression).</>}{" "}Ta
+              sauvegarde reste dans ton navigateur, ou sur ton compte si tu en crées un (e-mail, mot de passe
+              chiffré et village uniquement ; suppression possible à tout moment).
             </p>
           </div>
         </footer>

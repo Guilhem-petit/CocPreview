@@ -26,7 +26,7 @@ const fichiers = () => lister("contributions").length;
 
 const serveur = spawn("npx", ["next", "start", "-p", String(PORT), "-H", "127.0.0.1"], {
   stdio: ["ignore", "ignore", "pipe"],
-  env: { ...process.env, ANTHROPIC_API_KEY: "", DATABASE_PATH: ":memory:", VISION_PROVIDER: "detecteur",
+  env: { ...process.env, ANALYSE_IMAGE: "1", ANTHROPIC_API_KEY: "", DATABASE_PATH: ":memory:", VISION_PROVIDER: "detecteur",
     MODELE_DETECTION_DIR: MODELE, DATASET_DIR: DATASET, COC_API_TOKEN: "", ARCHIVER_ANALYSES: "1" },
   detached: true,
 });

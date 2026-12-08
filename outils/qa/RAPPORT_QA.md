@@ -1,5 +1,26 @@
 # Rapport QA — Clash Progress
 
+## v1 (2026-12-08) — saisie des bâtiments, analyse de capture en pause
+
+Outil : `outils/qa/v1.mjs`, build de production, configuration par défaut (sans `ANALYSE_IMAGE`,
+avec une fausse clé Anthropic pour vérifier qu'elle ne rouvre rien).
+
+```bash
+npm run build
+node outils/qa/v1.mjs
+```
+
+**38 / 38 vérifications réussies** (12 par largeur à 375, 768, 1280 px + 2 sur les API) :
+accueil sans capture, IA ni démonstration ; aucun champ d'envoi d'image ; plus d'onglets de
+voie ; description et JSON-LD sans capture ; HDV 14 → saisie → résultats (temps affiché) ;
+aucun défilement horizontal ; aucune erreur console ; `/api/analyse` et `/api/contribution` en
+404. Corrigé : à 375 px, la page de résultats débordait de 2 px quand il restait du travail
+(grilles `.travail` et `.res-grid` en `minmax(0, 1fr)`, tableau « HDV par HDV » dans une zone
+défilante accessible au clavier). La QA complète (`parcours.mjs`, analyse réactivée) reste à
+141 / 141.
+
+---
+
 **Date : 2026-12-07** · Commit : « feat: détecteur de villages propre au site et don de captures vérifiées »
 Outil : `outils/qa/parcours.mjs` (Playwright + Chromium), sur le build de production (`next start`),
 sans clé d'API d'analyse (parcours en démonstration), avec un faux serveur de l'API officielle Clash of Clans pour l'import par tag. Captures : `outils/qa/captures/` (JPEG, densité 2).

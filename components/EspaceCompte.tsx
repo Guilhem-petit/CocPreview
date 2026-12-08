@@ -67,8 +67,7 @@ export function EspaceCompte() {
           <Link className="btn btn-primary" href="/">{village ? "Ouvrir mon village" : "Remplir mon village"}</Link>
         </div>
         <p className="small muted">
-          Ton village (HDV, niveaux, réglages) est enregistré automatiquement sur ton compte. La capture,
-          elle, n&apos;est jamais conservée.
+          Ton village (HDV, niveaux, réglages) est enregistré automatiquement sur ton compte.
         </p>
         <div className="row">
           <button type="button" className="btn" onClick={() => void deconnecter()}>Se déconnecter</button>
