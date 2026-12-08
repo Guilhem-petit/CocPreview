@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clash Progress — tableau de bord des agents</title>
+<!-- Outil interne : ne jamais lier depuis le site public.
+     Lancement : python3 -m http.server 8000 (à la racine du dépôt)
+     puis http://localhost:8000/outils/dashboard/ -->
+<style>
+  :root {
+    --fond: #121417; --surface: #1c1f24; --surface-2: #25292f; --bord: #33383f;
+    --texte: #ece6da; --texte-doux: #a9a394; --or: #f2b632; --marron: #6b4a2b;
+    --vert: #5cc46a; --orange: #f0a03c; --rouge: #e5584f; --gris: #8a8f98;
+    --rayon: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between;
+    padding: 20px 24px; border-bottom: 1px solid var(--bord); }
+  h1 { margin: 0; font-size: 1.3rem; letter-spacing: .02em; }
+  h1 span { color: var(--or); }
+  h2 { font-size: 1rem; margin: 0 0 12px; color: var(--texte-doux); text-transform: uppercase; letter-spacing: .08em; }
+  main { padding: 24px; display: grid; gap: 28px; max-width: 1400px; margin: 0 auto; }
+  .maj { color: var(--texte-doux); font-size: .85rem; }
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .carte { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 16px; }
+  .carte h3 { margin: 0 0 6px; font-size: 1rem; display: flex; justify-content: space-between; gap: 8px; }
+  .statut { font-size: .75rem; padding: 2px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
+  .actif { background: rgba(92,196,106,.15); color: var(--vert); }
+  .attente { background: rgba(240,160,60,.15); color: var(--orange); }
+  .inactif { background: rgba(138,143,152,.15); color: var(--gris); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 8px 0 0; font-size: .85rem; }
+  dt { color: var(--texte-doux); } dd { margin: 0; overflow-wrap: anywhere; }
+  .barre { height: 12px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+  .barre > div { height: 100%; border-radius: 99px; transition: width .4s ease; }
+  .ligne-barre { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: center; margin: 8px 0; font-size: .9rem; }
+  .frise { position: relative; min-height: 60px; }
+  .piste { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: center; margin: 6px 0; font-size: .85rem; }
+  .rail { position: relative; height: 22px; background: var(--surface-2); border-radius: 6px; }
+  .bloc { position: absolute; top: 2px; height: 18px; border-radius: 4px; background: var(--or); min-width: 4px; }
+  .bloc.en-cours { background: var(--vert); }
+  .schemas { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+  .schemas iframe { width: 100%; height: 340px; border: 0; border-radius: 10px; background: #fff; }
+  .vide { color: var(--texte-doux); font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { .barre > div { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Clash Progress</span> — activité des agents</h1>
+  <p class="maj" id="maj" aria-live="polite">Chargement…</p>
+</header>
+<main>
+  <section aria-labelledby="t-avancement">
+    <h2 id="t-avancement">Avancement et consommation</h2>
+    <div class="carte">
+      <div class="ligne-barre"><span>Projet</span><div class="barre"><div id="b-projet"></div></div><strong id="v-projet">–</strong></div>
+      <div class="ligne-barre"><span>Jour</span><div class="barre"><div id="b-jour"></div></div><strong id="v-jour">–</strong></div>
+      <div class="ligne-barre"><span>Semaine</span><div class="barre"><div id="b-semaine"></div></div><strong id="v-semaine">–</strong></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-agents">
+    <h2 id="t-agents">Agents</h2>
+    <div class="grille" id="agents"></div>
+  </section>
+
+  <section aria-labelledby="t-frise">
+    <h2 id="t-frise">Frise des délégations (24 dernières heures)</h2>
+    <div class="carte frise" id="frise"></div>
+  </section>
+
+  <section aria-labelledby="t-schemas">
+    <h2 id="t-schemas">Schémas du projet</h2>
+    <div class="schemas">
+      <iframe title="Architecture du site" src="../../docs/architecture.html" loading="lazy"></iframe>
+      <iframe title="Parcours utilisateur" src="../../docs/parcours-utilisateur.html" loading="lazy"></iframe>
+      <iframe title="Équipe d'agents" src="../../docs/equipe-agents.html" loading="lazy"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Équipe d'agents du projet (doit rester alignée avec .claude/agents/ et AGENTS.md).
+  const EQUIPE = [
+    { nom: "chef-de-projet", role: "Découpe, priorise, choisit S/M/L" },
+    { nom: "expert-coc", role: "Données du jeu (niveaux, durées, bonus)" },
+    { nom: "ingenieur-ia", role: "Vision, scores, calibration" },
+    { nom: "designer-ui", role: "DESIGN.md, charte, visuels" },
+    { nom: "dev-frontend", role: "Next.js, moteur, API" },
+    { nom: "seo-marketing", role: "Textes, SEO, AI SEO" },
+    { nom: "qa-testeur", role: "Tests Playwright, audit" }
+  ];
+  const ATTENTE_MIN = 30; // minutes sans activité avant de passer de « en attente » à « inactif »
+
+  const couleur = (p) => p < 60 ? "var(--vert)" : p <= 85 ? "var(--orange)" : "var(--rouge)";
+  const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, "").replace(".", ",") + "M"
+                    : n >= 1000 ? Math.round(n / 1000) + "k" : String(n ?? 0);
+  // Échappe le texte venu des journaux avant de l'insérer dans le HTML.
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const heure = (iso) => iso ? new Date(iso).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "—";
+
+  async function lireJson(url) {
+    try { const r = await fetch(url + "?t=" + Date.now()); return r.ok ? await r.json() : null; }
+    catch { return null; }
+  }
+  async function lireTexte(url) {
+    try { const r = await fetch(url + "?t=" + Date.now()); return r.ok ? await r.text() : ""; }
+    catch { return ""; }
+  }
+
+  function barre(id, pourcent, libelle) {
+    const b = document.getElementById("b-" + id);
+    b.style.width = Math.min(100, pourcent) + "%";
+    b.style.background = id === "projet" ? "var(--or)" : couleur(pourcent);
+    document.getElementById("v-" + id).textContent = libelle;
+  }
+
+  // Avancement : lit la ligne « Avancement global : NN % » d'ETAT_PROJET.md.
+  function avancement(md) {
+    const m = md.match(/Avancement global[^0-9]*(\d+)\s*%/i);
+    return m ? Number(m[1]) : null;
+  }
+
+  function cartes(taches) {
+    const zone = document.getElementById("agents");
+    zone.innerHTML = "";
+    const noms = new Set(EQUIPE.map(a => a.nom));
+    const autres = [...new Set(taches.map(t => t.agent).filter(n => n && !noms.has(n)))]
+      .map(nom => ({ nom, role: "Agent intégré" }));
+    for (const agent of [...EQUIPE, ...autres]) {
+      const siennes = taches.filter(t => t.agent === agent.nom);
+      const enCours = siennes.filter(t => !t.fin).at(-1);
+      const derniere = siennes.at(-1);
+      const finies = siennes.filter(t => t.fin);
+      const tokens = finies.reduce((s, t) => s + (t.tokens || 0), 0);
+      const dernAct = derniere ? (derniere.fin || derniere.debut) : null;
+      const minutes = dernAct ? (Date.now() - new Date(dernAct)) / 60000 : Infinity;
+      const statut = enCours ? ["actif", "Actif"] : minutes < ATTENTE_MIN ? ["attente", "En attente"] : ["inactif", "Inactif"];
+      const t = enCours || derniere;
+      const carte = document.createElement("article");
+      carte.className = "carte";
+      carte.innerHTML = `
+        <h3>${esc(agent.nom)}<span class="statut ${statut[0]}">${statut[1]}</span></h3>
+        <div class="maj">${agent.role}</div>
+        <dl>
+          <dt>Tâche</dt><dd>${enCours ? esc(enCours.tache) : '<span class="vide">aucune en cours</span>'}</dd>
+          <dt>Niveau</dt><dd>${esc(t?.niveau ?? "—")}</dd>
+          <dt>Modèle</dt><dd>${esc(t?.modele ?? "—")}${t?.effort ? " · " + esc(t.effort) : ""}</dd>
+          <dt>Terminées</dt><dd>${finies.length}</dd>
+          <dt>Tokens</dt><dd>${fmt(tokens)}</dd>
+          <dt>Dernière</dt><dd>${heure(dernAct)}</dd>
+        </dl>`;
+      zone.appendChild(carte);
+    }
+  }
+
+  function frise(taches) {
+    const zone = document.getElementById("frise");
+    const fin = Date.now(), debut = fin - 24 * 3600e3;
+    const recentes = taches.filter(t => new Date(t.fin || fin) >= debut);
+    if (!recentes.length) { zone.innerHTML = '<p class="vide">Aucune délégation sur les dernières 24 heures.</p>'; return; }
+    const agents = [...new Set(recentes.map(t => t.agent))];
+    zone.innerHTML = "";
+    for (const nom of agents) {
+      const piste = document.createElement("div");
+      piste.className = "piste";
+      piste.innerHTML = `<span>${esc(nom)}</span><div class="rail"></div>`;
+      const rail = piste.querySelector(".rail");
+      for (const t of recentes.filter(x => x.agent === nom)) {
+        const d = Math.max(debut, +new Date(t.debut)), f = t.fin ? +new Date(t.fin) : fin;
+        const bloc = document.createElement("div");
+        bloc.className = "bloc" + (t.fin ? "" : " en-cours");
+        bloc.style.left = ((d - debut) / (fin - debut) * 100) + "%";
+        bloc.style.width = ((f - d) / (fin - debut) * 100) + "%";
+        const duree = Math.round((f - d) / 60000);
+        bloc.title = `${t.niveau ? "[" + t.niveau + "] " : ""}${t.tache} — ${heure(t.debut)} — ${duree} min`;
+        rail.appendChild(bloc);
+      }
+      zone.appendChild(piste);
+    }
+  }
+
+  async function rafraichir() {
+    const [activite, tokens, etat] = await Promise.all([
+      lireJson("activity.json"), lireJson("tokens.json"), lireTexte("../../ETAT_PROJET.md")
+    ]);
+    const taches = activite?.taches ?? [];
+    cartes(taches);
+    frise(taches);
+    const av = avancement(etat);
+    barre("projet", av ?? 0, av == null ? "inconnu" : av + " %");
+    if (tokens) {
+      const pj = tokens.jour / tokens.budget.jour * 100, ps = tokens.semaine / tokens.budget.semaine * 100;
+      barre("jour", pj, `${Math.round(pj)} % · ${fmt(tokens.jour)} / ${fmt(tokens.budget.jour)}`);
+      barre("semaine", ps, `${Math.round(ps)} % · ${fmt(tokens.semaine)} / ${fmt(tokens.budget.semaine)}`);
+    } else {
+      barre("jour", 0, "en attente de la status line");
+      barre("semaine", 0, "en attente de la status line");
+    }
+    document.getElementById("maj").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR") + " · rafraîchissement toutes les 5 s";
+  }
+
+  rafraichir();
+  setInterval(rafraichir, 5000);
+</script>
+</body>
+</html>

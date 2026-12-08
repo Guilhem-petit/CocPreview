@@ -1,0 +1,316 @@
+# État du projet — Clash Progress
+
+**Dernière mise à jour : 2026-12-08**
+**Dernier commit : feat: comptes par nom d'utilisateur et code à 4 chiffres** — à la demande
+du porteur du projet, plus d'e-mail : un compte = un nom d'utilisateur unique (« Guigui » et
+« guigui » sont le même nom) + un code à 4 chiffres. Rien de personnel n'est conservé. Comme un
+code n'a que 10 000 valeurs, le compte se bloque après 5 codes faux d'affilée (15 min, puis le
+double à chaque nouvel échec, jusqu'à 24 h ; blocage enregistré en base) et une même adresse IP
+est limitée à 30 connexions par quart d'heure. Les anciens comptes par e-mail sont mis de côté
+(tables `_v0`), pas détruits. QA complète 146/146, QA v1 38/38, 101 tests. Commit précédent :
+v1 basée sur la saisie des bâtiments, analyse de capture en pause.
+
+Avancement global de la v1 : 90 %
+`[██████████████████░░]` 90 % (v1 prête à héberger ; restent le SEO technique, l'hébergement
+et l'essai réel de l'import par tag)
+
+## ✅ Fonctionnalités terminées
+- **v1 : saisie des bâtiments uniquement** (`lib/options.ts`) — sans `ANALYSE_IMAGE=1`, aucune
+  trace de l'analyse de capture : ni onglet « Capture + IA », ni envoi d'image, ni démonstration ;
+  accroche, étapes, conseils (« Renseigner ton village plus vite »), FAQ (dont « À quoi sert mon
+  tag joueur ? » quand l'API officielle est configurée), description et JSON-LD parlent de la
+  saisie ; le pied de page ne mentionne plus l'envoi de captures. Une clé Anthropic présente ne
+  rouvre rien. QA dédiée : `node outils/qa/v1.mjs` (38 vérifications à 375, 768 et 1280 px).
+- **Cadrer le village** — à l'import, « Cadrer le village » (conseillé) : le joueur trace la zone
+  du village sur l'aperçu ; elle est envoyée à `/api/analyse` (`zone`, normalisée, contrôlée) et
+  Claude ne lit que les tuiles de cette zone, sans vue d'ensemble. Pendant la vérification, « La
+  zone du village est mal placée ? Recadre-la » : la zone du joueur (`Session.villageZone`) prime
+  sur celle de l'analyse, à l'affichage comme dans la capture envoyée au jeu de données.
+- **Analyse Claude par tuiles** (`lib/vision/tuiles.ts`, `providers/claude.ts`) — 1) vue
+  d'ensemble (village principal ?, HDV, zone constructible, défauts ; aucune détection) ; si ce
+  n'est pas le village principal, on s'arrête là (un seul appel facturé) ; 2) la zone est
+  découpée en `VISION_TUILES` × `VISION_TUILES` tuiles (défaut 2) qui se recouvrent de 25 %,
+  chacune agrandie jusqu'à ×3 aux limites du modèle, analysées en parallèle (catalogue en cache) ;
+  3) boîtes ramenées dans le repère de la capture ; doublons retirés (même type : la boîte
+  entière l'emporte sur celle coupée par un bord ; types différents superposés : le plus sûr, avec
+  le désaccord noté). Une tuile en échec n'annule pas l'analyse : le joueur est prévenu de la
+  partie manquante. La capture est envoyée jusqu'à 4096 px de côté (au lieu des limites du
+  modèle) pour que les tuiles disposent des vrais pixels. Coût : environ 5 appels au lieu d'un.
+- **Rien de ce qu'une analyse a coûté n'est perdu** — `ARCHIVER_ANALYSES=1` (serveur
+  personnel) : chaque analyse est archivée dans `.data/dataset/analyses/` (image, sortie brute du
+  modèle, jetons, coût estimé). Claude renvoie aussi la **zone constructible du village** et des
+  cadres serrés (consigne renforcée, réponse jusqu'à 32 000 jetons pour ne jamais tronquer un
+  gros village). Le coût estimé s'affiche sous le titre (`lib/vision/tarifs.ts`) ; `VISION_EFFORT`
+  permet de dépenser moins.
+- **Cadres ajustables** (`components/CadreEdition.tsx`, `lib/cadre.ts`) — dans la vérification,
+  « Le cadre est mal placé ? Ajuste-le » (déplacer, tirer un coin, ou retracer ; clavier : flèches,
+  Maj + flèches, Entrée, Échap) et tracé immédiat du cadre d'un bâtiment oublié qu'on ajoute. Le
+  cadre du joueur prime partout (affichage, capture envoyée).
+- **Analyses brutes → exemples** : `exporter-dataset.ts --avec-analyses-brutes` ajoute les
+  analyses archivées non vérifiées (lectures sûres seulement, jamais en validation) ; la version
+  vérifiée d'une même capture l'emporte. `npm run eval -- --source archives` mesure Claude en
+  comparant ses analyses archivées à tes corrections, sans le rappeler.
+- **Détecteur de villages propre au site** (`lib/vision/detecteur/`, fournisseurs `detecteur` et
+  `hybride`) — deux réseaux ONNX : un détecteur YOLO repère chaque bâtiment et son **type**
+  (confiance de reconnaissance), un classifieur lit le **niveau** sur le bâtiment découpé
+  (confiance du niveau), limité aux niveaux possibles de ce type à cet HDV. Niveau jamais deviné :
+  type jamais appris ou lecteur qui « voit » un autre bâtiment → niveau à renseigner. L'HDV vient
+  de sa propre détection. Le résultat passe par le même post-traitement que Claude, donc par la
+  même vérification guidée (préremplissage, fiabilité, correction). Mode **hybride** : le
+  détecteur seul quand il est sûr, Claude relit la capture dès qu'un bâtiment est douteux et la
+  fusion garde le meilleur des deux. `VISION_PROVIDER=claude|detecteur|hybride|demo`, avec repli
+  automatique ; le moteur `onnxruntime-node` est facultatif (installé seulement avec un modèle).
+- **Don de captures vérifiées** (`components/Contribution.tsx`, `/api/contribution`) — après la
+  vérification, case d'accord explicite + bouton : la capture et les bâtiments confirmés (type,
+  niveau, cadre) sont enregistrés dans `DATASET_DIR` ; code de suppression (gardé dans le
+  navigateur) et bouton « Retirer ma contribution ». Contrôles : origine, 10 envois par heure,
+  vrai format d'image, dimensions cohérentes avec l'analyse. Désactivable (`COLLECTE_CONTRIBUTIONS=0`).
+- **Chaîne d'entraînement** — `scripts/exporter-dataset.ts` (jeu YOLO pour les captures
+  complètes + découpes par type et niveau, mêmes découpes qu'à l'analyse),
+  `entrainement/entrainer.py` (Colab, GPU ; refuse d'écrire une mesure sans images de
+  validation), `scripts/verifier-detecteur.ts` (essayer un modèle sur une capture),
+  `npm run eval` (`eval/evaluer.ts` : bâtiments retrouvés, type et niveau corrects, ECE, écrit
+  `data/calibration.json` et `eval/RAPPORT_EVAL.md`). Guide : `entrainement/README.md`.
+- **Équipe d'agents** (7) — `.claude/agents/` : chef-de-projet, expert-coc (remplace coach-expert),
+  ingenieur-ia (nouveau), designer-ui, dev-frontend, seo-marketing, qa-testeur ; grille S/M/L
+  dans `AGENTS.md` et `chef-de-projet.md`.
+- **Skills installés** — `.claude/skills/` (voir tableau « qui utilise quoi » dans `AGENTS.md`).
+- **Status line** — `.claude/statusline.py` + `.claude/settings.json` + `.claude/token-budget.json` :
+  barres Jour / Semaine (limites réelles du forfait si fournies, sinon journaux locaux), modèle,
+  effort, agent actif ; ~30–60 ms grâce au cache `.claude/cache/`.
+- **Tableau de bord** — `outils/dashboard/index.html` alimenté par `.claude/hooks/activity.py`
+  (hooks PreToolUse/PostToolUse sur Agent, SubagentStart, SubagentStop, Stop).
+- **Schémas** — `docs/architecture.html`, `docs/parcours-utilisateur.html`,
+  `docs/equipe-agents.html`, générés par `scripts/generer-schemas.py`.
+- **Rapports** — `ETAT_PROJET.md`, `CAHIER_DES_CHARGES.md`, hook `.githooks/pre-commit`.
+
+- **Base de données du jeu** — `data/game/` (expert-coc, niveau L) : HDV 1 à 19, 64 bâtiments,
+  1 117 niveaux dont 895 vérifiés (80,1 %), Pass Or 20 % sourcé, fusions (`mergeFrom`).
+  Sources et limites : `data/game/RAPPORT_DONNEES.md`. Régénération : `scripts/build-game-data.py`.
+  Contrôle : `npm run data:check`.
+- **Moteur de calcul** — `lib/engine/` : chaînes de niveaux, files ouvriers / labo / familiers,
+  fusions (dépendances entre chaînes), Pass Or, potions, livres, taux d'activité, estimation
+  partielle + fourchette haute, hypothèses en français. Borne basse affichée.
+- **Priorisation de la vérification** — `lib/verification/` : seuils vert/orange/rouge/gris,
+  priorité = impact attendu en temps (alternatives × écart de temps restant × confiance du type).
+- **Analyse IA** — `lib/vision/` : interface `VisionProvider`, fournisseur Claude (sortie
+  structurée Zod, repli en cas de refus, coordonnées en pixels sur image redimensionnée),
+  fournisseur de démonstration, calibration (`data/calibration.json`, vide = « non calibré »),
+  post-traitement (cohérence HDV, doublons, bâtiments absents), contrôle qualité d'image.
+- **API** — `app/api/analyse` (capture → analyse), `app/api/calcul` (moteur), `app/api/joueur`
+  (tag → HDV et héros via l'API officielle, si `COC_API_TOKEN`).
+- **Tests** — `tests/` : 28 tests Vitest (moteur, fusions, priorisation, base réelle HDV 1–19,
+  démonstration, niveau impossible retiré).
+
+- **Design** — `DESIGN.md` (UI UX Pro Max + base Spotify d'awesome-design-md + charte or /
+  marron / vert / gris foncé), jetons dans `app/globals.css`, styles du parcours dans
+  `app/analyse.css`. Polices système, aucun asset officiel.
+- **Accueil** — `app/page.tsx` : bouton « ANALYSER MON VILLAGE », import par fichier,
+  glisser-déposer ou photo (`capture="environment"`), HDV et tag joueur facultatifs, démonstration,
+  « Comment ça marche », conseils de capture, FAQ + données structurées (WebApplication, FAQPage).
+- **Import** — `components/Uploader.tsx` : redimensionnement aux limites du modèle de vision avant
+  envoi, contrôle qualité local (taille, netteté, orientation), avertissements non bloquants.
+- **Vérification guidée** — `components/Verification.tsx` : plan cliquable (capture ou plan
+  schématique en démo) avec numéros de priorité, fiche de l'élément (vignette recadrée, score du
+  type et score du niveau séparés, niveaux alternatifs, choix du type et du niveau), Confirmer /
+  Laisser inconnu / Plus tard / Fausse détection, validation groupée des éléments sûrs,
+  bâtiments absents à ajouter, éléments déjà vérifiés. HDV à confirmer si l'IA n'est pas sûre
+  (`components/TownHallConfirm.tsx`).
+- **Résultats** — `components/Resultats.tsx` + `components/Reglages.tsx` : temps, date de fin,
+  estimation complète / partielle avec ses raisons, fourchette haute, progression globale et par
+  catégorie, avec / sans Pass Or, 2 à 6 ouvriers, plus longues améliorations, hypothèses et
+  limites ; réglages ouvriers, Pass Or, potions, livres, rythme de jeu, périmètre. Recalcul
+  immédiat (environ 80 ms pour les 6 variantes d'un HDV 15).
+- **Session et sauvegarde** — `lib/session.ts`, `lib/village.ts` : copie de travail qui survit au
+  rechargement, sauvegarde sur l'appareil à la demande, reprise, export JSON (sans l'image).
+- **Tag joueur** branché dans l'interface (HDV et héros de l'API officielle, prioritaires sur l'IA).
+- **Version gratuite (saisie à la main)** — `lib/saisie.ts`, `components/SaisieManuelle.tsx` :
+  choix de l'HDV par une grille de boutons, liste immédiate des bâtiments de cet HDV (bon nombre
+  d'exemplaires, niveau max), fusions déjà faites, « même niveau pour tous », « cases vides au
+  max », changement d'HDV sans perte, progression de la saisie. 6 tests (`tests/saisie.test.ts`).
+- **Comptes** — `lib/compte/` (dépôt SQLite `node:sqlite`, scrypt, sessions, validation Zod,
+  anti-CSRF, limitation des essais), routes `app/api/compte/*`, page `app/compte`,
+  `components/CompteProvider.tsx` et `EspaceCompte.tsx` : création, connexion, déconnexion,
+  suppression ; village enregistré automatiquement et rouvert à la connexion ; HDV du compte mis
+  en avant et pré-rempli. Depuis le 2026-12-08 : **nom d'utilisateur unique + code à 4 chiffres,
+  sans e-mail** (`lib/compte/regles.ts`), blocage progressif après 5 codes faux, champ code
+  limité à 4 chiffres, rappel de ne pas réutiliser un code de carte bancaire ou de téléphone.
+  9 tests (`tests/compte.test.ts`).
+- **DA v2 inspirée de Clash of Clans** — `DESIGN.md` v2, `app/globals.css`, `app/analyse.css` :
+  en-tête parchemin au bord déchiré, bandeau brun, fond bois, panneaux violets (outil, temps
+  estimé), boutons dorés en relief, boutons noirs en pilule, titres Lilita One cernés de noir,
+  pied de page bleu-vert. Éléments originaux uniquement.
+- **QA** — `outils/qa/parcours.mjs`, rapport `outils/qa/RAPPORT_QA.md`, captures
+  `outils/qa/captures/` : 107/107 vérifications (voies IA en démo, saisie gratuite, comptes).
+
+- **Temps jusqu'à l'HDV 19** — `lib/engine/jusqua-max.ts` : après le temps pour maxer l'HDV
+  actuel, le site simule chaque HDV suivant (amélioration de l'HDV, puis tout maxer, nouveaux
+  bâtiments au niveau 0) jusqu'au dernier HDV de la base ; tableau « HDV par HDV » avec cumul.
+  Résultats mis en cache par version des données, HDV et réglages (calcul ~0,3 s la première fois).
+- **Goulot des ouvriers** — `simulate()` renvoie `bottleneck` : quand la plus longue chaîne de
+  niveaux d'un même bâtiment (souvent un héros) dépasse le travail total ÷ ouvriers, ajouter un
+  ouvrier ne raccourcit plus rien. Le résultat l'explique en nommant le bâtiment.
+
+- **Laboratoire et familiers** — `data/game/research.json` (84 recherches : troupes, troupes
+  noires, sorts, sorts noirs, engins de siège, brigades de l'HDV 19, familiers ; 722 niveaux,
+  59,3 % vérifiés), généré par `scripts/build-research-data.py`. Le moteur compte une recherche à
+  la fois au labo et à la maison des familiers, signale les recherches non renseignées et indique
+  quand le labo fixe la date (`limitingQueue`). Le calcul jusqu'à l'HDV 19 inclut le labo.
+- **Import par tag joueur** — `lib/profil.ts` (lecture de la réponse de l'API, application à la
+  session), `app/api/joueur` (jeton serveur, `COC_API_BASE` pour un relais, limite 30 lectures
+  par minute), `components/ImportTag.tsx`. Depuis l'accueil, un tag ouvre la saisie au bon HDV
+  avec héros, labo et familiers remplis ; dans la saisie, « Actualiser » relit le profil.
+- **Moteur plus rapide** — les étapes « HDV suivants » sont mises en cache par HDV visé : la
+  suite de tests passe de 6,5 s à 1,1 s.
+
+- **DA v3 « vallée »** — décors originaux générés par `scripts/generer-decors.py` dans
+  `public/decor/` : `vallee.svg` (accueil, tout le premier écran), `bord-parchemin.svg` (bord de
+  l'en-tête), `herbe.svg` (fond), `lisiere.svg` (au-dessus du pied de page), pictogrammes des
+  étapes. Nouveau logo (blason doré, flèche de progression). DESIGN.md passe en version 3.
+
+## 🚧 En cours
+- Rien : prochaine étape au choix ci-dessous.
+
+## ⏳ Reste à faire (par priorité)
+v1 (saisie des bâtiments) :
+1. [M] SEO technique et AI SEO (seo-marketing) : URL canonique, `robots.txt`, `sitemap.xml`,
+   `llms.txt`, image Open Graph originale (canvas-design), relecture des textes.
+2. [M] Hébergement : disque persistant pour `.data/` (comptes) ou base hébergée.
+3. [M] Essayer l'import par tag avec une vraie clé de l'API officielle.
+4. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
+5. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
+   avant de les intégrer au calcul. Attendre le niveau du laboratoire avant ses recherches.
+6. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
+   Open Graph tirée de la vallée.
+
+Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
+- [M] Essayer l'analyse par tuiles et le cadrage du village avec une vraie capture.
+- [M] Images de référence tirées des corrections du joueur, jointes à l'analyse Claude.
+- [M] Générateur de faux villages : découper automatiquement les bâtiments vérifiés et les
+   fonds d'herbe (dans la zone du village), puis assembler des milliers de villages artificiels
+   pour l'entraînement.
+- [L] Entraîner le premier détecteur : récolter des captures vérifiées (analyse Claude +
+   vérification + don), exporter, entraîner sur Colab, installer le paquet en mode `hybride`,
+   puis mesurer et calibrer avec `npm run eval` sur des captures jamais vues (`eval/captures/`).
+   Il faut quelques centaines de captures complètes pour les cadres, et beaucoup plus pour lire
+   tous les niveaux.
+
+## 🐞 Bugs connus
+- Limite connue (choix du 2026-12-08) : un code oublié ne peut pas être récupéré (aucun e-mail) ;
+  le joueur crée un nouveau compte. Quelqu'un qui essaie volontairement des codes faux peut
+  bloquer un compte quelques heures (prix à payer pour qu'on ne puisse pas deviner le code).
+- 2026-12-07 : première analyse réussie mais très incomplète (16 bâtiments, aucun niveau lu,
+  murs du centre pris pour « une grille de pièges ou de pièces d'or »). Cause : village entier
+  trop petit dans une seule image. Corrigé par l'analyse par tuiles ; à confirmer sur une capture
+  réelle (nombre de bâtiments relevés, niveaux, coût).
+- 2026-12-07 : première vraie analyse → « Erreur inattendue » : requête non diffusée avec
+  `max_tokens` 32 000, refusée par le SDK avant envoi (aucun coût). Corrigé (streaming) ;
+  vérifié avec une fausse clé (la requête atteint l'API : 401 attendu).
+- 2026-12-07 : `.env.example` avait été supprimé par un commit manuel ; restauré. Vérifié :
+  aucune clé dans l'historique distant, `.env.local` jamais suivi.
+- Aucun bug connu dans le code. Corrigé pendant la QA : le mur était classé « défense » dans
+  les données (il aurait été exigé un par un parmi les absents) ; voir `outils/qa/RAPPORT_QA.md`.
+- Données à confirmer (non bloquant, signalé dans les hypothèses) : 222 niveaux non recoupés
+  (surtout HDV 19), nombre de gardiens à l'HDV 19, Établi de défenses, HDV requis de la Tour
+  artificière, rôle exact des ouvriers pour les héros.
+
+## 📝 Choix faits sans te demander
+- **Détecteur en deux réseaux** (cadres + type, puis niveau sur la découpe) plutôt qu'un seul
+  réseau à « type × niveau » classes : les deux scores restent distincts et le lecteur de niveaux
+  profite de toutes les captures, même incomplètes.
+- **ONNX + `onnxruntime-node`** (CPU, sur le serveur) : la capture ne quitte pas le serveur en
+  mode `detecteur` ; dépendance facultative (≈ 300 Mo) installée seulement avec un modèle.
+  `sharp` devient une dépendance directe (préparation des images).
+- **Seule une capture « complète »** (tout vérifié ou écarté, aucun bâtiment ajouté à la main)
+  entraîne le détecteur de cadres : un bâtiment non encadré serait appris comme du décor.
+- **Collecte active par défaut** mais toujours sur action du joueur (case + bouton) ; les
+  captures sont stockées hors git (`.data/dataset/`), les modèles aussi (`modeles/`).
+- **Import par tag** : les bâtiments ne sont pas dans l'API officielle, ils restent à saisir (ou à
+  lire sur la capture). Une unité absente du profil alors que d'autres du même groupe y sont est
+  comptée « pas encore débloquée » ; si tout un groupe manque (ex. brigades), rien n'est deviné.
+- **Laboratoire** : une recherche est supposée possible dès que l'HDV la débloque (le niveau du
+  laboratoire n'est pas encore attendu). Affiché dans les hypothèses.
+- **5 ou 6 ouvriers donnent parfois le même temps : ce n'est pas un bug.** Les niveaux d'un même
+  bâtiment s'enchaînent un par un ; si un héros demande 95 jours d'affilée, aucun ouvrier en plus
+  ne peut finir avant. Le site l'explique désormais au lieu de le cacher.
+- **Temps jusqu'à l'HDV 19** : chaque HDV est supposé maxé avant de passer au suivant (murs
+  exclus) ; mêmes ouvriers, Pass Or et rythme pour tous les HDV ; potions et livres comptés
+  seulement pour l'HDV actuel. Ces hypothèses sont affichées sous le tableau.
+- **Méthode reprise du Projet HG, produit remplacé** : `PROMPT.md` (Projet HG) sert pour la
+  méthode (phase 0, agents, rapports) ; le produit suit ton `.txt`, copié dans
+  `docs/cahier-initial-clash-progress.txt` et détaillé dans `CAHIER_DES_CHARGES.md`.
+- **Stack Next.js + TypeScript** au lieu du HTML/JS vanilla du Projet HG : l'analyse d'image
+  exige un back-end (clé d'API côté serveur), et ton cahier des charges propose Next.js.
+- **Agents** : `coach-expert` → `expert-coc` ; ajout de `ingenieur-ia` (vision, calibration).
+  `dev-frontend` couvre aussi les routes d'API et le moteur.
+- **Skills copiés depuis les dépôts GitHub** (clone `--depth 1`) plutôt que par les installeurs
+  `npx`/`npm -g` : même contenu, sans modification globale de la machine. Versions (commit) :
+  ui-ux-pro-max-skill `ad81b31`, awesome-design-md `7bbe41f`, taste-skill `952435f`,
+  anti-slop `aff9f88`, awesome-claude-skills `be2a406`, agent-skills `5a37a63`,
+  playwright-cli `bca79d3`, marketingskills `b985a4d`, caveman `c1b12c1`, skills `fc1cc73`,
+  diagram-design `bba73a8`.
+- **Taste Skill sans son dossier `assets/`** (38 Mo d'exemples) pour garder le dépôt léger ;
+  à réinstaller avec `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"` si besoin.
+- **Caveman : seul le skill « Say less »** (`caveman`) est installé. Les autres parties
+  (proxy « Read less », « Auto », « Blocks », badge de status line) ne sont pas activées : elles
+  modifient la configuration globale et compressent les lectures, ce qui sort du cadre
+  « échanges internes uniquement ».
+- **Skills listés « à la demande » dans chaque agent** (et non dans le champ `skills:` du
+  frontmatter, qui injecte tout le contenu au démarrage) pour respecter l'économie de contexte.
+- **Status line** : la doc officielle fournit `rate_limits.five_hour` et `rate_limits.seven_day`
+  (abonnés Pro/Max) mais pas de limite journalière. La barre « Semaine » utilise donc la limite
+  réelle quand elle existe ; la barre « Jour » utilise toujours les journaux locaux et le budget ;
+  une ligne « 5 h » s'ajoute quand la limite réelle est fournie. Script en Python (pas de `jq`
+  requis). Rafraîchissement toutes les 30 s.
+- **Tokens comptés** = entrée + sortie + création de cache + lecture de cache, comme demandé ;
+  la lecture de cache pèse lourd, d'où des totaux élevés par rapport au budget par défaut.
+- **Tableau de bord** : `activity.json` et `tokens.json` sont ignorés par git (données locales).
+  Le niveau S/M/L est lu dans le préfixe de la description de délégation (`[M] …`).
+- **Schémas** : habillage diagram-design personnalisé par jetons collés (papier crème, encre
+  brune, accent or assombri pour le contraste), générés par script pour rester à jour.
+- **DESIGN.md source** : base `spotify` d'awesome-design-md (thème sombre « le contenu
+  d'abord », une seule couleur d'accent fonctionnelle), à fusionner avec la charte or / marron /
+  vert / gris foncé à l'étape design.
+- **Push** : fait le 2026-12-07 à ta demande, sur la branche `claude/epic-gates-fjvuoh`
+  (`PROMPT.md` demandait au départ de ne pas pousser).
+- **Fusions** : une fusion restante (ex. Tour multi-archères) est comptée dans l'estimation
+  centrale et démarre quand ses bâtiments sources sont au maximum ; on suppose qu'une fusion
+  absente de la capture n'est pas encore faite.
+- **Hôtel de Ville** : « maxer l'HDV » n'inclut jamais le passage à l'HDV suivant.
+- **Héros** : comptés par défaut (périmètre modifiable) ; labo et familiers désactivés tant que
+  `research.json` est vide (signalé comme estimation partielle s'ils sont demandés).
+- **Potions** : supposées utilisées quand tous les ouvriers travaillent (gain de 9 h chacune).
+- **Livres de construction** : appliqués aux plus longues améliorations.
+- **Modèle de vision par défaut** : `claude-opus-5-5`, effort `high`, repli automatique en cas
+  de refus ; modifiable via `VISION_MODEL`.
+
+- **Interface sur une seule page** (`/`) avec étapes import → analyse → Vérifier / Résultats,
+  plutôt que plusieurs pages : l'état (image, corrections) reste en mémoire sans aller-retour serveur.
+- **Vérification** : choisir un niveau dans la liste vaut confirmation ; l'élément reste affiché
+  (bouton « Suivant ») pour que le joueur voie l'effet. « Laisser inconnu » garde le niveau
+  inconnu : il sort de la file mais reste exclu de l'estimation centrale.
+- **Murs** : exclus du plan et de la file de vérification (sans durée, ils ne changent pas le
+  temps) ; leur nombre est indiqué sous le plan.
+- **Scores affichés** : toujours ceux de l'IA (même après correction, avec la mention « Corrigé
+  par toi »), jamais un 100 % fabriqué.
+- **Laboratoire et familiers** : cases désactivées avec « données à venir » tant que
+  `research.json` est vide.
+- **Captures QA en JPEG** (qualité 80) pour limiter le poids du dépôt (4,4 Mo par passage).
+- **Voie par défaut** : « Capture + IA » si une clé est configurée, sinon « À la main ».
+- **Saisie manuelle** : sélecteurs natifs (rapides au pouce sur mobile) plutôt que des champs
+  numériques ; « ? » par défaut pour ne jamais présenter un niveau non saisi comme connu.
+- **Base des comptes** : SQLite intégré à Node (`node:sqlite`, aucune dépendance native à
+  compiler), d'où Node ≥ 22.13. Derrière une classe `Depot` pour pouvoir passer à une base hébergée.
+- **Sessions** : cookie httpOnly opaque (pas de JWT) stocké sous forme d'empreinte, 30 jours.
+- **Enregistrement automatique** du village 800 ms après la dernière modification, sans l'image.
+- **Sans compte**, la sauvegarde locale (navigateur) reste disponible comme avant.
+- **Police Lilita One** (OFL) installée via `@fontsource` : auto-hébergée, aucune requête vers
+  Google. Remplace la règle « polices système uniquement » de DESIGN.md v1.
+- **Textes d'interface et FAQ** rédigés directement (pas encore relus par seo-marketing).
+
+## 🔁 Placeholders à remplacer
+- `IMAGE_TO_CODE_REPO` : l'URL du dépôt Image-to-Code n'était pas renseignée dans `PROMPT.md`
+  (« [COLLE ICI L'URL DU DÉPÔT] ») → skill non installé.
+- `ANTHROPIC_API_KEY` (analyse IA) et `COC_API_TOKEN` (API officielle, tag joueur) : à fournir
+  dans `.env.local` (jamais commités).
+- Nom de domaine et URL canonique du site (SEO) : à définir.

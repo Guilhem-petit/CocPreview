@@ -1,0 +1,146 @@
+OK  375px : sans IA, la saisie gratuite est proposée d'abord
+OK  375px : bouton ANALYSER MON VILLAGE visible
+OK  375px : accueil sans défilement horizontal
+OK  375px : données structurées présentes
+OK  375px : aperçu de la capture affiché
+OK  375px : avertissement de qualité affiché
+OK  375px : démonstration annoncée
+OK  375px : vérification sans défilement horizontal
+OK  375px : l'élément non reconnu passe en premier
+OK  375px : confirmation impossible sans niveau
+OK  375px : la correction retire l'élément de la file (149 → 148)
+OK  375px : « Laisser inconnu » sort l'élément de la file (147 restants)
+OK  375px : « Confirmer » valide l'élément (147 → 146)
+OK  375px : validation groupée des éléments sûrs (97 restants)
+OK  375px : temps estimé affiché (112 j 20 h)
+OK  375px : estimation partielle signalée (absents et inconnus)
+OK  375px : 6 ouvriers recalcule le temps (112 j 20 h → 94 j)
+OK  375px : le Pass Or recalcule le temps (94 j → 75 j 4 h)
+OK  375px : résultats sans défilement horizontal
+OK  375px : la session survit au rechargement
+OK  375px : la sauvegarde est proposée à la reprise
+OK  375px : le focus revient sur le titre après « Nouvelle analyse »
+OK  375px : lien d'évitement au clavier
+OK  375px : HDV 12 → 155 cases de niveau affichées
+OK  375px : saisie sans défilement horizontal
+OK  375px : « cases vides au max » remplit tout
+OK  375px : village saisi au max → « Déjà maxé »
+OK  375px : résultat marqué « saisi à la main »
+OK  375px : temps pour tout maxer jusqu'à l'HDV 19 affiché (1258 j 2 h)
+OK  375px : détail HDV par HDV (12 → 19)
+OK  375px : résultats de la saisie sans défilement horizontal
+OK  375px : un canon au niveau 1 → 2 j 22 h
+OK  375px : changer d'HDV met la liste à jour
+OK  375px : les nouveaux exemplaires de l'HDV 13 sont à renseigner
+OK  375px : aucune erreur console
+OK  768px : sans IA, la saisie gratuite est proposée d'abord
+OK  768px : bouton ANALYSER MON VILLAGE visible
+OK  768px : accueil sans défilement horizontal
+OK  768px : données structurées présentes
+OK  768px : aperçu de la capture affiché
+OK  768px : avertissement de qualité affiché
+OK  768px : démonstration annoncée
+OK  768px : vérification sans défilement horizontal
+OK  768px : l'élément non reconnu passe en premier
+OK  768px : confirmation impossible sans niveau
+OK  768px : la correction retire l'élément de la file (149 → 148)
+OK  768px : « Laisser inconnu » sort l'élément de la file (147 restants)
+OK  768px : « Confirmer » valide l'élément (147 → 146)
+OK  768px : validation groupée des éléments sûrs (97 restants)
+OK  768px : temps estimé affiché (112 j 20 h)
+OK  768px : estimation partielle signalée (absents et inconnus)
+OK  768px : 6 ouvriers recalcule le temps (112 j 20 h → 94 j)
+OK  768px : le Pass Or recalcule le temps (94 j → 75 j 4 h)
+OK  768px : résultats sans défilement horizontal
+OK  768px : la session survit au rechargement
+OK  768px : la sauvegarde est proposée à la reprise
+OK  768px : le focus revient sur le titre après « Nouvelle analyse »
+OK  768px : lien d'évitement au clavier
+OK  768px : HDV 12 → 155 cases de niveau affichées
+OK  768px : saisie sans défilement horizontal
+OK  768px : « cases vides au max » remplit tout
+OK  768px : village saisi au max → « Déjà maxé »
+OK  768px : résultat marqué « saisi à la main »
+OK  768px : temps pour tout maxer jusqu'à l'HDV 19 affiché (1258 j 2 h)
+OK  768px : détail HDV par HDV (12 → 19)
+OK  768px : résultats de la saisie sans défilement horizontal
+OK  768px : un canon au niveau 1 → 2 j 22 h
+OK  768px : changer d'HDV met la liste à jour
+OK  768px : les nouveaux exemplaires de l'HDV 13 sont à renseigner
+OK  768px : aucune erreur console
+OK  1280px : sans IA, la saisie gratuite est proposée d'abord
+OK  1280px : bouton ANALYSER MON VILLAGE visible
+OK  1280px : accueil sans défilement horizontal
+OK  1280px : données structurées présentes
+OK  1280px : aperçu de la capture affiché
+OK  1280px : avertissement de qualité affiché
+OK  1280px : démonstration annoncée
+OK  1280px : vérification sans défilement horizontal
+OK  1280px : l'élément non reconnu passe en premier
+OK  1280px : confirmation impossible sans niveau
+OK  1280px : la correction retire l'élément de la file (149 → 148)
+OK  1280px : « Laisser inconnu » sort l'élément de la file (147 restants)
+OK  1280px : « Confirmer » valide l'élément (147 → 146)
+OK  1280px : validation groupée des éléments sûrs (97 restants)
+OK  1280px : temps estimé affiché (112 j 20 h)
+OK  1280px : estimation partielle signalée (absents et inconnus)
+OK  1280px : 6 ouvriers recalcule le temps (112 j 20 h → 94 j)
+OK  1280px : le Pass Or recalcule le temps (94 j → 75 j 4 h)
+OK  1280px : résultats sans défilement horizontal
+OK  1280px : la session survit au rechargement
+OK  1280px : la sauvegarde est proposée à la reprise
+OK  1280px : le focus revient sur le titre après « Nouvelle analyse »
+OK  1280px : lien d'évitement au clavier
+OK  1280px : HDV 12 → 155 cases de niveau affichées
+OK  1280px : saisie sans défilement horizontal
+OK  1280px : « cases vides au max » remplit tout
+OK  1280px : village saisi au max → « Déjà maxé »
+OK  1280px : résultat marqué « saisi à la main »
+OK  1280px : temps pour tout maxer jusqu'à l'HDV 19 affiché (1258 j 2 h)
+OK  1280px : détail HDV par HDV (12 → 19)
+OK  1280px : résultats de la saisie sans défilement horizontal
+OK  1280px : un canon au niveau 1 → 2 j 22 h
+OK  1280px : changer d'HDV met la liste à jour
+OK  1280px : les nouveaux exemplaires de l'HDV 13 sont à renseigner
+OK  1280px : aucune erreur console
+OK  375px : tag mal formé refusé avec une explication
+OK  375px : tag inconnu → « Aucun joueur avec ce tag »
+OK  375px : tag importé → saisie ouverte directement à l'HDV 15
+OK  375px : niveau de la Reine des archères lu dans le profil (90)
+OK  375px : laboratoire coché automatiquement
+OK  375px : niveau du Dragon lu dans le profil (7)
+OK  375px : les niveaux venus du profil sont marqués « profil »
+OK  375px : les bâtiments restent à saisir (pas dans l'API)
+OK  375px : saisie avec labo sans défilement horizontal
+OK  375px : le labo est désigné comme ce qui fixe la date
+OK  375px : labo limitant → 5 et 6 ouvriers donnent le même temps (19 j 12 h)
+OK  375px : aucune erreur dans la page
+OK  1280px : tag mal formé refusé avec une explication
+OK  1280px : tag inconnu → « Aucun joueur avec ce tag »
+OK  1280px : tag importé → saisie ouverte directement à l'HDV 15
+OK  1280px : niveau de la Reine des archères lu dans le profil (90)
+OK  1280px : laboratoire coché automatiquement
+OK  1280px : niveau du Dragon lu dans le profil (7)
+OK  1280px : les niveaux venus du profil sont marqués « profil »
+OK  1280px : les bâtiments restent à saisir (pas dans l'API)
+OK  1280px : saisie avec labo sans défilement horizontal
+OK  1280px : le labo est désigné comme ce qui fixe la date
+OK  1280px : labo limitant → 5 et 6 ouvriers donnent le même temps (19 j 12 h)
+OK  1280px : aucune erreur dans la page
+OK  import par tag : l'API n'est appelée que pour un tag bien formé (4 appels, 4 attendus)
+OK  compte : aucun champ e-mail
+OK  compte : le code n'accepte que des chiffres
+OK  compte : code de 3 chiffres refusé
+OK  compte : code limité à 4 chiffres
+OK  compte : création puis connexion automatique
+OK  compte : cookie de session httpOnly et SameSite=Lax
+OK  compte : village enregistré automatiquement
+OK  compte : un nom déjà pris (même en minuscules) est refusé
+OK  compte : mauvais code refusé
+OK  compte : à la connexion, le village HDV 11 se rouvre tout seul
+OK  compte : les niveaux enregistrés sont bien revenus
+OK  compte : ton HDV est mis en avant pour une nouvelle saisie
+OK  compte : déconnexion
+OK  compte : après suppression, la connexion est refusée
+OK  compte : écriture depuis un autre site refusée
+OK  compte : bloqué après 5 codes faux, même le bon code est refusé (401,401,401,401,429,429)
