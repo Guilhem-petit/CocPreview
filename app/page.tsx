@@ -62,7 +62,7 @@ const FAQ_SAISIE = [
   },
   {
     q: "Mes niveaux sont-ils conservés ?",
-    r: "Ils restent dans ton navigateur. Tu peux les sauvegarder sur ton appareil, les exporter, ou créer un compte pour les retrouver partout (e-mail, mot de passe chiffré et village uniquement ; suppression possible à tout moment).",
+    r: "Ils restent dans ton navigateur. Tu peux les sauvegarder sur ton appareil, les exporter, ou créer un compte pour les retrouver partout : un nom d'utilisateur et un code à 4 chiffres suffisent, sans e-mail (seuls ton nom, ton code chiffré et ton village sont conservés ; suppression possible à tout moment).",
   },
   {
     q: "Le Pass Or et le nombre d'ouvriers sont-ils pris en compte ?",

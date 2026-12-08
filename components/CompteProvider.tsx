@@ -9,7 +9,7 @@ import type { Session } from "@/lib/session";
 
 export interface EtatCompte {
   chargement: boolean;
-  compte: { email: string } | null;
+  compte: { nom: string } | null;
   /** Village enregistré sur le compte (null si aucun). */
   village: Session | null;
 }
@@ -53,8 +53,8 @@ export function BoutonCompte() {
   const { chargement, compte } = useCompte();
   if (chargement) return <span className="btn-compte is-loading" aria-hidden="true" />;
   return compte ? (
-    <Link href="/compte" className="btn-compte" aria-label={`Mon compte (${compte.email})`}>
-      <span className="avatar" aria-hidden="true">{compte.email[0]?.toUpperCase()}</span>
+    <Link href="/compte" className="btn-compte" aria-label={`Mon compte (${compte.nom})`}>
+      <span className="avatar" aria-hidden="true">{compte.nom[0]?.toUpperCase()}</span>
       <span className="btn-compte-label">Mon compte</span>
     </Link>
   ) : (

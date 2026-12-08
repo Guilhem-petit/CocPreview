@@ -240,8 +240,8 @@ try {
 
   // Comptes : création, enregistrement automatique, reconnexion ailleurs, déconnexion, suppression.
   {
-    const email = `qa-${Date.now()}@exemple.fr`;
-    const mdp = "motdepasse-qa-1";
+    const nom = `QA${Date.now().toString(36)}`;
+    const code = "4821";
     const appareil = async () => {
       const c = await browser.newContext({ viewport: { width: 375, height: 900 }, deviceScaleFactor: 2 });
       c.setDefaultTimeout(10000);
@@ -251,11 +251,15 @@ try {
     const p = await a.newPage();
     await p.goto(`${BASE}/compte`);
     await p.getByRole("tab", { name: "Nouveau compte" }).click();
-    await p.getByLabel("Adresse e-mail").fill(email);
-    await p.getByLabel("Mot de passe", { exact: true }).fill("court");
+    ok(await p.getByLabel(/e-mail/i).count() === 0, "compte : aucun champ e-mail");
+    await p.getByLabel("Nom d'utilisateur").fill(nom);
+    await p.getByLabel("Code à 4 chiffres").fill("1a23");
+    ok(await p.getByLabel("Code à 4 chiffres").inputValue() === "123", "compte : le code n'accepte que des chiffres");
     await p.getByRole("button", { name: "Créer mon compte" }).click();
-    ok(await p.getByLabel("Mot de passe", { exact: true }).evaluate((el) => !el.validity.valid), "compte : mot de passe trop court refusé");
-    await p.getByLabel("Mot de passe", { exact: true }).fill(mdp);
+    ok(await p.getByLabel("Code à 4 chiffres").evaluate((el) => !el.validity.valid), "compte : code de 3 chiffres refusé");
+    await p.getByLabel("Code à 4 chiffres").fill("482199");
+    ok(await p.getByLabel("Code à 4 chiffres").inputValue() === "4821", "compte : code limité à 4 chiffres");
+    await p.getByLabel("Code à 4 chiffres").fill(code);
     await p.screenshot({ path: `${OUT}compte-375.jpg`, fullPage: false, type: "jpeg", quality: 80 });
     await p.getByRole("button", { name: "Créer mon compte" }).click();
     await p.getByRole("link", { name: /Mon compte/ }).waitFor();
@@ -274,12 +278,19 @@ try {
     const b2 = await appareil();
     const q = await b2.newPage();
     await q.goto(`${BASE}/compte`);
-    await q.getByLabel("Adresse e-mail").fill(email);
-    await q.getByLabel("Mot de passe", { exact: true }).fill("mauvais-mdp");
+    // Le même nom, en minuscules, ne peut pas être repris par quelqu'un d'autre.
+    await q.getByRole("tab", { name: "Nouveau compte" }).click();
+    await q.getByLabel("Nom d'utilisateur").fill(nom.toLowerCase());
+    await q.getByLabel("Code à 4 chiffres").fill("1111");
+    await q.getByRole("button", { name: "Créer mon compte" }).click();
+    ok(await q.getByText("Ce nom d'utilisateur est déjà pris : choisis-en un autre.").waitFor().then(() => true, () => false),
+      "compte : un nom déjà pris (même en minuscules) est refusé");
+    await q.getByRole("tab", { name: "J'ai un compte" }).click();
+    await q.getByLabel("Nom d'utilisateur").fill(nom.toLowerCase());
+    await q.getByLabel("Code à 4 chiffres").fill("0000");
     await q.getByRole("button", { name: "Se connecter" }).click();
-    ok(await q.getByText("E-mail ou mot de passe incorrect.").isVisible().catch(() => false)
-      || await q.getByText("E-mail ou mot de passe incorrect.").waitFor().then(() => true, () => false), "compte : mauvais mot de passe refusé");
-    await q.getByLabel("Mot de passe", { exact: true }).fill(mdp);
+    ok(await q.getByText("Nom d'utilisateur ou code incorrect.").waitFor().then(() => true, () => false), "compte : mauvais code refusé");
+    await q.getByLabel("Code à 4 chiffres").fill(code);
     await q.getByRole("button", { name: "Se connecter" }).click();
     await q.getByRole("heading", { name: /HDV 11/ }).waitFor();
     ok(true, "compte : à la connexion, le village HDV 11 se rouvre tout seul");
@@ -295,18 +306,26 @@ try {
     ok(true, "compte : déconnexion");
     // Reconnexion puis suppression du compte.
     await q.goto(`${BASE}/compte`);
-    await q.getByLabel("Adresse e-mail").fill(email);
-    await q.getByLabel("Mot de passe", { exact: true }).fill(mdp);
+    await q.getByLabel("Nom d'utilisateur").fill(nom);
+    await q.getByLabel("Code à 4 chiffres").fill(code);
     await q.getByRole("button", { name: "Se connecter" }).click();
     await q.getByRole("link", { name: /Mon compte/ }).waitFor();
     await q.goto(`${BASE}/compte`);
     q.once("dialog", (d) => d.accept());
     await q.getByRole("button", { name: "Supprimer mon compte" }).click();
     await q.getByRole("link", { name: "Se connecter" }).waitFor();
-    const r = await q.request.post(`${BASE}/api/compte/connexion`, { data: { email, motDePasse: mdp } });
+    const r = await q.request.post(`${BASE}/api/compte/connexion`, { data: { nom, code } });
     ok(r.status() === 401, "compte : après suppression, la connexion est refusée");
     const pirate = await q.request.put(`${BASE}/api/compte/village`, { data: {}, headers: { origin: "https://pirate.test" } });
     ok(pirate.status() === 403, "compte : écriture depuis un autre site refusée");
+    // Deviner un code : bloqué après 5 codes faux d'affilée, même avec le bon code ensuite.
+    const cible = `Cible${Date.now().toString(36)}`;
+    await q.request.post(`${BASE}/api/compte/inscription`, { data: { nom: cible, code: "7777" } });
+    const statuts = [];
+    for (const essai of ["0001", "0002", "0003", "0004", "0005", "7777"]) {
+      statuts.push((await q.request.post(`${BASE}/api/compte/connexion`, { data: { nom: cible, code: essai } })).status());
+    }
+    ok(statuts.join(",") === "401,401,401,401,429,429", `compte : bloqué après 5 codes faux, même le bon code est refusé (${statuts.join(",")})`);
     await b2.close();
   }
 } catch (e) {

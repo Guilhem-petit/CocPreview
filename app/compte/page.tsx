@@ -3,7 +3,7 @@ import { EspaceCompte } from "@/components/EspaceCompte";
 
 export const metadata: Metadata = {
   title: "Mon compte — Clash Progress",
-  description: "Crée un compte avec ton e-mail pour retrouver ton village et ton HDV à chaque visite.",
+  description: "Crée un compte avec un nom d'utilisateur et un code à 4 chiffres pour retrouver ton village et ton HDV à chaque visite.",
   robots: { index: false },
 };
 

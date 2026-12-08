@@ -1,11 +1,14 @@
-/** Validation des entrées des routes de compte (e-mail, mot de passe, village sauvegardé). */
+/** Validation des entrées des routes de compte (nom d'utilisateur, code, village sauvegardé). */
 import { z } from "zod";
 import { GAME_DATA } from "../game-data";
-import { MDP_MAX, MDP_MIN } from "./mots-de-passe";
+import { CODE_LONGUEUR, CODE_MOTIF, NOM_MAX, NOM_MIN, NOM_MOTIF } from "./regles";
 
 export const IdentifiantsSchema = z.object({
-  email: z.string().trim().toLowerCase().max(254).email("Adresse e-mail invalide."),
-  motDePasse: z.string().min(MDP_MIN, `Mot de passe : ${MDP_MIN} caractères minimum.`).max(MDP_MAX),
+  nom: z.string().trim()
+    .min(NOM_MIN, `Nom d'utilisateur : ${NOM_MIN} caractères minimum.`)
+    .max(NOM_MAX, `Nom d'utilisateur : ${NOM_MAX} caractères maximum.`)
+    .regex(NOM_MOTIF, "Nom d'utilisateur : lettres, chiffres, tiret, point ou tiret bas uniquement (pas d'espace)."),
+  code: z.string().regex(CODE_MOTIF, `Le code doit faire exactement ${CODE_LONGUEUR} chiffres.`),
 });
 
 const ItemSchema = z.object({

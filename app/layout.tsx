@@ -71,8 +71,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               détecteur du site ou transmise au service d&apos;analyse d&apos;image (Anthropic) le temps de
               l&apos;analyse ; Clash Progress ne la conserve pas, sauf si tu choisis de la donner, vérifiée, pour
               entraîner son détecteur (retrait possible à tout moment avec ton code de suppression).</>}{" "}Ta
-              sauvegarde reste dans ton navigateur, ou sur ton compte si tu en crées un (e-mail, mot de passe
-              chiffré et village uniquement ; suppression possible à tout moment).
+              sauvegarde reste dans ton navigateur, ou sur ton compte si tu en crées un (nom d&apos;utilisateur,
+              code chiffré et village uniquement, aucune adresse e-mail ; suppression possible à tout moment).
             </p>
           </div>
         </footer>

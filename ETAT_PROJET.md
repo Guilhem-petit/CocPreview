@@ -1,19 +1,18 @@
 # État du projet — Clash Progress
 
-**Dernière mise à jour : 2026-12-07**
-**Dernier commit : feat: v1 basée sur la saisie des bâtiments, analyse de capture en pause** —
-décision du porteur du projet (2026-12-08) : lancer une v1 sans proposer l'analyse de capture,
-trop peu fiable en l'état (16 bâtiments sur 150 relevés, aucun niveau lu). L'accueil ne propose
-plus que la saisie (choix de l'HDV, ou tag joueur pour les héros, le labo et les familiers) ;
-textes, FAQ, conseils, description et données structurées réécrits ; `/api/analyse` et
-`/api/contribution` répondent 404. Tout le code de l'analyse reste en place et testé : il se
-réactive avec `ANALYSE_IMAGE=1`. Corrigé au passage : la page de résultats débordait de 2 px à
-375 px quand il restait du travail (QA v1 38/38, QA complète avec l'analyse réactivée 141/141,
-99 tests).
+**Dernière mise à jour : 2026-12-08**
+**Dernier commit : feat: comptes par nom d'utilisateur et code à 4 chiffres** — à la demande
+du porteur du projet, plus d'e-mail : un compte = un nom d'utilisateur unique (« Guigui » et
+« guigui » sont le même nom) + un code à 4 chiffres. Rien de personnel n'est conservé. Comme un
+code n'a que 10 000 valeurs, le compte se bloque après 5 codes faux d'affilée (15 min, puis le
+double à chaque nouvel échec, jusqu'à 24 h ; blocage enregistré en base) et une même adresse IP
+est limitée à 30 connexions par quart d'heure. Les anciens comptes par e-mail sont mis de côté
+(tables `_v0`), pas détruits. QA complète 146/146, QA v1 38/38, 101 tests. Commit précédent :
+v1 basée sur la saisie des bâtiments, analyse de capture en pause.
 
 Avancement global de la v1 : 90 %
-`[██████████████████░░]` 90 % (v1 prête à héberger ; restent le SEO technique, l'hébergement,
-le mot de passe oublié et l'essai réel de l'import par tag)
+`[██████████████████░░]` 90 % (v1 prête à héberger ; restent le SEO technique, l'hébergement
+et l'essai réel de l'import par tag)
 
 ## ✅ Fonctionnalités terminées
 - **v1 : saisie des bâtiments uniquement** (`lib/options.ts`) — sans `ANALYSE_IMAGE=1`, aucune
@@ -133,7 +132,10 @@ le mot de passe oublié et l'essai réel de l'import par tag)
   anti-CSRF, limitation des essais), routes `app/api/compte/*`, page `app/compte`,
   `components/CompteProvider.tsx` et `EspaceCompte.tsx` : création, connexion, déconnexion,
   suppression ; village enregistré automatiquement et rouvert à la connexion ; HDV du compte mis
-  en avant et pré-rempli. 7 tests (`tests/compte.test.ts`).
+  en avant et pré-rempli. Depuis le 2026-12-08 : **nom d'utilisateur unique + code à 4 chiffres,
+  sans e-mail** (`lib/compte/regles.ts`), blocage progressif après 5 codes faux, champ code
+  limité à 4 chiffres, rappel de ne pas réutiliser un code de carte bancaire ou de téléphone.
+  9 tests (`tests/compte.test.ts`).
 - **DA v2 inspirée de Clash of Clans** — `DESIGN.md` v2, `app/globals.css`, `app/analyse.css` :
   en-tête parchemin au bord déchiré, bandeau brun, fond bois, panneaux violets (outil, temps
   estimé), boutons dorés en relief, boutons noirs en pilule, titres Lilita One cernés de noir,
@@ -175,11 +177,10 @@ v1 (saisie des bâtiments) :
    `llms.txt`, image Open Graph originale (canvas-design), relecture des textes.
 2. [M] Hébergement : disque persistant pour `.data/` (comptes) ou base hébergée.
 3. [M] Essayer l'import par tag avec une vraie clé de l'API officielle.
-4. [M] Mot de passe oublié et vérification de l'e-mail.
-5. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
-6. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
+4. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
+5. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
    avant de les intégrer au calcul. Attendre le niveau du laboratoire avant ses recherches.
-7. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
+6. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
    Open Graph tirée de la vallée.
 
 Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
@@ -195,6 +196,9 @@ Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
    tous les niveaux.
 
 ## 🐞 Bugs connus
+- Limite connue (choix du 2026-12-08) : un code oublié ne peut pas être récupéré (aucun e-mail) ;
+  le joueur crée un nouveau compte. Quelqu'un qui essaie volontairement des codes faux peut
+  bloquer un compte quelques heures (prix à payer pour qu'on ne puisse pas deviner le code).
 - 2026-12-07 : première analyse réussie mais très incomplète (16 bâtiments, aucun niveau lu,
   murs du centre pris pour « une grille de pièges ou de pièces d'or »). Cause : village entier
   trop petit dans une seule image. Corrigé par l'analyse par tuiles ; à confirmer sur une capture

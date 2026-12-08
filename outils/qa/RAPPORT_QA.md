@@ -1,5 +1,16 @@
 # Rapport QA — Clash Progress
 
+## Comptes par nom d'utilisateur et code à 4 chiffres (2026-12-08)
+
+`node outils/qa/parcours.mjs` : **146 / 146** (les vérifications des comptes sont refaites pour
+le nom d'utilisateur et le code) ; `node outils/qa/v1.mjs` : **38 / 38**. Vérifié : aucun champ
+e-mail ; le code n'accepte que des chiffres et s'arrête à 4 ; un code de 3 chiffres est refusé ;
+création puis connexion automatique ; un nom déjà pris, même en minuscules, est refusé ; mauvais
+code refusé ; reconnexion sur un autre appareil avec le village rouvert ; après 5 codes faux, le
+compte est bloqué et même le bon code est refusé (401 ×4 puis 429 ×2).
+
+---
+
 ## v1 (2026-12-08) — saisie des bâtiments, analyse de capture en pause
 
 Outil : `outils/qa/v1.mjs`, build de production, configuration par défaut (sans `ANALYSE_IMAGE`,

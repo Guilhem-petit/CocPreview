@@ -130,19 +130,24 @@ de vérifier que ce qui est incertain.
 - Plus tard (non décidé) : une éventuelle offre payante pour la voie IA afin d'en couvrir le coût.
 
 ### F8 — Comptes (décision du 2026-12-07)
-- Création de compte avec **un e-mail et un mot de passe** uniquement (8 caractères minimum).
+- **Décision du 2026-12-08** : création de compte avec **un nom d'utilisateur et un code à
+  4 chiffres**, sans e-mail ni autre donnée personnelle. Le nom est unique, sans tenir compte
+  des majuscules (« Guigui » = « guigui ») : un nom déjà pris est refusé. 3 à 20 caractères :
+  lettres (accents compris), chiffres, tiret, point, tiret bas. Le joueur est invité à noter son
+  code et à ne pas réutiliser celui de sa carte bancaire ou de son téléphone.
 - Une fois connecté, le village (HDV, niveaux, réglages) est **enregistré automatiquement** sur
   le compte et **se rouvre tout seul** à la visite suivante, sur n'importe quel appareil : plus
   besoin de ressaisir son HDV. L'HDV du compte est mis en avant pour une nouvelle saisie et
   pré-rempli pour une nouvelle analyse.
 - La capture n'est jamais conservée, même avec un compte.
-- Sécurité : mot de passe haché (scrypt, sel aléatoire), cookie de session httpOnly SameSite=Lax
+- Sécurité : code haché (scrypt, sel aléatoire), cookie de session httpOnly SameSite=Lax
   (Secure en HTTPS) valable 30 jours, jetons stockés sous forme d'empreinte, contrôle d'origine
-  sur les écritures, limitation des essais de connexion, message d'erreur identique que l'e-mail
-  existe ou non.
+  sur les écritures, message d'erreur identique que le nom existe ou non. Un code à 4 chiffres
+  n'ayant que 10 000 valeurs : **blocage du compte après 5 codes faux d'affilée** (15 min, puis
+  le double à chaque nouvel échec, jusqu'à 24 h ; enregistré en base), et 30 essais de connexion
+  au plus par adresse IP et par quart d'heure.
 - Le joueur peut se déconnecter et **supprimer son compte** (village compris) à tout moment.
-- Pas encore : vérification de l'e-mail et mot de passe oublié (nécessitent un service d'envoi
-  d'e-mails).
+- Code oublié : pas de récupération possible (aucun e-mail) ; le joueur crée un nouveau compte.
 
 ### F9 — Import par tag joueur, laboratoire et familiers (décision du 2026-12-07)
 - Le joueur peut saisir son **tag joueur** (ex. #2PP8Y0LQ). Le site lit son profil public dans

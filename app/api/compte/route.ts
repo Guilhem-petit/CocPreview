@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export function GET(req: Request) {
   const u = utilisateur(req);
   if (!u) return NextResponse.json({ compte: null, village: null });
-  return NextResponse.json({ compte: { email: u.email }, village: depot().lireVillage(u.id) });
+  return NextResponse.json({ compte: { nom: u.nom }, village: depot().lireVillage(u.id) });
 }
 
 export function DELETE(req: Request) {

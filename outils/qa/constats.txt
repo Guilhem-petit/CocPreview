@@ -128,14 +128,19 @@ OK  1280px : le labo est désigné comme ce qui fixe la date
 OK  1280px : labo limitant → 5 et 6 ouvriers donnent le même temps (19 j 12 h)
 OK  1280px : aucune erreur dans la page
 OK  import par tag : l'API n'est appelée que pour un tag bien formé (4 appels, 4 attendus)
-OK  compte : mot de passe trop court refusé
+OK  compte : aucun champ e-mail
+OK  compte : le code n'accepte que des chiffres
+OK  compte : code de 3 chiffres refusé
+OK  compte : code limité à 4 chiffres
 OK  compte : création puis connexion automatique
 OK  compte : cookie de session httpOnly et SameSite=Lax
 OK  compte : village enregistré automatiquement
-OK  compte : mauvais mot de passe refusé
+OK  compte : un nom déjà pris (même en minuscules) est refusé
+OK  compte : mauvais code refusé
 OK  compte : à la connexion, le village HDV 11 se rouvre tout seul
 OK  compte : les niveaux enregistrés sont bien revenus
 OK  compte : ton HDV est mis en avant pour une nouvelle saisie
 OK  compte : déconnexion
 OK  compte : après suppression, la connexion est refusée
 OK  compte : écriture depuis un autre site refusée
+OK  compte : bloqué après 5 codes faux, même le bon code est refusé (401,401,401,401,429,429)
