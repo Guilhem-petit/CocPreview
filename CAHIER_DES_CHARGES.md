@@ -172,6 +172,24 @@ de vérifier que ce qui est incertain.
 - Limites affichées : amélioration en cours invisible dans l'API, niveau du laboratoire non
   attendu, assistant du labo, potions et livres de recherche non comptés.
 
+### F9 bis — Import de l'export des données du village (décision du 2026-12-15)
+- Le jeu propose, dans Réglages → Plus de réglages, de copier un **export des données du village**
+  (texte JSON). Le joueur le colle sur le site : HDV, **bâtiments**, pièges, gardiens, héros,
+  troupes, sorts, engins, brigades et familiers sont remplis d'un coup. C'est la voie proposée en
+  premier ; le tag joueur et la saisie à la main restent disponibles.
+- Lecture **dans le navigateur uniquement** : le texte n'est jamais envoyé au serveur.
+- Correspondance par l'identifiant du jeu (`gameId` de `data/game/`, issu des fichiers du jeu,
+  recoupé à 100 % sur 131 éléments avec le projet libre chiefpansancolt/clash-of-clans-data).
+  Un identifiant inconnu (décoration, nouveauté) est ignoré, jamais rapproché au hasard.
+- Une **amélioration déjà lancée** (`timer`) est comptée avec son temps restant, et signalée
+  « en cours » dans « Mes niveaux » ; la modifier à la main efface ce temps restant.
+- Un exemplaire attendu mais absent de l'export n'est pas encore construit (niveau 0) ; un élément
+  présent sans niveau lisible reste à saisir ; une section absente (ex. pas de sorts) laisse ses
+  niveaux à saisir. Les exemplaires en trop par rapport à l'HDV sont ignorés et annoncés.
+- S'il ne reste rien à saisir, le joueur arrive directement sur ses résultats.
+- Le format n'est pas documenté par Supercell : s'il change, l'import échoue proprement avec une
+  explication, et la saisie à la main reste possible.
+
 ### F10 — Détecteur de villages propre au site (décision du 2026-12-07)
 - En plus de Claude, le site a **son propre détecteur** : un réseau repère chaque bâtiment et
   son type, un second lit son niveau sur le bâtiment découpé. Les deux scores restent distincts.

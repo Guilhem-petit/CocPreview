@@ -1,7 +1,14 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: nomme les éléments qui rendent l'estimation partielle** — l'encadré
+**Dernier commit : feat: import de l'export des données du village** — le joueur colle le texte
+copié dans Réglages → Plus de réglages du jeu : HDV, bâtiments, pièges, gardiens, héros, labo et
+familiers remplis d'un coup, lus dans le navigateur (rien n'est envoyé). Améliorations en cours
+comptées avec leur temps restant (moteur : `remainingSeconds`). Voie proposée en premier sur
+l'accueil, et repliable dans « Mes niveaux ». Statistique « Imports de l'export du jeu » dans
+`/admin`. 120 tests ; QA parcours 164/164 (dont 18 sur l'export), v1 38/38, mise en ligne 88/88.
+**À confirmer avec un vrai export** : le format n'est pas documenté par Supercell (recoupé avec un
+projet libre). Avant : **feat: nomme les éléments qui rendent l'estimation partielle** — l'encadré
 « Ce que cette estimation ne couvre pas » (et le détail par catégorie) liste désormais les
 éléments concernés tels qu'ils apparaissent dans « Mes niveaux » (« Concernés : Canon n° 3,
 Mortier n° 2 ») : niveaux inconnus, exemplaires absents, troupes ou familiers sans niveau,

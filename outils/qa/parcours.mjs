@@ -204,12 +204,13 @@ try {
     page.on("pageerror", (e) => erreurs.push(String(e)));
     await page.goto(BASE);
     await page.getByRole("tab", { name: /À la main/ }).click();
-    const champ = page.getByLabel("Le plus rapide : ton tag joueur");
+    const champ = page.getByLabel("Ou ton tag joueur : héros, labo et familiers");
+    const boutonTag = page.locator(".import-tag").getByRole("button", { name: "Importer" });
     await champ.fill("#ZZZ");
-    await page.getByRole("button", { name: "Importer" }).click();
+    await boutonTag.click();
     ok(await page.getByRole("alert").filter({ hasText: "Tag joueur invalide" }).waitFor().then(() => true, () => false), `${largeur}px : tag mal formé refusé avec une explication`);
     await champ.fill("#8YYQ2LG");
-    await page.getByRole("button", { name: "Importer" }).click();
+    await boutonTag.click();
     ok(await page.getByRole("alert").filter({ hasText: "Aucun joueur" }).waitFor().then(() => true, () => false), `${largeur}px : tag inconnu → « Aucun joueur avec ce tag »`);
     await champ.fill("2pp8y0lq");
     await champ.press("Enter");
@@ -236,6 +237,39 @@ try {
     ok(erreurs.length === 0, `${largeur}px : aucune erreur dans la page${erreurs.length ? ` (${erreurs.join(" | ")})` : ""}`);
     await ctx.close();
   }
+  // Import de l'export des données du village (lu dans le navigateur, rien n'est envoyé).
+  for (const largeur of [375, 1280]) {
+    const ctx = await browser.newContext({ viewport: { width: largeur, height: 900 }, deviceScaleFactor: 2 });
+    ctx.setDefaultTimeout(10000);
+    const page = await ctx.newPage();
+    const erreurs = [];
+    const envois = [];
+    page.on("pageerror", (e) => erreurs.push(String(e)));
+    page.on("request", (r) => { if (r.method() === "POST" && !r.url().includes("/api/stats")) envois.push(r.url()); });
+    await page.goto(BASE);
+    await page.getByRole("tab", { name: /À la main/ }).click();
+    const zone = page.getByLabel("Le plus complet : l'export de ton village");
+    const bouton = page.locator(".import-export").getByRole("button", { name: "Importer" });
+    await zone.fill("ceci n'est pas un export");
+    await bouton.click();
+    ok(await page.getByRole("alert").filter({ hasText: "pas un export du jeu" }).waitFor().then(() => true, () => false), `${largeur}px : export : texte invalide refusé avec une explication`);
+    // HDV 12, deux canons niveau 10 (dont un en cours vers le 11), un gardien inconnu, des murs.
+    await zone.fill(JSON.stringify({ tag: "#2PP8Y0LQ", buildings: [{ data: 1000001, lvl: 12 }, { data: 1000008, lvl: 10, cnt: 1 },
+      { data: 1000008, lvl: 10, timer: 3600 }, { data: 1000010, lvl: 9, cnt: 200 }, { data: 9999999, lvl: 3 }],
+      heroes: [{ data: 28000000, lvl: 60 }], units: [{ data: 4000000, lvl: 9 }], spells: [] }));
+    await bouton.click();
+    ok(await page.getByRole("tab", { name: "Résultats", selected: true }).waitFor().then(() => true, () => false), `${largeur}px : export complet → résultats affichés directement`);
+    ok(await page.getByRole("heading", { name: /HDV 12/ }).first().isVisible(), `${largeur}px : export : HDV 12 lu`);
+    await page.getByRole("tab", { name: /Mes niveaux/ }).click();
+    ok((await page.getByLabel("Canon n° 1 : niveau").inputValue()) === "10", `${largeur}px : export : niveau du canon lu`);
+    ok((await page.locator(".tag-en-cours").count()) === 1, `${largeur}px : export : l'amélioration en cours est signalée`);
+    ok((await page.getByLabel("Roi des barbares n° 1 : niveau").inputValue().catch(() => page.getByLabel(/Roi des barbares/).first().inputValue())) === "60", `${largeur}px : export : niveau du Roi lu`);
+    ok(envois.length === 0, `${largeur}px : export : rien n'est envoyé au serveur (${envois.join(", ") || "aucun envoi"})`);
+    ok((await debordementDe(page)) <= 0, `${largeur}px : export : pas de défilement horizontal`);
+    ok(erreurs.length === 0, `${largeur}px : export : aucune erreur dans la page${erreurs.length ? ` (${erreurs.join(" | ")})` : ""}`);
+    await ctx.close();
+  }
+
   ok(appelsApi === 4, `import par tag : l'API n'est appelée que pour un tag bien formé (${appelsApi} appels, 4 attendus)`);
 
   // Comptes : création, enregistrement automatique, reconnexion ailleurs, déconnexion, suppression.

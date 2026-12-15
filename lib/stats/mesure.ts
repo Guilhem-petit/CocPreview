@@ -12,7 +12,7 @@ import { createHash, randomBytes } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 
 /** Événements comptés. `valeur` : chemin, HDV, source… jamais une donnée personnelle. */
-export const TYPES = ["page", "hdv", "tag", "resultats", "compte", "export"] as const;
+export const TYPES = ["page", "hdv", "tag", "jeu", "resultats", "compte", "export"] as const;
 export type TypeEvenement = (typeof TYPES)[number];
 
 export const CONSERVATION_JOURS = 395; // 13 mois
@@ -115,7 +115,7 @@ export class Mesure {
         WHERE type = 'page' AND jour >= ? GROUP BY valeur ORDER BY n DESC LIMIT 10`),
       hdv: q<{ valeur: string; n: number }>(`SELECT valeur, SUM(n) AS n FROM stats_evenements
         WHERE type = 'hdv' AND jour >= ? GROUP BY valeur ORDER BY CAST(valeur AS INTEGER) DESC`),
-      actions: { hdv: somme("hdv"), tag: somme("tag"), resultats: somme("resultats"), compte: somme("compte"), export: somme("export") },
+      actions: { hdv: somme("hdv"), tag: somme("tag"), jeu: somme("jeu"), resultats: somme("resultats"), compte: somme("compte"), export: somme("export") },
     };
   }
 }

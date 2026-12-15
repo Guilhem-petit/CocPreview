@@ -18,7 +18,8 @@ const ItemSchema = z.object({
   confirmed: z.boolean(),
   manual: z.boolean(),
   ignored: z.boolean().optional(),
-  source: z.enum(["ia", "joueur", "api"]).optional(),
+  source: z.enum(["ia", "joueur", "api", "export"]).optional(),
+  remainingSeconds: z.number().int().min(0).max(100_000_000).optional(),
 });
 
 /** Village sauvegardé : la session de l'interface, sans l'image (jamais conservée). */

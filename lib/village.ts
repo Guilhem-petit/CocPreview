@@ -25,6 +25,7 @@ export function toInstances(s: Session): BuildingInstance[] {
       level: i.level,
       source: i.source ?? (i.confirmed || i.manual ? "joueur" : "ia"),
       confirmed: i.confirmed,
+      ...(i.remainingSeconds !== undefined ? { remainingSeconds: i.remainingSeconds } : {}),
     }));
 }
 

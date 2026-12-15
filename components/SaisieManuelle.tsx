@@ -12,6 +12,8 @@ import type { ItemState, Session } from "@/lib/session";
 import { aRenseigner, lignesSaisie, ORDRE_CATEGORIES, synchroniser, type LigneSaisie } from "@/lib/saisie";
 import { appliquerProfil, recherchesDe, type ProfilJoueur } from "@/lib/profil";
 import { ImportTag } from "./ImportTag";
+import { ImportExport } from "./ImportExport";
+import type { ExportJeu } from "@/lib/export-jeu";
 
 const MAX_TH = GAME_DATA.meta.maxTownHall;
 
@@ -32,10 +34,12 @@ function NiveauSelect({ id, label, value, max, onChange, vide = "?", zero = "Non
   );
 }
 
-export function SaisieManuelle({ session, onChange, onDone, hasTagApi = false }: {
+export function SaisieManuelle({ session, onChange, onDone, onExport, hasTagApi = false }: {
   session: Session;
   onChange: (patch: Partial<Session>) => void;
   onDone: () => void;
+  /** Remplace la saisie par l'export des données du village ; renvoie le résumé. */
+  onExport?: (ex: ExportJeu) => string;
   hasTagApi?: boolean;
 }) {
   const id = useId();
@@ -55,9 +59,9 @@ export function SaisieManuelle({ session, onChange, onDone, hasTagApi = false }:
   const importer = (p: ProfilJoueur) =>
     onChange(appliquerProfil(GAME_DATA, session, p, (t, items) => synchroniser(GAME_DATA, t, items)));
   const setNiveau = (uid: string, level: number | null) =>
-    majItems(session.items.map((i) => (i.uid === uid ? { ...i, level, confirmed: level !== null, source: undefined } : i)));
+    majItems(session.items.map((i) => (i.uid === uid ? { ...i, level, confirmed: level !== null, source: undefined, remainingSeconds: undefined } : i)));
   const setTous = (ligne: LigneSaisie, level: number | null) =>
-    majItems(session.items.map((i) => (i.buildingId === ligne.building.id ? { ...i, level, confirmed: level !== null, source: undefined } : i)));
+    majItems(session.items.map((i) => (i.buildingId === ligne.building.id ? { ...i, level, confirmed: level !== null, source: undefined, remainingSeconds: undefined } : i)));
   const setFusions = (ligne: LigneSaisie, n: number) => {
     const autres = session.items.filter((i) => i.buildingId !== ligne.building.id);
     const gardes = ligne.items.slice(0, n);
@@ -91,6 +95,12 @@ export function SaisieManuelle({ session, onChange, onDone, hasTagApi = false }:
           maximum, mets les cases vides au max puis baisse uniquement ce qui ne l&apos;est pas.
           Une case laissée sur « ? » n&apos;est jamais devinée : l&apos;estimation sera signalée comme partielle.
         </p>
+        {onExport && (
+          <details className="import-export-details">
+            <summary>Tout remplir avec l&apos;export du jeu (bâtiments compris)</summary>
+            <ImportExport compact onExport={onExport} libelle="Colle l'export de ton village" />
+          </details>
+        )}
         {hasTagApi && (
           <ImportTag compact onProfil={importer} valeurInitiale={session.tag ?? ""}
             libelle={session.tag ? "Actualiser depuis ton tag joueur" : "Gagne du temps : importe ton profil"}
@@ -158,6 +168,7 @@ export function SaisieManuelle({ session, onChange, onDone, hasTagApi = false }:
                           <span className="lvl-num" aria-hidden="true">n° {k + 1}</span>
                           <NiveauSelect id={`${id}-${it.uid}`} label={`${l.building.nameFr} n° ${k + 1} : niveau`}
                             value={it.level} max={l.max} onChange={(v) => setNiveau(it.uid, v)} />
+                          {it.remainingSeconds !== undefined && <span className="tag-api tag-en-cours">↑ en cours</span>}
                         </div>
                       ))}
                     </div>
@@ -204,6 +215,7 @@ export function SaisieManuelle({ session, onChange, onDone, hasTagApi = false }:
                         <label htmlFor={`${id}-${it.uid}`}>
                           {r.nameFr}
                           {it.source === "api" && <span className="tag-api">profil</span>}
+                          {it.remainingSeconds !== undefined && <span className="tag-api tag-en-cours">↑ en cours</span>}
                         </label>
                         <NiveauSelect id={`${id}-${it.uid}`} label={`${r.nameFr} : niveau`} value={it.level} max={max}
                           zero="Pas encore débloqué" onChange={(v) => setNiveau(it.uid, v)} />

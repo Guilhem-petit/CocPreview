@@ -47,7 +47,10 @@ function jobsFor(data: GameData, inst: BuildingInstance, th: number, s: EngineSe
   const factor = goldPassFactor(data, b.queue, s);
   // Niveau 1 d'une troupe, d'un sort ou d'un familier : débloqué par un bâtiment, sans recherche.
   const steps = upgradeSteps(b, from, max).filter((l) => b.queue === "builder" || b.queue === "none" || l.seconds > 0);
-  return steps.map((l) => ({
+  // Amélioration déjà lancée en jeu : son temps restant (déjà réduit par le Pass Or) remplace
+  // la durée complète du premier niveau. Ignoré quand le niveau de départ est forcé (levelOverride).
+  const enCours = levelOverride === undefined && inst.remainingSeconds !== undefined ? inst.remainingSeconds : null;
+  return steps.map((l, k) => ({
     instanceUid: inst.uid,
     buildingId: b.id,
     category: b.category,
@@ -55,7 +58,7 @@ function jobsFor(data: GameData, inst: BuildingInstance, th: number, s: EngineSe
     fromLevel: l.level - 1,
     toLevel: l.level,
     baseSeconds: l.seconds,
-    seconds: b.queue === "none" ? 0 : l.seconds * factor,
+    seconds: b.queue === "none" ? 0 : k === 0 && enCours !== null ? Math.min(enCours, l.seconds) : l.seconds * factor,
   }));
 }
 
@@ -251,6 +254,8 @@ export function simulate(data: GameData, townHall: number, instances: BuildingIn
   assumptions.push(s.activity >= 1
     ? "Ouvriers jamais inactifs et ressources toujours suffisantes (temps minimal)."
     : `Ouvriers actifs ${Math.round(s.activity * 100)} % du temps.`);
+  const enCours = inclus.filter((i) => i.level !== null && i.remainingSeconds !== undefined).length;
+  if (enCours > 0) assumptions.push(`${enCours} amélioration(s) déjà lancée(s) en jeu : comptée(s) avec leur temps restant.`);
   if (fusions > 0) assumptions.push(`${fusions} fusion(s) restante(s) comptée(s) : elles démarrent quand leurs bâtiments sources sont au maximum.`);
   if (s.scope.walls) assumptions.push("Murs : amélioration instantanée, limitée par les ressources (aucune durée ajoutée).");
   assumptions.push(`Données du jeu : version ${data.meta.dataVersion} (${data.meta.gameUpdate}).`);

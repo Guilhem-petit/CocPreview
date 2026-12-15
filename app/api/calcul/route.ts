@@ -15,8 +15,9 @@ const Body = z.object({
     uid: z.string(),
     buildingId: z.string(),
     level: z.number().int().min(0).nullable(),
-    source: z.enum(["ia", "joueur", "api"]),
+    source: z.enum(["ia", "joueur", "api", "export"]),
     confirmed: z.boolean(),
+    remainingSeconds: z.number().int().min(0).max(100_000_000).optional(),
   })).max(2000),
   settings: z.object({
     builders: z.number().int().min(1).max(GAME_DATA.bonuses.maxBuilders).optional(),

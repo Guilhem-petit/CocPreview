@@ -17,8 +17,10 @@ export interface ItemState {
   manual: boolean;
   /** Écarté par le joueur (fausse détection). */
   ignored?: boolean;
-  /** Origine du niveau quand il ne vient pas de l'IA (API officielle). */
+  /** Origine du niveau quand il ne vient pas de l'IA (API officielle, export du jeu). */
   source?: LevelSource;
+  /** Amélioration vers le niveau suivant en cours : secondes restantes (export du jeu). */
+  remainingSeconds?: number;
   /** Cadre ajusté ou tracé par le joueur (normalisé 0 à 1) ; prime sur celui de l'analyse. */
   box?: Box;
 }

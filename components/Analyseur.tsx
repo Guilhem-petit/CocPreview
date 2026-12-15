@@ -21,6 +21,8 @@ import { SaisieManuelle } from "./SaisieManuelle";
 import { aRenseigner, newManualSession, synchroniser } from "@/lib/saisie";
 import { appliquerProfil, type ProfilJoueur } from "@/lib/profil";
 import { ImportTag } from "./ImportTag";
+import { ImportExport } from "./ImportExport";
+import { resumeImport, sessionDepuisExport, type ExportJeu } from "@/lib/export-jeu";
 import { useCompte } from "./CompteProvider";
 import { Contribution } from "./Contribution";
 import { mesurer } from "@/lib/stats/client";
@@ -180,6 +182,22 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
     setAnnonce(`Profil importé : HDV ${p.townHall}, héros, laboratoire et familiers remplis. Il reste les bâtiments.`);
   };
 
+  /**
+   * Export des données du village : tout est rempli (bâtiments compris). S'il ne reste rien à
+   * saisir, le joueur arrive directement sur ses résultats.
+   */
+  const appliquerExport = (ex: ExportJeu): string => {
+    mesurer("jeu");
+    mesurer("hdv", ex.townHall!);
+    const bilan = sessionDepuisExport(GAME_DATA, ex, session ?? undefined);
+    const resume = resumeImport(ex, bilan);
+    setSession(bilan.session);
+    setOnglet(bilan.aCompleter === 0 ? "resultats" : "verifier");
+    setPhase("travail");
+    setAnnonce(`Export importé. ${resume}`);
+    return resume;
+  };
+
   const recommencer = () => {
     clearWorking();
     setSession(null);
@@ -289,13 +307,16 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
 
               {!analyseImage || voie === "manuel" ? (
                 <div className="stack" {...(analyseImage ? { role: "tabpanel", id: "panneau-voie", "aria-labelledby": "voie-manuel" } : {})}>
+                  <div className="card tag-rapide stack">
+                    <ImportExport onExport={appliquerExport} />
+                  </div>
                   {hasTagApi && (
-                    <div className="card tag-rapide stack">
-                      <ImportTag libelle="Le plus rapide : ton tag joueur" bouton="Importer"
+                    <div className="card stack">
+                      <ImportTag libelle="Ou ton tag joueur : héros, labo et familiers" bouton="Importer"
                         onProfil={commencerAvecProfil} />
                     </div>
                   )}
-                  <h2 className="h3">{hasTagApi ? "Ou choisis ton Hôtel de Ville" : "Choisis ton Hôtel de Ville"}</h2>
+                  <h2 className="h3">Ou choisis ton Hôtel de Ville et saisis tout à la main</h2>
                   <p className="small muted">
                     Le site affiche aussitôt les bâtiments de cet HDV, avec le bon nombre d&apos;exemplaires
                     et leur niveau maximum. Tu n&apos;as plus qu&apos;à saisir leurs niveaux.
@@ -424,7 +445,7 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
               </div>
               <div role="tabpanel" id="panneau-verifier" aria-labelledby="tab-verifier" hidden={onglet !== "verifier"}>
                 {manuel
-                  ? <SaisieManuelle session={session} hasTagApi={hasTagApi} onChange={(patch) => setSession((s) => (s ? { ...s, ...patch } : s))}
+                  ? <SaisieManuelle session={session} hasTagApi={hasTagApi} onExport={appliquerExport} onChange={(patch) => setSession((s) => (s ? { ...s, ...patch } : s))}
                       onDone={() => setOnglet("resultats")} />
                   : <Verification session={session} onItems={majItems} onZone={majZone} onDone={() => setOnglet("resultats")} />}
               </div>

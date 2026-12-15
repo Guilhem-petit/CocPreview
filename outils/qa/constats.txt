@@ -127,6 +127,24 @@ OK  1280px : saisie avec labo sans défilement horizontal
 OK  1280px : le labo est désigné comme ce qui fixe la date
 OK  1280px : labo limitant → 5 et 6 ouvriers donnent le même temps (19 j 12 h)
 OK  1280px : aucune erreur dans la page
+OK  375px : export : texte invalide refusé avec une explication
+OK  375px : export complet → résultats affichés directement
+OK  375px : export : HDV 12 lu
+OK  375px : export : niveau du canon lu
+OK  375px : export : l'amélioration en cours est signalée
+OK  375px : export : niveau du Roi lu
+OK  375px : export : rien n'est envoyé au serveur (aucun envoi)
+OK  375px : export : pas de défilement horizontal
+OK  375px : export : aucune erreur dans la page
+OK  1280px : export : texte invalide refusé avec une explication
+OK  1280px : export complet → résultats affichés directement
+OK  1280px : export : HDV 12 lu
+OK  1280px : export : niveau du canon lu
+OK  1280px : export : l'amélioration en cours est signalée
+OK  1280px : export : niveau du Roi lu
+OK  1280px : export : rien n'est envoyé au serveur (aucun envoi)
+OK  1280px : export : pas de défilement horizontal
+OK  1280px : export : aucune erreur dans la page
 OK  import par tag : l'API n'est appelée que pour un tag bien formé (4 appels, 4 attendus)
 OK  compte : aucun champ e-mail
 OK  compte : le code n'accepte que des chiffres

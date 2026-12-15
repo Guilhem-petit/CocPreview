@@ -77,6 +77,7 @@ export default async function Admin() {
           ["HDV choisis", a.actions.hdv],
           ["Résultats consultés", a.actions.resultats],
           ["Imports par tag", a.actions.tag],
+          ["Imports de l'export du jeu", a.actions.jeu],
           ["Comptes créés (30 j)", a.actions.compte],
           ["Comptes au total", c.total],
           ["Villages enregistrés", c.villages],

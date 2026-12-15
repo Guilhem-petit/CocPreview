@@ -2,7 +2,8 @@
 import type { Category, Queue } from "../game-data/types";
 
 /** Origine d'un niveau : il n'est jamais affiché sans source. */
-export type LevelSource = "ia" | "joueur" | "api";
+/** « export » : export des données du village copié depuis les réglages du jeu. */
+export type LevelSource = "ia" | "joueur" | "api" | "export";
 
 /** Un exemplaire de bâtiment dans le village du joueur (ex. le 3e canon). */
 export interface BuildingInstance {
@@ -13,6 +14,11 @@ export interface BuildingInstance {
   source: LevelSource;
   /** true si le joueur a confirmé ou saisi ce niveau, ou s'il vient de l'API officielle. */
   confirmed: boolean;
+  /**
+   * Amélioration vers le niveau suivant déjà en cours : secondes restantes (export du jeu).
+   * Remplace la durée complète de ce niveau-là.
+   */
+  remainingSeconds?: number;
 }
 
 export interface Scope {

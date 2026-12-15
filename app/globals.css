@@ -136,7 +136,7 @@ img { max-width: 100%; display: block; }
 /* Carte posée dans un panneau violet : tuile claire, textes du panneau. */
 .panneau-violet .card { --text-muted: #2f2566; background: var(--surface-2); border-color: var(--border); box-shadow: 0 3px 0 rgba(20,11,4,.35); }
 .panneau-violet input[type="text"], .panneau-violet input[type="email"], .panneau-violet input[type="password"],
-.panneau-violet input[type="number"], .panneau-violet select { color: var(--violet-ink); border-color: #5b4fc4; }
+.panneau-violet input[type="number"], .panneau-violet select, .panneau-violet textarea { color: var(--violet-ink); border-color: #5b4fc4; }
 .panneau-violet .btn-ghost { color: var(--violet-ink); }
 .panneau-clair { background: rgba(255,255,255,.06); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; }
 
@@ -164,7 +164,7 @@ img { max-width: 100%; display: block; }
 /* ---------- Champs ---------- */
 label { font-weight: 600; font-size: .9rem; }
 .field { display: grid; gap: 6px; }
-input[type="text"], input[type="email"], input[type="password"], input[type="number"], select {
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
   min-height: 44px; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
   background: var(--surface-2); color: var(--text); font: inherit; width: 100%;
 }

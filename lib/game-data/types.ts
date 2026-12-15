@@ -32,6 +32,8 @@ export interface BuildingData {
   id: string;
   nameFr: string;
   nameEn: string;
+  /** Identifiant numérique du jeu (fichiers du jeu), repris par l'export des données du village. */
+  gameId?: number;
   category: Category;
   queue: Queue;
   /** Nombre d'exemplaires constructibles à chaque HDV (clé = niveau d'HDV). */
