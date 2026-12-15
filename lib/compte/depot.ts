@@ -133,16 +133,44 @@ export class Depot {
   }
 }
 
-const g = globalThis as unknown as { __depotClashProgress?: Depot };
+const g = globalThis as unknown as { __dbClashProgress?: DatabaseSync; __depotClashProgress?: Depot };
 
-/** Dépôt partagé par les routes d'API (une seule connexion, conservée entre rechargements à chaud). */
-export function depot(): Depot {
-  if (!g.__depotClashProgress) {
+/** Base SQLite partagée (comptes et statistiques), ouverte une seule fois. */
+export function baseDeDonnees(): DatabaseSync {
+  if (!g.__dbClashProgress) {
     const fichier = process.env.DATABASE_PATH || path.join(process.cwd(), ".data", "clash-progress.db");
     if (fichier !== ":memory:") mkdirSync(path.dirname(fichier), { recursive: true });
     const db = new DatabaseSync(fichier);
     db.exec("PRAGMA journal_mode = WAL;");
-    g.__depotClashProgress = new Depot(db);
+    g.__dbClashProgress = db;
   }
+  return g.__dbClashProgress;
+}
+
+/** Dépôt partagé par les routes d'API (une seule connexion, conservée entre rechargements à chaud). */
+export function depot(): Depot {
+  if (!g.__depotClashProgress) g.__depotClashProgress = new Depot(baseDeDonnees());
   return g.__depotClashProgress;
+}
+
+/** Chiffres agrégés des comptes, pour le tableau de bord (aucune donnée individuelle). */
+export function chiffresComptes(db: DatabaseSync = baseDeDonnees()) {
+  new Depot(db); // tables créées si besoin (sans effet si elles existent)
+  const total = (db.prepare("SELECT COUNT(*) AS n FROM utilisateurs").get() as { n: number }).n;
+  const parJour = db.prepare(`SELECT substr(cree_le, 1, 10) AS jour, COUNT(*) AS n FROM utilisateurs
+    GROUP BY jour ORDER BY jour DESC LIMIT 30`).all() as { jour: string; n: number }[];
+  const villages = db.prepare("SELECT donnees FROM villages").all() as { donnees: string }[];
+  const hdv = new Map<number, number>();
+  for (const v of villages) {
+    try {
+      const th = (JSON.parse(v.donnees) as { townHall?: number | null }).townHall;
+      if (typeof th === "number") hdv.set(th, (hdv.get(th) ?? 0) + 1);
+    } catch { /* village illisible : ignoré */ }
+  }
+  return {
+    total,
+    villages: villages.length,
+    parJour,
+    hdv: [...hdv.entries()].sort((a, b) => b[0] - a[0]).map(([th, n]) => ({ th, n })),
+  };
 }

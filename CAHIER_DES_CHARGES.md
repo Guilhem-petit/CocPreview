@@ -184,6 +184,23 @@ de vérifier que ce qui est incertain.
 - Le détecteur n'est activé qu'avec un modèle entraîné et ses scores restent affichés « non
   calibrés » tant que `npm run eval` ne les a pas mesurés (≥ 30 exemples par tranche).
 
+### F11 — Site gratuit financé par la publicité, mise en ligne (décision du 2026-12-15)
+- Le site est **100 % gratuit** et financé par **Google AdSense**. Deux emplacements seulement,
+  signalés « Publicité » : sous l'outil sur l'accueil et sous les résultats. Jamais pendant la
+  saisie, ni sur le tableau de bord. Sans configuration AdSense, aucun script Google n'est chargé.
+- Le consentement RGPD aux publicités passe par le message de la plateforme certifiée de Google
+  (AdSense « Confidentialité et messages »). Le site n'a pas d'autre bandeau.
+- **Mesure d'audience faite par le site**, sans cookie et sans conserver d'adresse IP :
+  visiteurs uniques par jour, pages vues, sources (`utm_source` ou site d'origine), appareils,
+  HDV choisis, résultats consultés, imports par tag, exports, comptes créés. Do Not Track et GPC
+  sont respectés, les robots ignorés, les données agrégées purgées après 13 mois.
+- **Tableau de bord `/admin`** réservé au propriétaire (code `ADMIN_CODE`), non indexé : totaux
+  sur 30 jours, jamais le détail d'un joueur.
+- **Pages obligatoires** : Confidentialité et Mentions légales (éditeur, contact, hébergeur),
+  liées en pied de page. SEO technique : `robots.txt`, `sitemap.xml`, liens canoniques.
+- **Hébergement** : image Docker avec un volume persistant `/data` pour la base SQLite. Le nom de
+  domaine ne contient aucune marque de Supercell. Procédure complète : `DEPLOIEMENT.md`.
+
 ### Direction artistique (décision du 2026-12-07)
 - Le site adopte une DA **dans l'esprit de la boutique Clash of Clans** (parchemin, bois, panneaux
   violets, boutons dorés en relief, titres épais cernés), avec des éléments originaux uniquement :
@@ -199,7 +216,8 @@ de vérifier que ce qui est incertain.
 - `lib/vision/` : interface `VisionProvider` ; fournisseurs `claude` (vision Anthropic),
   `detecteur` (modèle propre au site, ONNX), `hybride` (détecteur + Claude) et `demo`.
   Choix par variable d'environnement `VISION_PROVIDER`, avec repli sur ce qui est disponible.
-- Clés côté serveur uniquement (`ANTHROPIC_API_KEY`, `COC_API_TOKEN`).
+- Clés et secrets côté serveur uniquement (`ANTHROPIC_API_KEY`, `COC_API_TOKEN`, `ADMIN_CODE`),
+  renseignés chez l'hébergeur, jamais dans le dépôt.
 - Images : traitées en mémoire, jamais stockées côté serveur sans consentement ; avec l'accord
   explicite du joueur (don de capture vérifiée), stockées hors dépôt et supprimables par son code.
 - Accessibilité WCAG AA ; mobile-first ; `prefers-reduced-motion` respecté.

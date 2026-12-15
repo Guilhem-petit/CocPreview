@@ -14,6 +14,7 @@ et le site estime le temps qu'il te reste pour maxer ton Hôtel de Ville.
 | `ETAT_PROJET.md` | Avancement, choix faits, placeholders (mis à jour à chaque commit) |
 | `AGENTS.md` | Équipe d'agents IA, grille d'effort S/M/L, skills, règles communes |
 | `PROMPT.md` | Méthode de travail héritée du Projet HG |
+| `DEPLOIEMENT.md` | Mise en ligne : hébergeur, domaine, AdSense, tableau de bord `/admin`, Search Console |
 | `docs/` | Schémas (architecture, parcours, équipe) et cahier initial |
 
 ## Après le clone (une fois)

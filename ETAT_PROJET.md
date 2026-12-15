@@ -1,20 +1,44 @@
 # État du projet — Clash Progress
 
-**Dernière mise à jour : 2026-12-08**
-**Dernier commit : feat: comptes par nom d'utilisateur et code à 4 chiffres** — à la demande
-du porteur du projet, plus d'e-mail : un compte = un nom d'utilisateur unique (« Guigui » et
-« guigui » sont le même nom) + un code à 4 chiffres. Rien de personnel n'est conservé. Comme un
-code n'a que 10 000 valeurs, le compte se bloque après 5 codes faux d'affilée (15 min, puis le
-double à chaque nouvel échec, jusqu'à 24 h ; blocage enregistré en base) et une même adresse IP
-est limitée à 30 connexions par quart d'heure. Les anciens comptes par e-mail sont mis de côté
-(tables `_v0`), pas détruits. QA complète 146/146, QA v1 38/38, 101 tests. Commit précédent :
-v1 basée sur la saisie des bâtiments, analyse de capture en pause.
+**Dernière mise à jour : 2026-12-15**
+**Dernier commit : feat: publicités, mesure d'audience et préparation de la mise en ligne** —
+le site devient 100 % gratuit, financé par la publicité (Google AdSense, activée par variables
+d'environnement). Le propriétaire suit la fréquentation sur `/admin` (mesure faite par le site,
+sans cookie ni adresse IP). Pages Confidentialité et Mentions légales, `robots.txt`,
+`sitemap.xml`, `ads.txt`, liens canoniques ; image Docker prête à héberger avec un volume
+`/data`, et guide pas à pas dans `DEPLOIEMENT.md`. QA mise en ligne 88/88, QA complète 146/146,
+QA v1 38/38, 111 tests. Commit précédent : comptes par nom d'utilisateur et code à 4 chiffres.
 
-Avancement global de la v1 : 90 %
-`[██████████████████░░]` 90 % (v1 prête à héberger ; restent le SEO technique, l'hébergement
-et l'essai réel de l'import par tag)
+Avancement global de la v1 : 95 %
+`[███████████████████░]` 95 % (code prêt à mettre en ligne ; restent l'hébergeur, le nom de
+domaine et le compte AdSense, qui dépendent du porteur du projet)
 
 ## ✅ Fonctionnalités terminées
+- **Publicités (Google AdSense)** — `lib/pubs.ts`, `components/Pub.tsx`. Sans `ADSENSE_CLIENT`,
+  aucun script Google n'est chargé. Avec : script AdSense, balise `google-adsense-account`,
+  `/ads.txt`, et deux emplacements signalés « Publicité » (sous l'outil sur l'accueil, sous les
+  résultats ; jamais sur `/admin` ni pendant la saisie). Le consentement RGPD passe par le
+  message « Confidentialité et messages » d'AdSense (plateforme certifiée par Google).
+- **Mesure d'audience propre au site** (`lib/stats/mesure.ts`, `/api/stats`,
+  `components/MesureAudience.tsx`) — sans cookie et sans adresse IP conservée (empreinte
+  anonyme renouvelée chaque jour), respect de Do Not Track / GPC, robots écartés, données
+  agrégées purgées après 13 mois. Mesure les pages vues, les sources (`utm_source`, site
+  d'origine), les appareils, les HDV choisis, les résultats consultés, les imports par tag, les
+  exports et les comptes créés.
+- **Tableau de bord `/admin`** — protégé par `ADMIN_CODE` (16 caractères minimum, cookie
+  httpOnly signé, 10 essais par quart d'heure), non indexé, sans publicité. Sur 30 jours :
+  visiteurs par jour, sources, appareils, HDV choisis et enregistrés, pages, comptes créés.
+  Totaux uniquement, jamais le détail d'un joueur.
+- **Pages légales et SEO technique** — `/confidentialite`, `/mentions-legales` (éditeur, contact
+  et hébergeur lus dans `EDITEUR`, `CONTACT`, `HEBERGEUR`), liens en pied de page ;
+  `robots.txt` (exclut `/admin` et `/api/`), `sitemap.xml`, lien canonique propre à chaque page,
+  vérification Search Console facultative (`GOOGLE_SITE_VERIFICATION`). La configuration est lue
+  à chaque requête : une même image Docker sert pour toutes les configurations.
+- **Image Docker** (`Dockerfile`, `.dockerignore`) — build autonome de Next.js, utilisateur sans
+  droits d'administration, base SQLite sur le volume `/data`. Vérifié : l'image ne contient ni
+  `.env`, ni base de données, ni captures ; les données survivent à un redémarrage. Guide de
+  mise en ligne : `DEPLOIEMENT.md` (Railway conseillé, domaine, AdSense, Search Console, liens
+  de campagne).
 - **v1 : saisie des bâtiments uniquement** (`lib/options.ts`) — sans `ANALYSE_IMAGE=1`, aucune
   trace de l'analyse de capture : ni onglet « Capture + IA », ni envoi d'image, ni démonstration ;
   accroche, étapes, conseils (« Renseigner ton village plus vite »), FAQ (dont « À quoi sert mon
@@ -173,14 +197,18 @@ et l'essai réel de l'import par tag)
 
 ## ⏳ Reste à faire (par priorité)
 v1 (saisie des bâtiments) :
-1. [M] SEO technique et AI SEO (seo-marketing) : URL canonique, `robots.txt`, `sitemap.xml`,
-   `llms.txt`, image Open Graph originale (canvas-design), relecture des textes.
-2. [M] Hébergement : disque persistant pour `.data/` (comptes) ou base hébergée.
-3. [M] Essayer l'import par tag avec une vraie clé de l'API officielle.
-4. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
-5. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
+1. [S] **Porteur du projet** : choisir l'hébergeur (Railway conseillé), acheter un nom de domaine
+   sans marque Supercell, créer le compte AdSense et publier le message RGPD ; suivre
+   `DEPLOIEMENT.md`.
+2. [M] Campagne de promotion : liens `?utm_source=…` par canal, suivi dans `/admin`.
+3. [M] AI SEO (seo-marketing) : `llms.txt`, image Open Graph originale (canvas-design),
+   relecture des textes.
+4. [M] Essayer l'import par tag avec une vraie clé de l'API officielle (il faut une IP sortante
+   fixe chez l'hébergeur ou un relais).
+5. [S] Audit automatique d'accessibilité (axe-core) et essai Safari / Firefox.
+6. [M] Apprenti ouvrier, assistant du labo, potions et livres de recherche : effets à confirmer
    avant de les intégrer au calcul. Attendre le niveau du laboratoire avant ses recherches.
-6. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
+7. [S] Faire relire la DA v3 par designer-ui et un audit de contraste automatique ; image
    Open Graph tirée de la vallée.
 
 Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
@@ -215,6 +243,14 @@ Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
   artificière, rôle exact des ouvriers pour les héros.
 
 ## 📝 Choix faits sans te demander
+- **Mesure d'audience faite par le site** plutôt qu'un outil tiers (Google Analytics…) : pas de
+  cookie, pas de bandeau supplémentaire, données gardées chez toi. Contrepartie : un visiteur
+  est compté une fois par jour (pas de suivi sur plusieurs jours), et ceux qui activent « Do Not
+  Track » ou naviguent avec un outil automatisé ne sont pas comptés.
+- **Emplacements publicitaires** : deux seulement, sous l'outil et sous les résultats, jamais au
+  milieu de la saisie, pour que le site reste agréable sur mobile.
+- **Hébergeur conseillé : Railway** (Dockerfile détecté, volume, HTTPS et domaine intégrés).
+  L'image Docker reste utilisable chez n'importe quel hébergeur.
 - **Détecteur en deux réseaux** (cadres + type, puis niveau sur la découpe) plutôt qu'un seul
   réseau à « type × niveau » classes : les deux scores restent distincts et le lecteur de niveaux
   profite de toutes les captures, même incomplètes.
@@ -313,4 +349,5 @@ Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
   (« [COLLE ICI L'URL DU DÉPÔT] ») → skill non installé.
 - `ANTHROPIC_API_KEY` (analyse IA) et `COC_API_TOKEN` (API officielle, tag joueur) : à fournir
   dans `.env.local` (jamais commités).
-- Nom de domaine et URL canonique du site (SEO) : à définir.
+- Nom de domaine (`SITE_URL`), `ADMIN_CODE`, `ADSENSE_CLIENT` et les deux blocs d'annonces,
+  `EDITEUR`, `CONTACT`, `HEBERGEUR` : à renseigner chez l'hébergeur (voir `DEPLOIEMENT.md`).

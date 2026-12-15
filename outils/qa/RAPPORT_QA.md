@@ -1,5 +1,26 @@
 # Rapport QA — Clash Progress
 
+## Mise en ligne : publicités, mesure d'audience, /admin, pages légales (2026-12-15)
+
+`node outils/qa/mise-en-ligne.mjs` (build de production, AdSense configuré avec un faux
+identifiant, script Google intercepté) : **88 / 88** à 375, 768 et 1280 px. Vérifié :
+`robots.txt`, `sitemap.xml` et `ads.txt` conformes ; `/api/stats` répond toujours 204 et ignore
+les robots, Do Not Track et les requêtes invalides ; script AdSense et balise
+`google-adsense-account` présents ; un seul emplacement sur l'accueil, signalé « Publicité »,
+placé après l'outil ; un lien canonique propre à chaque page ; pages légales lisibles, sans
+défilement horizontal ; `/admin` non indexé, sans publicité, refuse un mauvais code et une autre
+origine, et affiche la source `utm_source` de la visite ; cookie admin httpOnly et SameSite
+strict ; aucune erreur JavaScript. Corrigé pendant la QA : à 375 px, les colonnes « Nombre » et
+« Part » du tableau de bord se coupaient au milieu des mots.
+
+Non-régression : `parcours.mjs` **146 / 146**, `v1.mjs` **38 / 38**, Vitest **111**.
+
+Image Docker construite et lancée avec un volume : toutes les pages répondent, la connexion à
+`/admin` fonctionne, les statistiques survivent à un redémarrage, et l'image ne contient ni
+`.env`, ni base de données, ni captures.
+
+---
+
 ## Comptes par nom d'utilisateur et code à 4 chiffres (2026-12-08)
 
 `node outils/qa/parcours.mjs` : **146 / 146** (les vérifications des comptes sont refaites pour

@@ -23,6 +23,9 @@ import { appliquerProfil, type ProfilJoueur } from "@/lib/profil";
 import { ImportTag } from "./ImportTag";
 import { useCompte } from "./CompteProvider";
 import { Contribution } from "./Contribution";
+import { mesurer } from "@/lib/stats/client";
+import type { ConfigPubs } from "@/lib/pubs";
+import { Pub } from "./Pub";
 
 type Phase = "import" | "analyse" | "travail";
 type Onglet = "verifier" | "resultats";
@@ -34,8 +37,10 @@ type Voie = "ia" | "manuel";
 
 const MAX_TH = GAME_DATA.meta.maxTownHall;
 
-export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = false, hasCollecte = false }: {
+export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = false, hasCollecte = false, pubs = null }: {
   children: ReactNode; hasAi: boolean; analyseImage?: boolean; hasTagApi?: boolean; hasCollecte?: boolean;
+  /** Publicités (AdSense) ; null : aucune. */
+  pubs?: ConfigPubs | null;
 }) {
   const [phase, setPhase] = useState<Phase>("import");
   const [onglet, setOnglet] = useState<Onglet>("verifier");
@@ -67,6 +72,11 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
   useEffect(() => {
     if (session) saveWorking(session);
   }, [session]);
+
+  // Mesure d'audience : chaque ouverture des résultats (sans aucune donnée du village).
+  useEffect(() => {
+    if (phase === "travail" && onglet === "resultats") mesurer("resultats");
+  }, [phase, onglet]);
 
   // Compte connecté : à l'arrivée, on rouvre le village enregistré (une seule fois, et seulement si
   // aucun village n'est déjà en cours dans cet onglet). Plus besoin de ressaisir son HDV.
@@ -151,6 +161,7 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
   };
 
   const commencerSaisie = (th: number) => {
+    mesurer("hdv", th);
     setSession(newManualSession(GAME_DATA, th));
     setOnglet("verifier");
     setPhase("travail");
@@ -160,6 +171,8 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
   /** Profil lu par tag : saisie à la main prête à l'HDV du joueur, héros et labo déjà remplis. */
   const commencerAvecProfil = (p: ProfilJoueur) => {
     if (p.townHall === null) return;
+    mesurer("tag");
+    mesurer("hdv", p.townHall);
     const s = appliquerProfil(GAME_DATA, newManualSession(GAME_DATA, p.townHall), p, (t, items) => synchroniser(GAME_DATA, t, items));
     setSession(s);
     setOnglet("verifier");
@@ -180,6 +193,7 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
 
   const exporter = () => {
     if (!session) return;
+    mesurer("export");
     const { imageUrl: _image, ...sansImage } = session;
     const blob = new Blob([JSON.stringify(sansImage, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -423,6 +437,8 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
                   })}
                     onVerifier={() => setOnglet("verifier")} />
                 )}
+                {/* Sous les résultats seulement : jamais pendant la saisie. */}
+                {onglet === "resultats" && pubs && <Pub client={pubs.client} slot={pubs.slotResultats} />}
               </div>
               {!manuel && hasCollecte && <Contribution session={session} />}
             </>

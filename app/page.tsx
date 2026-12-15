@@ -5,13 +5,17 @@
  * v1 : saisie des bâtiments uniquement. Les textes de l'analyse de capture (en pause, voir
  * lib/options.ts) ne s'affichent que si elle est réactivée.
  */
+import type { Metadata } from "next";
 import { Analyseur } from "@/components/Analyseur";
 import { analyseImageActive } from "@/lib/options";
+import { configPubs } from "@/lib/pubs";
+import { Pub } from "@/components/Pub";
 import { hasRealProvider } from "@/lib/vision";
 import { collecteActive } from "@/lib/vision/contribution-stockage";
 import { GAME_DATA } from "@/lib/game-data";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const FAQ_CAPTURE = [
   {
@@ -90,6 +94,7 @@ export default function Accueil() {
   const hasTagApi = Boolean(process.env.COC_API_TOKEN);
   const FAQ = capture ? FAQ_CAPTURE : hasTagApi ? [...FAQ_SAISIE.slice(0, 3), FAQ_TAG, ...FAQ_SAISIE.slice(3)] : FAQ_SAISIE;
   const ETAPES = capture ? ETAPES_CAPTURE : ETAPES_SAISIE;
+  const pubs = configPubs();
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -112,7 +117,7 @@ export default function Accueil() {
   };
 
   return (
-    <Analyseur hasAi={capture && hasRealProvider()} analyseImage={capture} hasTagApi={hasTagApi} hasCollecte={capture && collecteActive()}>
+    <Analyseur hasAi={capture && hasRealProvider()} analyseImage={capture} hasTagApi={hasTagApi} hasCollecte={capture && collecteActive()} pubs={pubs}>
       <section className="container section" aria-labelledby="comment">
         <h2 id="comment">Comment ça marche</h2>
         <ol className="steps">
@@ -129,6 +134,8 @@ export default function Accueil() {
           ))}
         </ol>
       </section>
+
+      {pubs && <div className="container"><Pub client={pubs.client} slot={pubs.slotAccueil} /></div>}
 
       <section className="container section" aria-labelledby="conseils">
         {capture ? (

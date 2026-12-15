@@ -1,0 +1,16 @@
+# Jamais dans l'image : secrets, données locales, captures, modèles, builds.
+.env
+.env.*
+!.env.example
+.data
+eval/captures
+modeles
+entrainement
+node_modules
+.next
+.git
+outils/qa/captures
+outils/dashboard
+test-results
+playwright-report
+*.tsbuildinfo

@@ -8,6 +8,7 @@ import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CODE_LONGUEUR, NOM_MAX, NOM_MIN } from "@/lib/compte/regles";
 import { useCompte } from "./CompteProvider";
+import { mesurer } from "@/lib/stats/client";
 
 type Onglet = "connexion" | "inscription";
 
@@ -33,6 +34,7 @@ export function EspaceCompte() {
       });
       const b = (await r.json()) as { error?: string };
       if (!r.ok) throw new Error(b.error ?? "Échec.");
+      if (onglet === "inscription") mesurer("compte");
       await recharger();
       router.push("/");
     } catch (err) {

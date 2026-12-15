@@ -2,12 +2,16 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { BoutonCompte, CompteProvider } from "@/components/CompteProvider";
 import { analyseImageActive } from "@/lib/options";
+import { MesureAudience } from "@/components/MesureAudience";
+import Script from "next/script";
+import { configPubs } from "@/lib/pubs";
+import { urlSite } from "@/lib/site";
 // Police libre (OFL) auto-hébergée : aucun appel à un service externe.
 import "@fontsource/lilita-one/latin-400.css";
 import "./globals.css";
 import "./analyse.css";
 
-export const metadata: Metadata = {
+const BASE: Metadata = {
   title: "Clash Progress — Temps pour maxer ton HDV",
   description:
     "Choisis ton Hôtel de Ville, indique le niveau de tes bâtiments et obtiens le temps estimé pour maxer ton HDV dans Clash of Clans, avec tes ouvriers, le Pass Or, les potions et les livres.",
@@ -19,6 +23,20 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+/** Lu à chaque requête : la même image Docker sert quelle que soit la configuration. */
+export function generateMetadata(): Metadata {
+  const site = urlSite();
+  const pubs = configPubs();
+  const verifGoogle = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  return {
+    ...BASE,
+    ...(site ? { metadataBase: new URL(site) } : {}),
+    ...(verifGoogle ? { verification: { google: verifGoogle } } : {}),
+    // Balise de validation du site demandée par AdSense.
+    ...(pubs ? { other: { "google-adsense-account": pubs.client } } : {}),
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#d9c5a7", width: "device-width", initialScale: 1 };
 
@@ -43,10 +61,17 @@ function Logo() {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const pubs = configPubs();
   return (
     <html lang="fr">
       <body>
+        {pubs && (
+          // Script AdSense : il affiche aussi le message de consentement (RGPD) configuré dans AdSense.
+          <Script async strategy="afterInteractive" crossOrigin="anonymous"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pubs.client}`} />
+        )}
         <CompteProvider>
+        <MesureAudience />
         <a className="skip-link" href="#contenu">Aller au contenu</a>
         <header className="site-header">
           <div className="container">
@@ -73,6 +98,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               entraîner son détecteur (retrait possible à tout moment avec ton code de suppression).</>}{" "}Ta
               sauvegarde reste dans ton navigateur, ou sur ton compte si tu en crées un (nom d&apos;utilisateur,
               code chiffré et village uniquement, aucune adresse e-mail ; suppression possible à tout moment).
+            </p>
+            <p className="footer-liens">
+              <Link href="/confidentialite">Confidentialité</Link>
+              <span aria-hidden="true"> · </span>
+              <Link href="/mentions-legales">Mentions légales</Link>
             </p>
           </div>
         </footer>
