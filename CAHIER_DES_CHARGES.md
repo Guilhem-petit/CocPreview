@@ -125,7 +125,9 @@ de vérifier que ce qui est incertain.
   monter tous les remparts au niveau maximum de l'HDV, le nombre déjà au max, et le détail par
   niveau actuel. Les nombres viennent de l'export du jeu (sans export : invitation à « Mettre à
   jour ») ; les prix de `data/game/` (niveaux 2 à 4 en or, ensuite or ou élixir au choix). Les
-  remparts pas encore achetés et les réductions d'événement ne sont pas comptés, et un prix non
+  remparts pas encore achetés et les réductions d'événement ne sont pas comptés. Avec le **Pass
+  Or**, chaque prix baisse de 20 % (réduction de coût des ouvriers, `bonuses.json`), et le prix
+  sans Pass Or reste affiché pour comparer. Un prix non
   vérifié est signalé. Les remparts n'ont pas de durée : le temps estimé ne change pas.
 
 ### F6 — Paramètres du joueur

@@ -26,7 +26,7 @@ function Prix({ c }: { c: CoutRemparts }) {
 
 export function VueRemparts({ session }: { session: Session }) {
   const th = session.townHall;
-  const b = th === null ? null : bilanRemparts(GAME_DATA, th, session.remparts);
+  const b = th === null ? null : bilanRemparts(GAME_DATA, th, session.remparts, session.settings.goldPass);
 
   if (!b) {
     return (
@@ -51,6 +51,10 @@ export function VueRemparts({ session }: { session: Session }) {
       <div className="row res-chips">
         <span className="chip">{entier.format(b.niveauxRestants)} niveau{b.niveauxRestants > 1 ? "x" : ""} de rempart à monter</span>
         <span className="chip">Aucune durée : ne change pas ton temps</span>
+        {b.reduction > 0 && total > 0 && (
+          <span className="chip rel-vert"><span className="chip-dot" aria-hidden="true" />
+            Pass Or : −{Math.round(b.reduction * 100)} % (au lieu de {compact.format(somme(b.totalSansPass))})</span>
+        )}
       </div>
 
       {b.total.orSeul > 0 && (
@@ -108,7 +112,10 @@ export function VueRemparts({ session }: { session: Session }) {
             </table>
           </div>
           <p className="small">
-            Prix de base du jeu, sans réduction d&apos;événement ni objet magique. Chiffres en or ou en élixir :
+            {b.reduction > 0
+              ? `Prix du jeu avec le Pass Or (−${Math.round(b.reduction * 100)} %), sans réduction d'événement ni objet magique.`
+              : "Prix de base du jeu, sans Pass Or (coche-le dans « Tes réglages » : −20 %), ni réduction d'événement, ni objet magique."}{" "}
+            Chiffres en or ou en élixir :
             à partir du niveau 5, chaque amélioration se paie avec l&apos;un ou l&apos;autre.
           </p>
         </div>

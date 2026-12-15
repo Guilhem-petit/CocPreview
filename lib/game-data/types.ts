@@ -54,7 +54,11 @@ export interface GameMeta {
 }
 
 export interface Bonuses {
-  goldPass: { builderTimeReduction: number; labTimeReduction: number; verified: boolean; source: string; notes?: string };
+  goldPass: {
+    builderTimeReduction: number; labTimeReduction: number;
+    /** Réduction de coût des améliorations des ouvriers (remparts compris). */
+    builderCostReduction: number; labCostReduction: number;
+    verified: boolean; source: string; notes?: string };
   builderPotion: { durationHours: number; speedMultiplier: number; verified: boolean; source: string };
   bookOfBuilding?: { effect: string; verified: boolean; source: string };
   maxBuilders: number;

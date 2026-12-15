@@ -1,7 +1,9 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: onglet Remparts avec le prix en or / élixir** — l'export du jeu
+**Dernier commit : fix: le Pass Or réduit aussi le prix des remparts** — avec le Pass Or coché,
+l'onglet Remparts applique −20 % à chaque prix (`builderCostReduction`) et rappelle le prix sans
+Pass Or. 128 tests ; QA parcours 175/175. Avant : **feat: onglet Remparts avec le prix en or / élixir** — l'export du jeu
 donne le nombre de remparts par niveau (gardé dans la session, `remparts`) ; nouvelle vue
 « Remparts » dans le bloc des résultats (`lib/remparts.ts`, `components/VueRemparts.tsx`) : prix
 total pour les maxer à l'HDV, part payable en or seulement, remparts au max, détail par niveau,

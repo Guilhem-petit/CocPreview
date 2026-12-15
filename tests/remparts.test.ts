@@ -42,6 +42,16 @@ describe("remparts : prix pour les maxer", () => {
     expect(b.niveauxNonVerifies).toEqual(mur.levels.find((l) => l.level === 20)!.verified ? [] : [20]);
   });
 
+  it("Pass Or : chaque prix baisse de 20 %", () => {
+    const sans = bilanRemparts(GAME_DATA, 15, { "14": 125 })!;
+    const avec = bilanRemparts(GAME_DATA, 15, { "14": 125 }, true)!;
+    expect(GAME_DATA.bonuses.goldPass.builderCostReduction).toBe(0.2);
+    expect(avec.reduction).toBe(0.2);
+    expect(avec.total.auChoix).toBe(125 * (prix(15) * 0.8 + prix(16) * 0.8));
+    expect(avec.totalSansPass).toEqual(sans.total);
+    expect(sans.reduction).toBe(0);
+  });
+
   it("sans données de l'export : rien n'est deviné", () => {
     expect(bilanRemparts(GAME_DATA, 15, undefined)).toBeNull();
   });

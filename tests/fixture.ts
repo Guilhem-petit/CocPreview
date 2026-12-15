@@ -53,7 +53,7 @@ export const FIXTURE: GameData = {
   buildings: [canon, tour, heros, mur],
   research: [],
   bonuses: {
-    goldPass: { builderTimeReduction: 0.2, labTimeReduction: 0.2, verified: true, source: "test" },
+    goldPass: { builderTimeReduction: 0.2, labTimeReduction: 0.2, builderCostReduction: 0.2, labCostReduction: 0.2, verified: true, source: "test" },
     builderPotion: { durationHours: 1, speedMultiplier: 10, verified: true, source: "test" },
     maxBuilders: 6,
   },

@@ -4,6 +4,7 @@
  * Un rempart s'améliore sans ouvrier ni durée : seul le prix compte. Les niveaux 2 à 4 se paient
  * en or ; à partir du niveau 5, en or OU en élixir, au choix à chaque amélioration (`anyOf`).
  * Les nombres viennent de l'export du jeu (`remparts` de la session) ; rien n'est deviné.
+ * Avec le Pass Or, chaque prix baisse de la réduction de coût des ouvriers (`bonuses.json`, 20 %).
  */
 import type { BuildingData, GameData } from "./game-data/types";
 import { countAt, maxLevelAt } from "./game-data/rules";
@@ -45,11 +46,15 @@ export interface BilanRemparts {
   total: CoutRemparts;
   /** Niveaux utilisés dans le calcul dont le prix n'est pas encore vérifié. */
   niveauxNonVerifies: number[];
+  /** Réduction appliquée (0 sans Pass Or). */
+  reduction: number;
+  /** Total sans Pass Or, pour comparer. */
+  totalSansPass: CoutRemparts;
 }
 
 const vide = (): CoutRemparts => ({ orSeul: 0, auChoix: 0 });
 
-/** Prix d'un niveau de rempart, ou null s'il est inconnu. */
+/** Prix de base d'un niveau de rempart, ou null s'il est inconnu. */
 function prixNiveau(b: BuildingData, niveau: number): CoutRemparts | null {
   const l = b.levels.find((x) => x.level === niveau);
   const c = l?.costs as Record<string, unknown> | undefined;
@@ -61,9 +66,12 @@ function prixNiveau(b: BuildingData, niveau: number): CoutRemparts | null {
 }
 
 /** Bilan des remparts à cet HDV, ou null si l'export ne les a pas donnés. */
-export function bilanRemparts(data: GameData, th: number, remparts: Record<string, number> | undefined): BilanRemparts | null {
+export function bilanRemparts(data: GameData, th: number, remparts: Record<string, number> | undefined, passOr = false): BilanRemparts | null {
   const b = data.buildings.find((x) => x.id === REMPART_ID);
   if (!b || !remparts) return null;
+  const reduction = passOr ? data.bonuses.goldPass.builderCostReduction : 0;
+  const reduit = (prix: number) => Math.round(prix * (1 - reduction));
+  const totalSansPass = vide();
   const max = maxLevelAt(b, th);
   const attendus = countAt(b, th);
   const nonVerifies = new Set<number>();
@@ -82,8 +90,10 @@ export function bilanRemparts(data: GameData, th: number, remparts: Record<strin
     for (let n = niveau + 1; n <= max; n++) {
       const p = prixNiveau(b, n);
       if (!p) continue;
-      parRempart.orSeul += p.orSeul;
-      parRempart.auChoix += p.auChoix;
+      parRempart.orSeul += reduit(p.orSeul);
+      parRempart.auChoix += reduit(p.auChoix);
+      totalSansPass.orSeul += p.orSeul * nombre;
+      totalSansPass.auChoix += p.auChoix * nombre;
       if (b.levels.find((x) => x.level === n)?.verified === false) nonVerifies.add(n);
     }
     const ligne = {
@@ -103,5 +113,7 @@ export function bilanRemparts(data: GameData, th: number, remparts: Record<strin
     lignes,
     total,
     niveauxNonVerifies: [...nonVerifies].sort((a, c) => a - c),
+    reduction,
+    totalSansPass,
   };
 }

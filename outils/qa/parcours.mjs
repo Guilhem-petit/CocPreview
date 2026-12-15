@@ -208,6 +208,12 @@ try {
     ok(/\d/.test(prixMurs ?? "") && await page.getByText("d'or ou d'élixir").isVisible(), `${largeur}px : vue Remparts : prix en or / élixir (${prixMurs})`);
     ok((await page.locator(".parcat-table tbody tr").count()) === 1, `${largeur}px : remparts : détail par niveau (200 remparts niveau 9)`);
     ok((await debordementDe(page)) <= 0, `${largeur}px : vue Remparts sans défilement horizontal`);
+    await page.getByLabel(/Pass Or actif/).check();
+    await page.locator(".res-time", { hasNotText: prixMurs ?? "" }).waitFor({ timeout: 5000 }).catch(() => {});
+    const prixPass = await page.locator(".res-time").textContent();
+    const net = (t) => (t ?? "").replace(/\s/g, " ");
+    ok(net(prixMurs) === "640 M" && net(prixPass) === "512 M", `${largeur}px : remparts : le Pass Or baisse le prix de 20 % (${prixMurs} → ${prixPass})`);
+    await page.getByLabel(/Pass Or actif/).uncheck();
     if (largeur === 375) await page.locator(".res-hero").screenshot({ path: `${OUT}remparts-${largeur}.jpg`, type: "jpeg", quality: 80 });
     await page.locator(".res-vue", { hasText: "Bâtiments" }).click();
     ok(/\d/.test(await page.locator(".res-time").textContent() ?? "") && (await page.locator(".parcat-table tbody tr").count()) > 0,
