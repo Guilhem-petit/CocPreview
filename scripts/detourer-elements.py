@@ -52,6 +52,25 @@ def garder_principal(opaque):
     t = np.array(tailles); garde = t >= 0.04 * t.max(); garde[0] = False
     return garde[etiq]
 
+def poches_blanches(a, sat, lum, zone):
+    """Fond enfermé par le bâtiment (entre deux fils, sous une arche) : blanc presque pur, assez grand
+    pour ne pas être un reflet. Les zones blanches dessinées (crânes, toiles) sont plus grises ou plus petites."""
+    blanc = (sat <= 8) & (lum >= 242) & ~zone
+    h, w = blanc.shape
+    vu = np.zeros_like(blanc); trous = np.zeros_like(blanc); seuil = 0.002 * h * w
+    for y, x in zip(*np.nonzero(blanc)):
+        if vu[y, x]: continue
+        pile, comp = [(y, x)], []
+        vu[y, x] = True
+        while pile:
+            cy, cx = pile.pop(); comp.append((cy, cx))
+            for ny, nx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                if 0 <= ny < h and 0 <= nx < w and blanc[ny, nx] and not vu[ny, nx]:
+                    vu[ny, nx] = True; pile.append((ny, nx))
+        if len(comp) >= seuil:
+            ys, xs = zip(*comp); trous[list(ys), list(xs)] = True
+    return trous
+
 def detourer(im, fond):
     if fond == "png":
         return im.convert("RGBA")
@@ -59,6 +78,8 @@ def detourer(im, fond):
     sat, lum = a.max(axis=2) - a.min(axis=2), a.mean(axis=2)
     candidat = (lum < 40) if fond == "noir" else ((sat <= 10) & (lum >= 238)) if fond == "blanc" else ((sat <= 22) & (lum >= 150))
     zone = remplir_depuis_bords(candidat)
+    if fond != "noir":
+        zone |= poches_blanches(a, sat, lum, zone)
     opaque = garder_principal(~zone)
     m = Image.fromarray(np.where(opaque, 255, 0).astype(np.uint8))
     m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7))

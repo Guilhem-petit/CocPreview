@@ -1,7 +1,10 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: images des bâtiments restants** — 26 nouvelles images fournies par le
+**Dernier commit : fix: plus de blanc entre les fils de la bombe aérienne** — le détourage retire
+aussi les poches de blanc pur enfermées dans l'image (entre les fils de la bombe aérienne, entre
+les jambes du Bûcheur), assez grandes pour ne pas être un reflet ; les autres images sont
+inchangées (comparées pixel à pixel). Avant : **feat: images des bâtiments restants** — 26 nouvelles images fournies par le
 porteur du projet (`Batiment_restant/`), détourées par `scripts/detourer-elements.py` (fond blanc,
 gris, noir ou faux damier retiré, petits morceaux détachés supprimés) : tours fusionnées et
 défenses des HDV 15 à 19, gardiens (Artilleuse, Destructeur, Bûcheur), les 7 pièges, Cabane de
