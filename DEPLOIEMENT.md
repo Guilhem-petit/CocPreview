@@ -6,7 +6,8 @@ mise en ligne. La validation AdSense prend ensuite de quelques jours à quelques
 
 Le site est livré avec un `Dockerfile` : n'importe quel hébergeur capable de lancer une image
 Docker convient, à une condition. Il faut un **disque persistant** monté sur `/data`, car les
-comptes, les villages enregistrés et les statistiques y sont stockés (SQLite, un seul fichier).
+statistiques de fréquentation y sont stockées (SQLite, un seul fichier). Les villages des joueurs,
+eux, restent dans leur navigateur : il n'y a plus de comptes sur le serveur.
 
 ## 1. Choisir l'hébergeur
 
@@ -28,7 +29,7 @@ Les prix changent : vérifie-les sur le site de l'hébergeur avant de t'engager.
    montage : `/data`.
 4. Le site tourne sous un utilisateur sans droits d'administration, alors que Railway monte
    ses volumes en administrateur. Ajoute donc la variable `RAILWAY_RUN_UID=0`, sinon les
-   comptes ne pourront pas être enregistrés.
+   statistiques ne pourront pas être enregistrées.
 5. Dans **Variables**, ajoute au minimum :
 
    | Variable | Valeur |
@@ -65,13 +66,10 @@ openssl rand -base64 24
 
 Garde-le dans un gestionnaire de mots de passe : c'est lui qui ouvre `/admin`.
 
-### Import par tag joueur
+### Anciennes variables à supprimer
 
-Le jeton de l'API officielle Clash of Clans est lié à une adresse IP fixe. La plupart des
-hébergeurs changent d'adresse IP sortante d'un redémarrage à l'autre. Sans IP fixe, laisse
-`COC_API_TOKEN` vide : l'option « tag joueur » disparaît simplement du site, la saisie des
-bâtiments fonctionne normalement. Pour l'activer plus tard, il faut une IP sortante fixe (une
-option payante chez certains hébergeurs) ou un relais déclaré dans `COC_API_BASE`.
+L'import par tag joueur a été retiré le 2026-12-15 (l'export du jeu le remplace). Les variables
+`COC_API_TOKEN` et `COC_API_BASE` ne servent plus : tu peux les supprimer dans Railway.
 
 ## 2. Le nom de domaine
 
@@ -131,8 +129,7 @@ montre, sur 30 jours :
 
 - les visiteurs uniques par jour et les pages vues ;
 - les sources (Google, Reddit, Discord, accès direct…) et les appareils ;
-- les HDV choisis, les simulations menées jusqu'aux résultats, les exports et les imports par tag ;
-- les comptes créés et les HDV des villages enregistrés.
+- les HDV choisis, les simulations menées jusqu'aux résultats et les imports de l'export du jeu.
 
 La mesure est faite par le site lui-même, sans cookie et sans conserver d'adresse IP. Elle
 respecte « Do Not Track » et ignore les robots. Elle ne montre que des totaux, jamais le

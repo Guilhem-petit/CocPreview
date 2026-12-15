@@ -19,25 +19,19 @@ export default function Confidentialite() {
         <h1 className="h2">Confidentialité</h1>
         <p>Clash Progress conserve le moins possible : ni adresse e-mail, ni nom réel, ni adresse IP.</p>
 
-        <h2 className="h3">Sans compte</h2>
+        <h2 className="h3">Ton village</h2>
         <p>
-          Les niveaux que tu saisis restent dans ton navigateur (stockage local). Ils ne sont envoyés à personne.
-          Le tag joueur, si tu l&apos;utilises, sert seulement à lire ton profil public dans l&apos;API officielle de
-          Clash of Clans ; il n&apos;est pas conservé.
-        </p>
-
-        <h2 className="h3">Avec un compte</h2>
-        <p>
-          Sont conservés : ton nom d&apos;utilisateur, ton code (chiffré, illisible même pour nous) et ton village
-          (HDV, niveaux, réglages). Un cookie de session, indispensable à la connexion, garde ta session ouverte
-          30 jours. Tu peux supprimer ton compte et tout ce qu&apos;il contient à tout moment depuis la
-          page <Link href="/compte">Mon compte</Link>.
+          L&apos;export des données du village que tu colles est lu dans ton navigateur : il n&apos;est jamais
+          envoyé au site. Tes villages (HDV, niveaux, tag joueur, réglages) sont gardés dans le stockage local de
+          ton navigateur, sur ton appareil uniquement, pour que tu les retrouves à ta prochaine visite. Tu peux
+          retirer un village à tout moment depuis le menu « Mes villages » ; effacer les données du site dans ton
+          navigateur les supprime aussi. Il n&apos;y a pas de compte : aucun nom d&apos;utilisateur ni mot de passe.
         </p>
 
         <h2 className="h3">Mesure d&apos;audience</h2>
         <p>
           Pour savoir combien de personnes utilisent le site et d&apos;où elles viennent, le site compte les pages
-          vues et quelques actions (choix d&apos;un HDV, consultation des résultats, création de compte), sans
+          vues et quelques actions (choix d&apos;un HDV, import d&apos;un export du jeu, consultation des résultats), sans
           cookie et sans service extérieur. Un visiteur est reconnu pendant une seule journée grâce à une empreinte
           anonyme, recalculée avec une clé secrète tirée au hasard chaque jour et jamais enregistrée : personne ne
           peut ensuite retrouver qui tu es. Ton adresse IP n&apos;est pas conservée. Les chiffres sont gardés
@@ -61,7 +55,7 @@ export default function Confidentialite() {
 
         <h2 className="h3">Tes droits</h2>
         <p>
-          Tu peux accéder à tes données, les corriger ou les supprimer (tout se fait depuis ton compte). Pour toute
+          Tes villages ne quittent pas ton appareil : tu les corriges ou les supprimes toi-même sur le site. Pour toute
           question{m.contact ? <> : <a href={`mailto:${m.contact}`}>{m.contact}</a></> : ", passe par le contact des mentions légales"}.
           Tu peux aussi saisir la CNIL (cnil.fr).
         </p>

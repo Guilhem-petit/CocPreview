@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { BoutonCompte, CompteProvider } from "@/components/CompteProvider";
 import { analyseImageActive } from "@/lib/options";
 import { MesureAudience } from "@/components/MesureAudience";
 import { configPubs } from "@/lib/pubs";
@@ -73,13 +72,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </head>
       )}
       <body>
-        <CompteProvider>
         <MesureAudience />
         <a className="skip-link" href="#contenu">Aller au contenu</a>
         <header className="site-header">
           <div className="container">
             <Link href="/" className="logo" aria-label="Clash Progress, accueil"><Logo /><span className="logo-texte">Clash Progress</span></Link>
-            <BoutonCompte />
           </div>
         </header>
         <div className="bandeau">
@@ -98,9 +95,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               ils peuvent changer à chaque mise à jour du jeu.{analyseImageActive() && <>{" "}Ta capture est analysée par le
               détecteur du site ou transmise au service d&apos;analyse d&apos;image (Anthropic) le temps de
               l&apos;analyse ; Clash Progress ne la conserve pas, sauf si tu choisis de la donner, vérifiée, pour
-              entraîner son détecteur (retrait possible à tout moment avec ton code de suppression).</>}{" "}Ta
-              sauvegarde reste dans ton navigateur, ou sur ton compte si tu en crées un (nom d&apos;utilisateur,
-              code chiffré et village uniquement, aucune adresse e-mail ; suppression possible à tout moment).
+              entraîner son détecteur (retrait possible à tout moment avec ton code de suppression).</>}{" "}Ton
+              village reste dans ton navigateur, sur ton appareil : il n&apos;est jamais envoyé au site.
             </p>
             <p className="footer-liens">
               <Link href="/confidentialite">Confidentialité</Link>
@@ -109,7 +105,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
           </div>
         </footer>
-        </CompteProvider>
       </body>
     </html>
   );

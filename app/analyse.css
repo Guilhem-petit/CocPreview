@@ -467,3 +467,64 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 .import-export-details[open] > summary { margin-bottom: 6px; }
 .tag-en-cours { display: inline-block; margin-top: 4px; }
 .card + h2.h3 { margin-top: 14px; }
+
+/* ---------- Village : emblème, mise à jour, mes villages ---------- */
+.embleme-hdv { flex-shrink: 0; filter: drop-shadow(0 3px 0 rgba(20,11,4,.45)); }
+.village-tete { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.village-tete > div { min-width: 0; }
+.village-tag { font-weight: 700; letter-spacing: .03em; }
+.village-actions { align-items: center; }
+.menu-villages { position: relative; }
+.menu-villages > summary { list-style: none; cursor: pointer; }
+.menu-villages > summary::-webkit-details-marker { display: none; }
+.menu-villages > summary::after { content: " ▾"; }
+.menu-villages-liste { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: min(300px, 90vw);
+  display: grid; gap: 6px; padding: 10px; background: var(--surface); }
+.menu-villages-liste hr { border: 0; border-top: 1px solid var(--border); margin: 4px 0; width: 100%; }
+.village-choix { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 8px; text-align: left;
+  border: 2px solid transparent; border-radius: var(--radius-sm); background: var(--surface-2); color: inherit; font: inherit; cursor: pointer; }
+.village-choix:hover { border-color: var(--border); }
+.village-choix[aria-current="true"] { border-color: var(--gold); }
+.village-actuel { margin-left: auto; color: var(--gold); font-weight: 700; }
+.villages-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.collage { margin-top: 12px; }
+.collage-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+@media (max-width: 599px) {
+  .village-actions { width: 100%; }
+  .village-actions > .btn, .village-actions > .menu-villages { flex: 1; }
+  .village-actions .menu-villages > summary { width: 100%; justify-content: center; }
+  .menu-villages-liste { right: 0; left: auto; width: min(320px, calc(100vw - 32px)); }
+}
+
+/* ---------- Onglet Prochain HDV ---------- */
+.conseil-tete { text-align: center; }
+.conseil-tete .eyebrow { color: var(--violet-ink); }
+.conseil-jauge { position: relative; width: min(300px, 100%); margin: 0 auto; }
+.jauge { display: block; width: 100%; height: auto; }
+.jauge-zone { fill: none; stroke-width: 14; }
+.jauge-zone-rester { stroke: #e0675d; }
+.jauge-zone-presque { stroke: #f2b632; }
+.jauge-zone-pret { stroke: #3fae5a; }
+.jauge-aiguille { stroke: #140b04; stroke-width: 4; stroke-linecap: round; transition: all .4s ease-out; }
+.jauge-pivot { fill: #140b04; }
+.conseil-score { position: absolute; left: 0; right: 0; bottom: -6px; margin: 0; font: 400 1.5rem/1 var(--font-display);
+  color: #fff; text-shadow: var(--stroke-sm); }
+.conseil-verdict { font: 400 clamp(1.5rem, 5vw, 2.1rem)/1.15 var(--font-display); color: #fff; text-shadow: var(--stroke-sm); margin: 18px 0 6px; }
+.conseil-parts { list-style: none; padding: 0; margin: 14px 0 8px; display: grid; gap: 10px; text-align: left; }
+.conseil-parts .score-head > .tabular { white-space: nowrap; }
+.priorites { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; counter-reset: prio; }
+.priorite { counter-increment: prio; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 2px;
+  padding: 10px 12px; border: 2px solid var(--outline); border-radius: var(--radius-sm); background: var(--surface-2); }
+.priorite::before { content: counter(prio); grid-row: span 3; align-self: center; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; background: var(--gold); color: #140b04; }
+.priorite-etiquette { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; color: var(--gold); }
+.priorite-heros { border-left: 6px solid var(--gold); }
+.priorite-defenses { border-left: 6px solid #f08a5d; }
+.priorite-nom { font-weight: 700; }
+.priorite-detail { grid-column: 2; }
+.tab-conseil { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .jauge-aiguille { transition: none; } }
+@media (max-width: 479px) {
+  .tabs { padding: 0 4px; gap: 0; }
+  .tab { padding: 10px 10px; font-size: 1rem; gap: 6px; }
+}

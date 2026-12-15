@@ -39,8 +39,10 @@ export interface Session {
   townHallConfirmed: boolean;
   items: ItemState[];
   settings: EngineSettings;
-  /** Tag joueur lu via l'API officielle (pour actualiser le profil plus tard). */
+  /** Tag joueur lu dans l'export des données du village : identifie le compte du jeu. */
   tag?: string;
+  /** Moment de l'export du jeu utilisé (ISO), pour afficher la fraîcheur des niveaux. */
+  exportLe?: string;
   /** Zone du village recadrée par le joueur (normalisée) ; prime sur celle de l'analyse. */
   villageZone?: Box;
 }

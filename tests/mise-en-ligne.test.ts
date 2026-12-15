@@ -1,7 +1,8 @@
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
 import { codeAdmin, codeValide, jetonAdmin, jetonValide } from "@/lib/admin";
-import { chiffresComptes, Depot } from "@/lib/compte/depot";
+import { effacerAnciensComptes } from "@/lib/serveur/base";
+import { origineRefusee, tropDEssais } from "@/lib/serveur/http";
 import { configPubs, ligneAdsTxt } from "@/lib/pubs";
 import { mentions, urlSite } from "@/lib/site";
 import { appareilDe, cheminPropre, estRobot, Mesure, sourceDe } from "@/lib/stats/mesure";
@@ -64,15 +65,32 @@ describe("mesure d'audience", () => {
     expect((db.prepare("SELECT COUNT(*) AS n FROM stats_evenements").get() as { n: number }).n).toBe(1);
   });
 
-  it("chiffres des comptes : agrégés, HDV des villages enregistrés", () => {
+  it("les tables des anciens comptes sont effacées, les statistiques gardées", () => {
     const db = new DatabaseSync(":memory:");
-    const d = new Depot(db);
-    const a = d.creerUtilisateur("Alpha", "h")!;
-    const b = d.creerUtilisateur("Beta", "h")!;
-    d.ecrireVillage(a, { townHall: 15 });
-    d.ecrireVillage(b, { townHall: 15 });
-    const c = chiffresComptes(db);
-    expect(c).toMatchObject({ total: 2, villages: 2, hdv: [{ th: 15, n: 2 }] });
+    db.exec(`CREATE TABLE utilisateurs (id INTEGER PRIMARY KEY, nom TEXT);
+      CREATE TABLE sessions (jeton TEXT); CREATE TABLE villages (utilisateur_id INTEGER, donnees TEXT);
+      INSERT INTO utilisateurs (nom) VALUES ('Alpha');`);
+    new Mesure(db).enregistrer({ type: "page", ip: "1", ua: UA_PC }, JOUR);
+    effacerAnciensComptes(db);
+    const tables = (db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as { name: string }[]).map((t) => t.name);
+    expect(tables).not.toContain("utilisateurs");
+    expect(tables).not.toContain("villages");
+    expect(tables).toContain("stats_evenements");
+  });
+});
+
+describe("outils HTTP", () => {
+  it("refuse une écriture venue d'un autre site", () => {
+    const req = (origin: string | null) => new Request("https://site.fr/api/x", { method: "POST", headers: { host: "site.fr", ...(origin ? { origin } : {}) } });
+    expect(origineRefusee(req("https://site.fr"))).toBe(false);
+    expect(origineRefusee(req("https://pirate.fr"))).toBe(true);
+    expect(origineRefusee(req(null))).toBe(false);
+  });
+  it("limite le nombre d'essais dans la fenêtre", () => {
+    const cle = `t${Math.random()}`;
+    const r = [1, 2, 3, 4].map(() => tropDEssais(cle, 3, 60_000, 1000));
+    expect(r).toEqual([false, false, false, true]);
+    expect(tropDEssais(cle, 3, 60_000, 1000 + 61_000)).toBe(false);
   });
 });
 

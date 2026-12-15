@@ -27,7 +27,8 @@ de vérifier que ce qui est incertain.
 
 > **Décision du 2026-12-08 — v1 sans analyse de capture.** La v1 repose uniquement sur la
 > saisie des bâtiments (F7), avec l'import par tag (F9), les comptes (F8) et les résultats (F4 à
-> F6). L'analyse de capture (F1, F2, F3, F10) est **en pause** : la première vraie analyse ne
+> F6). *(Le 2026-12-15, F8 et F9 sont remplacés par l'export du jeu (F9 bis) et les villages gardés
+> sur l'appareil (F12).)* L'analyse de capture (F1, F2, F3, F10) est **en pause** : la première vraie analyse ne
 > relevait qu'une petite partie du village et aucun niveau. Son code reste en place et testé ;
 > elle n'est proposée que si le serveur l'active (`ANALYSE_IMAGE=1`). Tant qu'elle est en pause,
 > le site ne mentionne ni capture, ni IA, et les routes `/api/analyse` et `/api/contribution`
@@ -136,47 +137,23 @@ de vérifier que ce qui est incertain.
 - Mêmes résultats, réglages, sauvegarde et export que la voie IA.
 - Plus tard (non décidé) : une éventuelle offre payante pour la voie IA afin d'en couvrir le coût.
 
-### F8 — Comptes (décision du 2026-12-07)
-- **Décision du 2026-12-08** : création de compte avec **un nom d'utilisateur et un code à
-  4 chiffres**, sans e-mail ni autre donnée personnelle. Le nom est unique, sans tenir compte
-  des majuscules (« Guigui » = « guigui ») : un nom déjà pris est refusé. 3 à 20 caractères :
-  lettres (accents compris), chiffres, tiret, point, tiret bas. Le joueur est invité à noter son
-  code et à ne pas réutiliser celui de sa carte bancaire ou de son téléphone.
-- Une fois connecté, le village (HDV, niveaux, réglages) est **enregistré automatiquement** sur
-  le compte et **se rouvre tout seul** à la visite suivante, sur n'importe quel appareil : plus
-  besoin de ressaisir son HDV. L'HDV du compte est mis en avant pour une nouvelle saisie et
-  pré-rempli pour une nouvelle analyse.
-- La capture n'est jamais conservée, même avec un compte.
-- Sécurité : code haché (scrypt, sel aléatoire), cookie de session httpOnly SameSite=Lax
-  (Secure en HTTPS) valable 30 jours, jetons stockés sous forme d'empreinte, contrôle d'origine
-  sur les écritures, message d'erreur identique que le nom existe ou non. Un code à 4 chiffres
-  n'ayant que 10 000 valeurs : **blocage du compte après 5 codes faux d'affilée** (15 min, puis
-  le double à chaque nouvel échec, jusqu'à 24 h ; enregistré en base), et 30 essais de connexion
-  au plus par adresse IP et par quart d'heure.
-- Le joueur peut se déconnecter et **supprimer son compte** (village compris) à tout moment.
-- Code oublié : pas de récupération possible (aucun e-mail) ; le joueur crée un nouveau compte.
+### F8 — Comptes : retirés (décision du 2026-12-15)
+- Les comptes (nom + code à 4 chiffres, décision du 2026-12-08) sont **supprimés**, avec les
+  villages qu'ils contenaient sur le serveur. Ils sont remplacés par les villages gardés sur
+  l'appareil (F12) : plus d'inscription, plus de code à retenir. Les anciennes tables sont
+  effacées au démarrage du serveur ; l'adresse `/compte` renvoie à l'accueil.
 
-### F9 — Import par tag joueur, laboratoire et familiers (décision du 2026-12-07)
-- Le joueur peut saisir son **tag joueur** (ex. #2PP8Y0LQ). Le site lit son profil public dans
-  l'**API officielle Clash of Clans** (côté serveur, `COC_API_TOKEN`) : niveau de l'HDV, héros,
-  troupes, sorts, engins de siège, brigades et familiers du village principal.
-- Depuis la voie gratuite, un tag suffit pour ouvrir la saisie directement au bon HDV, avec héros,
-  laboratoire et familiers déjà remplis (marqués « profil ») : il ne reste que les bâtiments, que
-  l'API officielle ne fournit pas. Le tag est gardé avec le village pour « Actualiser » plus tard.
-- Le laboratoire et la maison des familiers entrent dans le calcul (une recherche à la fois
-  chacun, en parallèle des ouvriers). Quand l'un d'eux fixe la date de fin, le résultat le dit :
-  des ouvriers en plus ne changent alors rien.
-- Jamais de niveau deviné : une unité absente du profil alors que son groupe y figure est « pas
-  encore débloquée » ; si tout un groupe manque, ses niveaux restent à saisir. Sans jeton côté
-  serveur, l'import par tag n'est pas proposé et la saisie à la main fonctionne seule.
-- Limites affichées : amélioration en cours invisible dans l'API, niveau du laboratoire non
-  attendu, assistant du labo, potions et livres de recherche non comptés.
+### F9 — Import par tag joueur : retiré (décision du 2026-12-15)
+- L'import par tag (API officielle, profil sans bâtiments) est **supprimé** : l'export du jeu
+  (F9 bis) donne tout, bâtiments compris, sans clé d'API ni relais. Les variables
+  `COC_API_TOKEN` et `COC_API_BASE` ne servent plus. Le laboratoire et la maison des familiers
+  restent comptés dans le calcul (F4).
 
 ### F9 bis — Import de l'export des données du village (décision du 2026-12-15)
 - Le jeu propose, dans Réglages → Plus de réglages, de copier un **export des données du village**
   (texte JSON). Le joueur le colle sur le site : HDV, **bâtiments**, pièges, gardiens, héros,
   troupes, sorts, engins, brigades et familiers sont remplis d'un coup. C'est la voie proposée en
-  premier ; le tag joueur et la saisie à la main restent disponibles.
+  premier ; la saisie à la main reste disponible.
 - Lecture **dans le navigateur uniquement** : le texte n'est jamais envoyé au serveur.
 - Correspondance par l'identifiant du jeu (`gameId` de `data/game/`, issu des fichiers du jeu,
   recoupé à 100 % sur 131 éléments avec le projet libre chiefpansancolt/clash-of-clans-data).
@@ -189,6 +166,38 @@ de vérifier que ce qui est incertain.
 - S'il ne reste rien à saisir, le joueur arrive directement sur ses résultats.
 - Le format n'est pas documenté par Supercell : s'il change, l'import échoue proprement avec une
   explication, et la saisie à la main reste possible.
+
+### F12 — Mes villages sur l'appareil et « Mettre à jour » (décision du 2026-12-15)
+- **Pas de compte** : le village est gardé dans le navigateur du joueur (stockage local) et
+  **se rouvre tout seul** à chaque visite sur le même appareil, jusqu'à ce que le joueur efface
+  les données du site. Il n'est ni envoyé ni synchronisé entre appareils.
+- En haut à gauche, un **emblème de l'Hôtel de Ville** (dessin original, couleur et numéro de
+  l'HDV), le tag du compte et la date de l'export.
+- **Plusieurs comptes** (12 au plus) : « Mes villages » liste les villages gardés, permet de
+  passer de l'un à l'autre, d'**importer un autre compte**, de saisir un village à la main ou de
+  **retirer** le village affiché (après confirmation). Un village est identifié par son tag.
+- **« Mettre à jour »** : le joueur recolle un nouvel export ; s'il s'agit du même tag, le
+  village est actualisé en gardant ses réglages (ouvriers, Pass Or, rythme…). Un export d'un
+  autre tag est ajouté comme nouveau village, et le site le dit. Mettre à jour un village saisi
+  à la main le remplace par l'export.
+
+### F13 — Onglet « Prochain HDV » : faut-il passer à l'HDV suivant ? (décision du 2026-12-15)
+- Une **jauge** (0 à 100 %) mesure l'avancement dans l'HDV actuel, pondéré par le temps de
+  travail : pour chaque élément, la part faite entre le max de l'HDV précédent et le max de
+  l'HDV actuel. Poids (choix éditorial, modifiable dans `lib/conseil-hdv.ts`) :
+  **héros 50 %**, **défenses principales 35 %** (Aigle artilleur, Tour de l'enfer, Arc-X,
+  Catapulte erratique, Monolithe, Tour runique, Tour multi-équipée, Cracheur de feu, Tour
+  multi-archères, Canon à ricochet, Tour de super sorciers, Tour vengeuse, Tour artificière, Tour
+  à piques),
+  **autres défenses et pièges 15 %**.
+- Verdict : « Prêt pour l'HDV suivant » (≥ 85 % et héros ≥ 75 %), « Presque prêt » (≥ 60 % et
+  héros ≥ 50 %), sinon « Reste encore » ; à l'HDV maximum, pas de passage possible. Le texte
+  explique pourquoi (« rusher » affaiblit le village face aux adversaires du niveau suivant).
+- Sous la jauge, **« À améliorer en priorité »** : héros d'abord, puis défenses principales,
+  puis le reste, du moins avancé au plus avancé (niveau actuel → cible, niveaux et temps de
+  travail restants). La durée de l'amélioration de l'HDV suivant est rappelée.
+- Les niveaux inconnus ne sont jamais devinés : ils sont exclus du calcul et le joueur est
+  invité à les compléter. C'est un conseil, pas une règle du jeu.
 
 ### F10 — Détecteur de villages propre au site (décision du 2026-12-07)
 - En plus de Claude, le site a **son propre détecteur** : un réseau repère chaque bâtiment et
@@ -217,7 +226,7 @@ de vérifier que ce qui est incertain.
   (AdSense « Confidentialité et messages »). Le site n'a pas d'autre bandeau.
 - **Mesure d'audience faite par le site**, sans cookie et sans conserver d'adresse IP :
   visiteurs uniques par jour, pages vues, sources (`utm_source` ou site d'origine), appareils,
-  HDV choisis, résultats consultés, imports par tag, exports, comptes créés. Do Not Track et GPC
+  HDV choisis, résultats consultés, imports de l'export du jeu. Do Not Track et GPC
   sont respectés, les robots ignorés, les données agrégées purgées après 13 mois.
 - **Tableau de bord `/admin`** réservé au propriétaire (code `ADMIN_CODE`), non indexé : totaux
   sur 30 jours, jamais le détail d'un joueur.

@@ -14,7 +14,7 @@ import { NextResponse } from "next/server";
 import { analyseImageActive } from "@/lib/options";
 import sharp from "sharp";
 import { GAME_DATA } from "@/lib/game-data";
-import { erreur, ipDe, origineRefusee, tropDEssais } from "@/lib/compte/http";
+import { erreur, ipDe, origineRefusee, tropDEssais } from "@/lib/serveur/http";
 import { ContributionSchema } from "@/lib/vision/contribution";
 import {
   collecteActive, enregistrerContribution, EXTENSIONS, supprimerContribution, type TypeImage,

@@ -32,6 +32,8 @@ export interface NiveauExport {
 
 export interface ExportJeu {
   tag: string | null;
+  /** Moment de l'export dans le jeu (ISO), s'il est donné. */
+  exporteLe: string | null;
   townHall: number | null;
   /** Bâtiments, pièges, gardiens et héros : un niveau par exemplaire. */
   batiments: Map<string, NiveauExport[]>;
@@ -78,6 +80,8 @@ export function lireExport(data: GameData, texte: string): LectureExport {
 
   const out: ExportJeu = {
     tag: typeof p.tag === "string" ? normaliserTag(p.tag) : null,
+    // Horodatage en secondes (format observé) ; une valeur aberrante est ignorée.
+    exporteLe: entier(p.timestamp, 1_500_000_000, 4_000_000_000) !== null ? new Date((p.timestamp as number) * 1000).toISOString() : null,
     townHall: null,
     batiments: new Map(),
     sansNiveau: new Set(),
@@ -191,6 +195,7 @@ export function sessionDepuisExport(data: GameData, ex: ExportJeu, base?: Sessio
     items,
     settings,
     tag: ex.tag ?? base?.tag,
+    exportLe: ex.exporteLe ?? new Date().toISOString(),
   };
   if (!session.tag) delete session.tag;
   const places = items.filter((i) => i.source === "export" && i.level !== null && i.level > 0).length;

@@ -1,7 +1,7 @@
 /** POST /api/admin/connexion { code } : ouvre le tableau de bord. DELETE : le referme. */
 import { NextResponse } from "next/server";
 import { codeAdmin, codeValide, COOKIE_ADMIN, jetonAdmin } from "@/lib/admin";
-import { erreur, ipDe, origineRefusee, tropDEssais } from "@/lib/compte/http";
+import { erreur, ipDe, origineRefusee, tropDEssais } from "@/lib/serveur/http";
 
 export const runtime = "nodejs";
 

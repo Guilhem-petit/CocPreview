@@ -1,7 +1,18 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: import de l'export des données du village** — le joueur colle le texte
+**Dernier commit : feat: villages gardés sur l'appareil, « Mettre à jour » et conseil pour le
+prochain HDV** — plus de comptes ni d'import par tag (code, routes et tests supprimés ; les
+anciennes tables `utilisateurs`, `sessions` et `villages` sont effacées au démarrage ; `/compte`
+renvoie à l'accueil). Le village est gardé dans le navigateur (`lib/villages.ts`, 12 au plus,
+un par tag) et se rouvre seul à chaque visite. En tête : emblème original de l'HDV, tag, date de
+l'export. Bouton « Mettre à jour » (recoller l'export : même tag → actualisé avec ses réglages) et
+menu « Mes villages » (changer de compte, importer un autre compte, saisir à la main, retirer).
+Nouvel onglet « Prochain HDV » (`lib/conseil-hdv.ts`, `components/ConseilHdv.tsx`) : jauge
+héros 50 %, défenses principales 35 %, reste 15 %, verdict et liste « À améliorer en priorité ».
+CAHIER : F8 et F9 retirés, F12 et F13 ajoutés. 117 tests ; QA parcours 159/159, v1 38/38, mise en
+ligne 88/88. **À faire côté Railway** : supprimer `COC_API_TOKEN` et `COC_API_BASE` (inutiles).
+Avant : **feat: import de l'export des données du village** — le joueur colle le texte
 copié dans Réglages → Plus de réglages du jeu : HDV, bâtiments, pièges, gardiens, héros, labo et
 familiers remplis d'un coup, lus dans le navigateur (rien n'est envoyé). Améliorations en cours
 comptées avec leur temps restant (moteur : `remainingSeconds`). Voie proposée en premier sur
@@ -49,6 +60,15 @@ Avancement global de la v1 : 95 %
 domaine et le compte AdSense, qui dépendent du porteur du projet)
 
 ## ✅ Fonctionnalités terminées
+- **Mes villages sur l'appareil (F12)** — `lib/villages.ts` (stockage local, clé
+  `clash-progress:villages:v1`, 12 villages au plus, identifiés par le tag ; reprise unique des
+  anciennes sauvegardes locales), `components/EmblemeHdv.tsx` (emblème SVG original), en-tête du
+  village, bouton « Mettre à jour », menu « Mes villages ». Remplace les comptes et l'import par
+  tag (supprimés : `lib/compte/`, `app/api/compte/`, `app/api/joueur/`, `CompteProvider`,
+  `EspaceCompte`, `ImportTag`). Utilitaires serveur déplacés dans `lib/serveur/`.
+- **Onglet « Prochain HDV » (F13)** — `lib/conseil-hdv.ts` (7 tests), `components/ConseilHdv.tsx` :
+  jauge en demi-cercle, verdict, trois barres (héros, défenses principales, reste), liste
+  « À améliorer en priorité », explication du calcul.
 - **Publicités (Google AdSense)** — `lib/pubs.ts`, `components/Pub.tsx`. Sans `ADSENSE_CLIENT`,
   aucun script Google n'est chargé. Avec : script AdSense, balise `google-adsense-account`,
   `/ads.txt`, et deux emplacements signalés « Publicité » (sous l'outil sur l'accueil, sous les
@@ -281,6 +301,11 @@ Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
   artificière, rôle exact des ouvriers pour les héros.
 
 ## 📝 Choix faits sans te demander
+- **Jauge du prochain HDV** (2026-12-15) : poids héros 50 %, défenses principales 35 %, reste
+  15 %, seuils 85 % / 60 % (avec un minimum pour les héros), liste des 14 défenses principales :
+  choix éditoriaux, à ajuster dans `lib/conseil-hdv.ts` si tu veux un conseil plus ou moins strict.
+- **Comptes supprimés avec leurs données** (2026-12-15) : les joueurs qui en avaient un recollent
+  leur export ; leurs villages ne sont plus synchronisés entre appareils.
 - **Domaine `clash-progress.fr`** (choix du porteur du projet, 2026-12-15) : cohérent avec le nom
   du site ; risque accepté que Supercell conteste le mot « Clash » (dans ce cas, nouveau domaine
   et redirection de l'ancien). Le site est servi sur le `www` : IONOS ne sait pas faire pointer la

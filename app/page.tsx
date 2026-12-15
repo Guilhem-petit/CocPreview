@@ -45,28 +45,28 @@ const FAQ_CAPTURE = [
 ];
 
 const ETAPES_CAPTURE = [
-  { icone: "marteau", t: "Importe ta capture", d: "Une capture d'écran de ton village principal suffit. Tu peux aussi lire ton HDV et tes héros avec ton tag joueur." },
+  { icone: "marteau", t: "Importe ta capture", d: "Une capture d'écran de ton village principal suffit." },
   { icone: "potion", t: "Vérifie l'essentiel", d: "Les éléments douteux et les plus coûteux en temps passent en premier. Les éléments sûrs se valident en un geste." },
   { icone: "sablier", t: "Obtiens ton estimation", d: "Temps restant, date de fin, progression par catégorie et comparaisons selon tes ouvriers et le Pass Or." },
 ];
 
-/** v1 : saisie des bâtiments. */
+/** Export des données du village (voie principale), saisie à la main en secours. */
 const FAQ_SAISIE = [
   {
+    q: "Comment importer mon village ?",
+    r: "Dans le jeu, ouvre les Réglages (roue dentée), puis Plus de réglages, et touche Exporter les données du village : le texte est copié. Colle-le sur Clash Progress : ton HDV, tes bâtiments, tes héros, ton laboratoire et tes familiers sont remplis d'un coup, améliorations en cours comprises.",
+  },
+  {
     q: "Comment le temps pour maxer mon HDV est-il calculé ?",
-    r: "Pour chaque bâtiment, Clash Progress additionne les améliorations restantes jusqu'au niveau maximum de ton Hôtel de Ville, d'après une base de données du jeu datée et sourcée. Il répartit ensuite ce travail entre tes ouvriers en commençant par les chaînes les plus longues, applique le Pass Or, les livres et les potions, puis ton rythme de jeu.",
+    r: "Pour chaque élément, Clash Progress additionne les améliorations restantes jusqu'au niveau maximum de ton Hôtel de Ville, d'après une base de données du jeu datée et sourcée. Il répartit ce travail entre tes ouvriers en commençant par les chaînes les plus longues, compte le laboratoire et les familiers en parallèle, applique le Pass Or, les livres et les potions, puis ton rythme de jeu.",
   },
   {
-    q: "Dois-je renseigner tous mes bâtiments ?",
-    r: "Non, mais l'estimation sera plus juste. Un niveau laissé sur « ? » n'est jamais deviné : l'estimation est alors signalée comme partielle. Si beaucoup de bâtiments sont déjà au maximum, « Mettre les cases vides au max » remplit le reste en un geste.",
+    q: "Dois-je passer à l'HDV suivant ?",
+    r: "L'onglet « Prochain HDV » donne un repère : une jauge qui compte d'abord tes héros, puis tes défenses principales (Aigle artilleur, Arc-X, Tour de l'enfer…), puis le reste, et la liste de ce qu'il vaut mieux améliorer avant de passer. C'est un conseil, pas une règle du jeu.",
   },
   {
-    q: "Où trouver le niveau d'un bâtiment ?",
-    r: "Dans le jeu, touche le bâtiment : son niveau s'affiche sous son nom. Le site te donne déjà le nombre d'exemplaires de chaque bâtiment et son niveau maximum à ton HDV.",
-  },
-  {
-    q: "Mes niveaux sont-ils conservés ?",
-    r: "Ils restent dans ton navigateur. Tu peux les sauvegarder sur ton appareil, les exporter, ou créer un compte pour les retrouver partout : un nom d'utilisateur et un code à 4 chiffres suffisent, sans e-mail (seuls ton nom, ton code chiffré et ton village sont conservés ; suppression possible à tout moment).",
+    q: "Mon village est-il conservé ?",
+    r: "Oui, sur ton appareil : il est gardé dans ton navigateur et tu le retrouves à ta prochaine visite. Rien n'est envoyé au site, et il n'y a pas de compte à créer. Pour actualiser ton temps, touche « Mettre à jour » et colle un nouvel export. Tu peux aussi ajouter d'autres comptes du jeu.",
   },
   {
     q: "Le Pass Or et le nombre d'ouvriers sont-ils pris en compte ?",
@@ -78,21 +78,15 @@ const FAQ_SAISIE = [
   },
 ];
 
-const FAQ_TAG = {
-  q: "À quoi sert mon tag joueur ?",
-  r: "L'API officielle de Clash of Clans donne ton HDV, tes héros, ton laboratoire et tes familiers : ils sont remplis pour toi. Elle ne donne pas le niveau de tes bâtiments : ceux-là se renseignent à la main.",
-};
-
 const ETAPES_SAISIE = [
-  { icone: "marteau", t: "Choisis ton HDV", d: "Le site affiche les bâtiments de cet HDV, avec le bon nombre d'exemplaires et leur niveau maximum." },
-  { icone: "potion", t: "Indique tes niveaux", d: "Un sélecteur par bâtiment, le même niveau pour tous les exemplaires en un geste, et les cases vides au max d'un clic." },
-  { icone: "sablier", t: "Obtiens ton estimation", d: "Temps restant, date de fin, progression par catégorie et comparaisons selon tes ouvriers et le Pass Or." },
+  { icone: "marteau", t: "Copie ton village", d: "Dans le jeu : Réglages, Plus de réglages, Exporter les données du village." },
+  { icone: "potion", t: "Colle-le ici", d: "HDV, bâtiments, héros, laboratoire et familiers remplis d'un coup. Ton village reste sur ton appareil." },
+  { icone: "sablier", t: "Suis ta progression", d: "Temps pour maxer, date de fin, détail par catégorie et conseil pour passer ton prochain HDV." },
 ];
 
 export default function Accueil() {
   const capture = analyseImageActive();
-  const hasTagApi = Boolean(process.env.COC_API_TOKEN);
-  const FAQ = capture ? FAQ_CAPTURE : hasTagApi ? [...FAQ_SAISIE.slice(0, 3), FAQ_TAG, ...FAQ_SAISIE.slice(3)] : FAQ_SAISIE;
+  const FAQ = capture ? FAQ_CAPTURE : FAQ_SAISIE;
   const ETAPES = capture ? ETAPES_CAPTURE : ETAPES_SAISIE;
   const pubs = configPubs();
   const jsonLd = {
@@ -117,7 +111,7 @@ export default function Accueil() {
   };
 
   return (
-    <Analyseur hasAi={capture && hasRealProvider()} analyseImage={capture} hasTagApi={hasTagApi} hasCollecte={capture && collecteActive()} pubs={pubs}>
+    <Analyseur hasAi={capture && hasRealProvider()} analyseImage={capture} hasCollecte={capture && collecteActive()} pubs={pubs}>
       <section className="container section" aria-labelledby="comment">
         <h2 id="comment">Comment ça marche</h2>
         <ol className="steps">
@@ -150,12 +144,12 @@ export default function Accueil() {
           </>
         ) : (
           <>
-            <h2 id="conseils">Renseigner ton village plus vite</h2>
+            <h2 id="conseils">Garder ton estimation à jour</h2>
             <ul className="tips">
-              <li><strong>Garde le jeu ouvert à côté</strong> : touche un bâtiment pour lire son niveau.</li>
-              <li><strong>Commence par ce qui est déjà au max</strong>, puis « Mettre les cases vides au max » s&apos;il en reste beaucoup.</li>
-              <li><strong>Même niveau pour tous</strong> : un seul réglage suffit pour tous les exemplaires d&apos;un bâtiment.</li>
-              <li><strong>Crée un compte</strong> pour ne pas tout ressaisir : tu mettras à jour seulement ce qui a changé.</li>
+              <li><strong>Après une session de jeu</strong>, touche « Mettre à jour » et colle un nouvel export : le temps restant se recalcule.</li>
+              <li><strong>Plusieurs comptes</strong> : ajoute-les depuis « Mes villages » et passe de l&apos;un à l&apos;autre.</li>
+              <li><strong>Améliorations en cours</strong> : elles sont comptées avec leur temps restant, rien à corriger.</li>
+              <li><strong>Pas d&apos;export sous la main</strong> : choisis ton HDV et saisis tes niveaux à la main.</li>
             </ul>
           </>
         )}

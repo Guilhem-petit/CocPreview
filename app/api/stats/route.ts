@@ -3,8 +3,8 @@
  * d'audience du site, sans cookie ; voir lib/stats/mesure.ts). Répond toujours 204 : un échec de
  * mesure ne doit jamais gêner le joueur.
  */
-import { baseDeDonnees } from "@/lib/compte/depot";
-import { ipDe, tropDEssais } from "@/lib/compte/http";
+import { baseDeDonnees } from "@/lib/serveur/base";
+import { ipDe, tropDEssais } from "@/lib/serveur/http";
 import { cheminPropre, estRobot, mesure, sourceDe, TYPES, type TypeEvenement } from "@/lib/stats/mesure";
 
 export const runtime = "nodejs";

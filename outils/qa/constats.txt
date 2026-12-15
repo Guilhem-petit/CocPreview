@@ -17,10 +17,11 @@ OK  375px : estimation partielle signalée (absents et inconnus)
 OK  375px : 6 ouvriers recalcule le temps (112 j 20 h → 94 j)
 OK  375px : le Pass Or recalcule le temps (94 j → 75 j 4 h)
 OK  375px : résultats sans défilement horizontal
-OK  375px : la session survit au rechargement
-OK  375px : la sauvegarde est proposée à la reprise
-OK  375px : le focus revient sur le titre après « Nouvelle analyse »
+OK  375px : le village se rouvre après rechargement
+OK  375px : l'accueil propose de rouvrir le village gardé
+OK  375px : le focus revient sur le titre de l'accueil
 OK  375px : lien d'évitement au clavier
+OK  375px : le village rouvert ne vole pas le focus
 OK  375px : HDV 12 → 155 cases de niveau affichées
 OK  375px : saisie sans défilement horizontal
 OK  375px : « cases vides au max » remplit tout
@@ -52,10 +53,11 @@ OK  768px : estimation partielle signalée (absents et inconnus)
 OK  768px : 6 ouvriers recalcule le temps (112 j 20 h → 94 j)
 OK  768px : le Pass Or recalcule le temps (94 j → 75 j 4 h)
 OK  768px : résultats sans défilement horizontal
-OK  768px : la session survit au rechargement
-OK  768px : la sauvegarde est proposée à la reprise
-OK  768px : le focus revient sur le titre après « Nouvelle analyse »
+OK  768px : le village se rouvre après rechargement
+OK  768px : l'accueil propose de rouvrir le village gardé
+OK  768px : le focus revient sur le titre de l'accueil
 OK  768px : lien d'évitement au clavier
+OK  768px : le village rouvert ne vole pas le focus
 OK  768px : HDV 12 → 155 cases de niveau affichées
 OK  768px : saisie sans défilement horizontal
 OK  768px : « cases vides au max » remplit tout
@@ -87,10 +89,11 @@ OK  1280px : estimation partielle signalée (absents et inconnus)
 OK  1280px : 6 ouvriers recalcule le temps (112 j 20 h → 94 j)
 OK  1280px : le Pass Or recalcule le temps (94 j → 75 j 4 h)
 OK  1280px : résultats sans défilement horizontal
-OK  1280px : la session survit au rechargement
-OK  1280px : la sauvegarde est proposée à la reprise
-OK  1280px : le focus revient sur le titre après « Nouvelle analyse »
+OK  1280px : le village se rouvre après rechargement
+OK  1280px : l'accueil propose de rouvrir le village gardé
+OK  1280px : le focus revient sur le titre de l'accueil
 OK  1280px : lien d'évitement au clavier
+OK  1280px : le village rouvert ne vole pas le focus
 OK  1280px : HDV 12 → 155 cases de niveau affichées
 OK  1280px : saisie sans défilement horizontal
 OK  1280px : « cases vides au max » remplit tout
@@ -103,36 +106,26 @@ OK  1280px : un canon au niveau 1 → 2 j 22 h
 OK  1280px : changer d'HDV met la liste à jour
 OK  1280px : les nouveaux exemplaires de l'HDV 13 sont à renseigner
 OK  1280px : aucune erreur console
-OK  375px : tag mal formé refusé avec une explication
-OK  375px : tag inconnu → « Aucun joueur avec ce tag »
-OK  375px : tag importé → saisie ouverte directement à l'HDV 15
-OK  375px : niveau de la Reine des archères lu dans le profil (90)
-OK  375px : laboratoire coché automatiquement
-OK  375px : niveau du Dragon lu dans le profil (7)
-OK  375px : les niveaux venus du profil sont marqués « profil »
-OK  375px : les bâtiments restent à saisir (pas dans l'API)
-OK  375px : saisie avec labo sans défilement horizontal
-OK  375px : le labo est désigné comme ce qui fixe la date
-OK  375px : labo limitant → 5 et 6 ouvriers donnent le même temps (19 j 12 h)
-OK  375px : aucune erreur dans la page
-OK  1280px : tag mal formé refusé avec une explication
-OK  1280px : tag inconnu → « Aucun joueur avec ce tag »
-OK  1280px : tag importé → saisie ouverte directement à l'HDV 15
-OK  1280px : niveau de la Reine des archères lu dans le profil (90)
-OK  1280px : laboratoire coché automatiquement
-OK  1280px : niveau du Dragon lu dans le profil (7)
-OK  1280px : les niveaux venus du profil sont marqués « profil »
-OK  1280px : les bâtiments restent à saisir (pas dans l'API)
-OK  1280px : saisie avec labo sans défilement horizontal
-OK  1280px : le labo est désigné comme ce qui fixe la date
-OK  1280px : labo limitant → 5 et 6 ouvriers donnent le même temps (19 j 12 h)
-OK  1280px : aucune erreur dans la page
 OK  375px : export : texte invalide refusé avec une explication
 OK  375px : export complet → résultats affichés directement
 OK  375px : export : HDV 12 lu
 OK  375px : export : niveau du canon lu
 OK  375px : export : l'amélioration en cours est signalée
 OK  375px : export : niveau du Roi lu
+OK  375px : export : emblème de l'HDV 12 en haut
+OK  375px : export : tag du village affiché
+OK  375px : jauge du prochain HDV affichée (5 %)
+OK  375px : verdict affiché (Reste encore à l'HDV 12)
+OK  375px : conseils « à améliorer en priorité » listés
+OK  375px : les héros passent en premier
+OK  375px : prochain HDV sans défilement horizontal
+OK  375px : « Mettre à jour » actualise le même village
+OK  375px : mise à jour : le canon terminé est au niveau 11
+OK  375px : deux comptes gardés sur l'appareil
+OK  375px : menu des villages sans défilement horizontal
+OK  375px : nouvelle visite → le village est toujours là
+OK  375px : on repasse sur le premier compte
+OK  375px : « Retirer ce village » le supprime de l'appareil
 OK  375px : export : rien n'est envoyé au serveur (aucun envoi)
 OK  375px : export : pas de défilement horizontal
 OK  375px : export : aucune erreur dans la page
@@ -142,23 +135,25 @@ OK  1280px : export : HDV 12 lu
 OK  1280px : export : niveau du canon lu
 OK  1280px : export : l'amélioration en cours est signalée
 OK  1280px : export : niveau du Roi lu
+OK  1280px : export : emblème de l'HDV 12 en haut
+OK  1280px : export : tag du village affiché
+OK  1280px : jauge du prochain HDV affichée (5 %)
+OK  1280px : verdict affiché (Reste encore à l'HDV 12)
+OK  1280px : conseils « à améliorer en priorité » listés
+OK  1280px : les héros passent en premier
+OK  1280px : prochain HDV sans défilement horizontal
+OK  1280px : « Mettre à jour » actualise le même village
+OK  1280px : mise à jour : le canon terminé est au niveau 11
+OK  1280px : deux comptes gardés sur l'appareil
+OK  1280px : menu des villages sans défilement horizontal
+OK  1280px : nouvelle visite → le village est toujours là
+OK  1280px : on repasse sur le premier compte
+OK  1280px : « Retirer ce village » le supprime de l'appareil
 OK  1280px : export : rien n'est envoyé au serveur (aucun envoi)
 OK  1280px : export : pas de défilement horizontal
 OK  1280px : export : aucune erreur dans la page
-OK  import par tag : l'API n'est appelée que pour un tag bien formé (4 appels, 4 attendus)
-OK  compte : aucun champ e-mail
-OK  compte : le code n'accepte que des chiffres
-OK  compte : code de 3 chiffres refusé
-OK  compte : code limité à 4 chiffres
-OK  compte : création puis connexion automatique
-OK  compte : cookie de session httpOnly et SameSite=Lax
-OK  compte : village enregistré automatiquement
-OK  compte : un nom déjà pris (même en minuscules) est refusé
-OK  compte : mauvais code refusé
-OK  compte : à la connexion, le village HDV 11 se rouvre tout seul
-OK  compte : les niveaux enregistrés sont bien revenus
-OK  compte : ton HDV est mis en avant pour une nouvelle saisie
-OK  compte : déconnexion
-OK  compte : après suppression, la connexion est refusée
-OK  compte : écriture depuis un autre site refusée
-OK  compte : bloqué après 5 codes faux, même le bon code est refusé (401,401,401,401,429,429)
+OK  l'ancienne page /compte renvoie à l'accueil
+OK  aucun bouton de connexion
+OK  /api/compte/connexion n'existe plus (404)
+OK  /api/compte/village n'existe plus (404)
+OK  /api/joueur n'existe plus (404)

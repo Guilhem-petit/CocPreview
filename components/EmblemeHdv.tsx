@@ -1,0 +1,36 @@
+/**
+ * Emblème de l'Hôtel de Ville : dessin original du site (aucune image du jeu), une tour dont la
+ * couleur change avec le niveau, et le numéro de l'HDV en médaillon.
+ */
+const TEINTES: Record<number, [string, string]> = {
+  1: ["#b5793e", "#7a4c22"], 2: ["#b5793e", "#7a4c22"], 3: ["#b5793e", "#7a4c22"], 4: ["#b5793e", "#7a4c22"],
+  5: ["#9aa0a8", "#5d636c"], 6: ["#9aa0a8", "#5d636c"], 7: ["#9aa0a8", "#5d636c"],
+  8: ["#5b6070", "#33363f"], 9: ["#5b6070", "#33363f"],
+  10: ["#c0434a", "#7d1f25"], 11: ["#e2e2e2", "#8c8c8c"],
+  12: ["#3b74c9", "#1f4380"], 13: ["#5fb7dc", "#2a6f8e"], 14: ["#3f9a5a", "#1f5c33"],
+  15: ["#7a4cc2", "#45247a"], 16: ["#d99a35", "#8a5a12"], 17: ["#c8463f", "#7a1f1a"],
+  18: ["#2f8fa3", "#17525e"], 19: ["#9b3bb0", "#561d63"],
+};
+
+export function EmblemeHdv({ th, taille = 64 }: { th: number; taille?: number }) {
+  const [clair, sombre] = TEINTES[th] ?? ["#9aa0a8", "#5d636c"];
+  return (
+    <svg className="embleme-hdv" width={taille} height={taille} viewBox="0 0 64 64" role="img" aria-label={`Hôtel de Ville ${th}`}>
+      {/* Socle */}
+      <ellipse cx="30" cy="56" rx="24" ry="5" fill="#2d6b2a" />
+      {/* Tour : corps et créneaux */}
+      <path d="M12 54 V24 h5 v-6 h6 v6 h4 v-6 h6 v6 h4 v-6 h6 v6 h5 V54 Z" fill={clair} stroke="#140b04" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M12 34 H48" stroke={sombre} strokeWidth="2" />
+      {/* Porte */}
+      <path d="M24 54 V44 a6 6 0 0 1 12 0 V54 Z" fill="#3a2414" stroke="#140b04" strokeWidth="2" />
+      {/* Fenêtre et drapeau */}
+      <rect x="27" y="26" width="6" height="6" rx="1" fill="#ffd34d" stroke="#140b04" strokeWidth="1.5" />
+      <path d="M30 18 V5" stroke="#140b04" strokeWidth="2" />
+      <path d="M30 5 h11 l-3 4 l3 4 h-11 Z" fill={clair} stroke="#140b04" strokeWidth="1.5" strokeLinejoin="round" />
+      {/* Médaillon du niveau */}
+      <circle cx="49" cy="48" r="13" fill="#ffd34d" stroke="#140b04" strokeWidth="2.5" />
+      <text x="49" y="53.5" textAnchor="middle" fontSize={th >= 10 ? 15 : 17} fontWeight="800" fill="#140b04"
+        fontFamily="var(--font-display), system-ui, sans-serif">{th}</text>
+    </svg>
+  );
+}

@@ -10,10 +10,7 @@ import { maxLevelAt } from "@/lib/game-data/rules";
 import { CATEGORY_LABEL, GROUPE_LABEL } from "@/lib/format";
 import type { ItemState, Session } from "@/lib/session";
 import { aRenseigner, lignesSaisie, ORDRE_CATEGORIES, synchroniser, type LigneSaisie } from "@/lib/saisie";
-import { appliquerProfil, recherchesDe, type ProfilJoueur } from "@/lib/profil";
-import { ImportTag } from "./ImportTag";
-import { ImportExport } from "./ImportExport";
-import type { ExportJeu } from "@/lib/export-jeu";
+import { recherchesDe } from "@/lib/profil";
 
 const MAX_TH = GAME_DATA.meta.maxTownHall;
 
@@ -34,13 +31,10 @@ function NiveauSelect({ id, label, value, max, onChange, vide = "?", zero = "Non
   );
 }
 
-export function SaisieManuelle({ session, onChange, onDone, onExport, hasTagApi = false }: {
+export function SaisieManuelle({ session, onChange, onDone }: {
   session: Session;
   onChange: (patch: Partial<Session>) => void;
   onDone: () => void;
-  /** Remplace la saisie par l'export des données du village ; renvoie le résumé. */
-  onExport?: (ex: ExportJeu) => string;
-  hasTagApi?: boolean;
 }) {
   const id = useId();
   const th = session.townHall!;
@@ -56,8 +50,6 @@ export function SaisieManuelle({ session, onChange, onDone, onExport, hasTagApi 
     const nouveau = { ...scope, ...patch };
     onChange({ settings: { ...session.settings, scope: nouveau }, items: synchroniser(GAME_DATA, th, session.items, nouveau) });
   };
-  const importer = (p: ProfilJoueur) =>
-    onChange(appliquerProfil(GAME_DATA, session, p, (t, items) => synchroniser(GAME_DATA, t, items)));
   const setNiveau = (uid: string, level: number | null) =>
     majItems(session.items.map((i) => (i.uid === uid ? { ...i, level, confirmed: level !== null, source: undefined, remainingSeconds: undefined } : i)));
   const setTous = (ligne: LigneSaisie, level: number | null) =>
@@ -95,17 +87,6 @@ export function SaisieManuelle({ session, onChange, onDone, onExport, hasTagApi 
           maximum, mets les cases vides au max puis baisse uniquement ce qui ne l&apos;est pas.
           Une case laissée sur « ? » n&apos;est jamais devinée : l&apos;estimation sera signalée comme partielle.
         </p>
-        {onExport && (
-          <details className="import-export-details">
-            <summary>Tout remplir avec l&apos;export du jeu (bâtiments compris)</summary>
-            <ImportExport compact onExport={onExport} libelle="Colle l'export de ton village" />
-          </details>
-        )}
-        {hasTagApi && (
-          <ImportTag compact onProfil={importer} valeurInitiale={session.tag ?? ""}
-            libelle={session.tag ? "Actualiser depuis ton tag joueur" : "Gagne du temps : importe ton profil"}
-            bouton={session.tag ? "Actualiser" : "Importer"} />
-        )}
         <div className="row">
           <button type="button" className="btn btn-sm" onClick={remplirVidesAuMax} disabled={remplis === aSaisir.length}>
             Mettre les cases vides au max
@@ -184,7 +165,7 @@ export function SaisieManuelle({ session, onChange, onDone, onExport, hasTagApi 
         <div className="card stack saisie-labo">
           <p className="small muted">
             Facultatif. Le laboratoire améliore une seule recherche à la fois : c&apos;est souvent lui qui fixe la
-            date de fin. {hasTagApi ? "Ton tag joueur les remplit en un clic." : ""}
+            date de fin. L&apos;export du jeu les remplit d&apos;un coup ; recolle-le avec « Mettre à jour ».
           </p>
           <label className="check">
             <input type="checkbox" checked={scope.lab} onChange={(e) => compter({ lab: e.target.checked })} />

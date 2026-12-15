@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GAME_DATA } from "@/lib/game-data";
 import { findBuilding, maxLevelAt } from "@/lib/game-data/rules";
-import { appliquerProfil, normaliserTag, profilDepuisApi, recherchesDe } from "@/lib/profil";
+import { normaliserTag, recherchesDe } from "@/lib/profil";
 import { newManualSession, synchroniser, aRenseigner } from "@/lib/saisie";
 import { computeResults } from "@/lib/village";
 import { simulate, DEFAULT_SETTINGS } from "@/lib/engine/simulate";
@@ -10,72 +10,12 @@ import type { EngineSettings } from "@/lib/engine/types";
 
 const AVEC_LABO: EngineSettings = { ...DEFAULT_SETTINGS, scope: { ...DEFAULT_SETTINGS.scope, lab: true, pets: true } };
 
-/** Réponse de l'API officielle (forme de GET /v1/players/{tag}), réduite à ce qui sert. */
-const REPONSE = {
-  tag: "#2PP8Y0LQ",
-  name: "Testeur",
-  townHallLevel: 15,
-  heroes: [
-    { name: "Barbarian King", level: 80, maxLevel: 105, village: "home" },
-    { name: "Archer Queen", level: 85, maxLevel: 105, village: "home" },
-    { name: "Battle Machine", level: 30, maxLevel: 35, village: "builderBase" },
-  ],
-  troops: [
-    { name: "Barbarian", level: 11, maxLevel: 14, village: "home" },
-    { name: "Baby Dragon", level: 9, maxLevel: 13, village: "home" },
-    { name: "Baby Dragon", level: 18, maxLevel: 20, village: "builderBase" },
-    { name: "Super Barbarian", level: 11, maxLevel: 14, village: "home" },
-    { name: "Wall Wrecker", level: 4, maxLevel: 6, village: "home" },
-    { name: "L.A.S.S.I", level: 10, maxLevel: 15, village: "home" },
-    { name: "Troupe inconnue", level: 3, village: "home" },
-  ],
-  spells: [{ name: "Lightning Spell", level: 10, maxLevel: 14, village: "home" }],
-};
-
-describe("profil joueur (API officielle)", () => {
+describe("tag joueur", () => {
   it("normalise le tag et refuse les tags impossibles", () => {
     expect(normaliserTag(" 2pp8y0lq ")).toBe("#2PP8Y0LQ");
-    expect(normaliserTag("#2PP8YOLQ")).toBe("#2PP8Y0LQ"); // O à la place de 0
-    expect(normaliserTag("#ABC")).toBeNull();
+    expect(normaliserTag("#2PP8YOLQ")).toBe("#2PP8Y0LQ");
+    expect(normaliserTag("#ZZZ")).toBeNull();
     expect(normaliserTag("")).toBeNull();
-  });
-
-  it("ne garde que le village principal et les unités connues", () => {
-    const p = profilDepuisApi(GAME_DATA, "#2PP8Y0LQ", REPONSE);
-    expect(p.townHall).toBe(15);
-    expect(p.heroes).toEqual([{ id: "barbarian_king", level: 80 }, { id: "archer_queen", level: 85 }]);
-    const r = new Map(p.research.map((x) => [x.id, x.level]));
-    expect(r.get("baby_dragon")).toBe(9); // pas le niveau 18 de la base des ouvriers
-    expect(r.get("wall_wrecker")).toBe(4);
-    expect(r.get("lassi")).toBe(10); // les familiers sont dans « troops »
-    expect(r.get("lightning_spell")).toBe(10);
-    expect(p.research.some((x) => x.id.includes("super"))).toBe(false);
-    expect(p.research).toHaveLength(5);
-  });
-
-  it("résiste à une réponse vide ou mal formée", () => {
-    const p = profilDepuisApi(GAME_DATA, "#2PP8Y0LQ", { townHallLevel: 99, troops: "x" });
-    expect(p).toMatchObject({ townHall: null, heroes: [], research: [] });
-  });
-
-  it("remplit la saisie : HDV, héros, recherches lues ; jamais de niveau deviné", () => {
-    const p = profilDepuisApi(GAME_DATA, "#2PP8Y0LQ", REPONSE);
-    const s = appliquerProfil(GAME_DATA, newManualSession(GAME_DATA, 12), p, (t, items) => synchroniser(GAME_DATA, t, items));
-    expect(s.townHall).toBe(15);
-    expect(s.tag).toBe("#2PP8Y0LQ");
-    expect(s.settings.scope).toMatchObject({ lab: true, pets: true });
-    const niv = (id: string) => s.items.find((i) => i.buildingId === id);
-    expect(niv("town_hall")?.level).toBe(15);
-    expect(niv("archer_queen")).toMatchObject({ level: 85, source: "api", confirmed: true });
-    expect(niv("baby_dragon")?.level).toBe(9);
-    // Même groupe que des unités lues, mais absente : pas encore débloquée en jeu.
-    expect(niv("archer")?.level).toBe(0);
-    // Groupe entièrement absent du profil (troupes noires) : on ne devine pas.
-    expect(niv("minion")?.level).toBeNull();
-    // Toutes les recherches de l'HDV 15 ont une case, et les bâtiments restent à saisir.
-    expect(s.items.filter((i) => i.uid.startsWith("r:"))).toHaveLength(recherchesDe(GAME_DATA, 15).length);
-    expect(niv("cannon")?.level).toBeNull();
-    expect(aRenseigner(GAME_DATA, s).some((i) => i.buildingId === "minion")).toBe(true);
   });
 });
 

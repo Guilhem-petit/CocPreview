@@ -1,12 +1,12 @@
 /**
- * Tableau de bord du propriétaire : audience (sans cookie, anonyme) et chiffres des comptes,
+ * Tableau de bord du propriétaire : audience (sans cookie, anonyme),
  * uniquement agrégés : aucune donnée individuelle n'est affichée.
  */
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { AdminConnexion, AdminDeconnexion } from "@/components/AdminConnexion";
 import { codeAdmin, COOKIE_ADMIN, jetonValide } from "@/lib/admin";
-import { baseDeDonnees, chiffresComptes } from "@/lib/compte/depot";
+import { baseDeDonnees } from "@/lib/serveur/base";
 import { mesure } from "@/lib/stats/mesure";
 
 export const dynamic = "force-dynamic";
@@ -54,7 +54,6 @@ export default async function Admin() {
 
   const db = baseDeDonnees();
   const a = mesure(db).resume(30);
-  const c = chiffresComptes(db);
   const totalHdv = a.hdv.reduce((t, r) => t + r.n, 0);
   const maxJour = Math.max(1, ...a.jours.map((j) => j.visiteurs));
 
@@ -76,11 +75,7 @@ export default async function Admin() {
           ["Pages vues", a.pages],
           ["HDV choisis", a.actions.hdv],
           ["Résultats consultés", a.actions.resultats],
-          ["Imports par tag", a.actions.tag],
           ["Imports de l'export du jeu", a.actions.jeu],
-          ["Comptes créés (30 j)", a.actions.compte],
-          ["Comptes au total", c.total],
-          ["Villages enregistrés", c.villages],
         ].map(([l, n]) => (
           <div key={l as string} className="card admin-chiffre"><span className="admin-n">{nombre(n as number)}</span><span className="small muted">{l}</span></div>
         ))}
@@ -108,9 +103,7 @@ export default async function Admin() {
         <Barres titre="D'où viennent les visiteurs" colonne="Source" total={a.pages} lignes={a.sources.map((s) => ({ libelle: s.source, n: s.n }))} />
         <Barres titre="Appareil" total={a.pages} lignes={a.appareils.map((s) => ({ libelle: s.appareil, n: s.n }))} />
         <Barres titre="HDV choisis" colonne="HDV" total={totalHdv} lignes={a.hdv.map((s) => ({ libelle: `HDV ${s.valeur}`, n: s.n }))} />
-        <Barres titre="HDV des villages enregistrés" colonne="HDV" total={c.villages} lignes={c.hdv.map((s) => ({ libelle: `HDV ${s.th}`, n: s.n }))} />
         <Barres titre="Pages" colonne="Page" total={a.pages} lignes={a.chemins.map((s) => ({ libelle: s.valeur, n: s.n }))} />
-        <Barres titre="Comptes créés par jour" colonne="Jour" total={c.parJour.reduce((t, r) => t + r.n, 0)} lignes={c.parJour.map((s) => ({ libelle: s.jour, n: s.n }))} />
       </div>
       <p className="small muted">
         Pour suivre une campagne, ajoute <code>?utm_source=nom</code> à l&apos;adresse du site dans tes publications

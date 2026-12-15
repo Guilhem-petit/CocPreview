@@ -48,7 +48,7 @@ try {
     ok(!/capture|l'ia|analyser mon village|démonstration/.test(texte), `${largeur}px : accueil sans capture, IA ni démonstration`);
     ok((await page.locator('input[type="file"]').count()) === 0, `${largeur}px : aucun champ d'envoi d'image`);
     ok((await page.getByRole("tab").count()) === 0, `${largeur}px : plus de choix « Capture + IA / À la main »`);
-    ok(await page.getByText("Choisis ton Hôtel de Ville, indique le niveau").isVisible(), `${largeur}px : accroche de la saisie`);
+    ok(await page.getByText("Pas d'export sous la main ? Choisis ton HDV").isVisible(), `${largeur}px : accroche de la saisie`);
     const ldJson = await page.locator('script[type="application/ld+json"]').textContent();
     ok(!/capture/i.test(ldJson ?? ""), `${largeur}px : données structurées sans capture`);
     ok(!/capture/i.test(await page.locator('meta[name="description"]').getAttribute("content") ?? ""), `${largeur}px : description sans capture`);

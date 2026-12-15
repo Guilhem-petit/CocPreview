@@ -1,17 +1,18 @@
 "use client";
 /**
- * Parcours complet côté navigateur : import → analyse → vérification guidée → résultats.
- * L'état (Session) est gardé en sessionStorage pour survivre à un rechargement ; la sauvegarde
- * durable (localStorage) n'a lieu que sur demande du joueur.
+ * Parcours complet côté navigateur : import de l'export du jeu (ou saisie) → résultats → conseil
+ * pour le prochain HDV. Les villages sont gardés sur l'appareil (lib/villages.ts), sans compte :
+ * le joueur les retrouve à sa prochaine visite, en ajoute d'autres et les met à jour en recollant
+ * un export.
  */
-import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { GAME_DATA } from "@/lib/game-data";
 import { findBuilding } from "@/lib/game-data/rules";
+import { clearWorking, deleteSaved, loadSaved, loadWorking, newSession, type ItemState, type Session } from "@/lib/session";
 import {
-  clearWorking, deleteSaved, loadSaved, loadWorking, newSession, saveSaved, saveWorking,
-  type ItemState, type Session,
-} from "@/lib/session";
+  choisirVillage, ecrireVillages, garderVillage, idVillage, libelleVillage, lireVillages, retirerVillage, VIDE,
+  type MesVillages,
+} from "@/lib/villages";
 import type { AnalysisResult, Box } from "@/lib/vision/types";
 import { Uploader, type PreparedImage } from "./Uploader";
 import { Verification } from "./Verification";
@@ -19,18 +20,19 @@ import { Resultats } from "./Resultats";
 import { TownHallConfirm } from "./TownHallConfirm";
 import { SaisieManuelle } from "./SaisieManuelle";
 import { aRenseigner, newManualSession, synchroniser } from "@/lib/saisie";
-import { appliquerProfil, type ProfilJoueur } from "@/lib/profil";
-import { ImportTag } from "./ImportTag";
 import { ImportExport } from "./ImportExport";
 import { resumeImport, sessionDepuisExport, type ExportJeu } from "@/lib/export-jeu";
-import { useCompte } from "./CompteProvider";
+import { EmblemeHdv } from "./EmblemeHdv";
+import { ConseilHdv } from "./ConseilHdv";
 import { Contribution } from "./Contribution";
 import { mesurer } from "@/lib/stats/client";
 import type { ConfigPubs } from "@/lib/pubs";
 import { Pub } from "./Pub";
 
 type Phase = "import" | "analyse" | "travail";
-type Onglet = "verifier" | "resultats";
+type Onglet = "verifier" | "resultats" | "conseil";
+/** Panneau de collage ouvert : mise à jour du village affiché, ou ajout d'un autre compte. */
+type Collage = "maj" | "ajout" | null;
 /**
  * Deux voies : saisie des bâtiments (la seule de la v1) ou capture analysée par l'IA, en pause
  * et proposée seulement si le serveur l'active (ANALYSE_IMAGE=1, voir lib/options.ts).
@@ -39,8 +41,8 @@ type Voie = "ia" | "manuel";
 
 const MAX_TH = GAME_DATA.meta.maxTownHall;
 
-export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = false, hasCollecte = false, pubs = null }: {
-  children: ReactNode; hasAi: boolean; analyseImage?: boolean; hasTagApi?: boolean; hasCollecte?: boolean;
+export function Analyseur({ children, hasAi, analyseImage = false, hasCollecte = false, pubs = null }: {
+  children: ReactNode; hasAi: boolean; analyseImage?: boolean; hasCollecte?: boolean;
   /** Publicités (AdSense) ; null : aucune. */
   pubs?: ConfigPubs | null;
 }) {
@@ -50,29 +52,45 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
   const [image, setImage] = useState<PreparedImage | null>(null);
   const [thHint, setThHint] = useState<string>("");
   const [voie, setVoie] = useState<Voie>(analyseImage && hasAi ? "ia" : "manuel");
-  const [joueur, setJoueur] = useState<ProfilJoueur | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [sauvegarde, setSauvegarde] = useState<Session | null>(null);
   const [annonce, setAnnonce] = useState("");
+  const [villages, setVillages] = useState<MesVillages>(VIDE);
+  const [collage, setCollage] = useState<Collage>(null);
+  const [info, setInfo] = useState<string | null>(null);
+  const menuRef = useRef<HTMLDetailsElement>(null);
   const thId = useId();
-  const compte = useCompte();
-  const [enregistrement, setEnregistrement] = useState<"ok" | "en-cours" | "erreur" | null>(null);
 
-  // Reprise après rechargement, et sauvegarde éventuelle. Lecture du stockage du navigateur :
-  // uniquement après l'hydratation (le serveur n'y a pas accès).
+  // Reprise des villages gardés sur l'appareil. Lecture du stockage du navigateur : uniquement
+  // après l'hydratation (le serveur n'y a pas accès). Les anciennes sauvegardes (une seule
+  // session, avant le 2026-12-15) sont reprises une fois puis effacées.
+  // Rouvrir le village à l'arrivée sur le site ne doit pas déplacer le focus (lien d'évitement).
+  const ouvertureAuto = useRef(false);
   useEffect(() => {
-    const enCours = loadWorking();
+    let m = lireVillages();
+    for (const ancien of [loadSaved(), loadWorking()]) if (ancien && m.villages.length === 0) m = garderVillage(m, ancien);
+    deleteSaved();
+    clearWorking();
+    const actif = m.villages.find((v) => v.id === m.actif);
     /* eslint-disable react-hooks/set-state-in-effect -- synchronisation unique avec le stockage du navigateur */
-    if (enCours) {
-      setSession(enCours);
+    setVillages(m);
+    if (actif) {
+      ouvertureAuto.current = true;
+      setSession(actif.session);
+      setOnglet(actif.session.items.some((i) => i.level === null && !i.ignored) ? "verifier" : "resultats");
       setPhase("travail");
     }
-    setSauvegarde(loadSaved());
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
+  // Chaque modification du village affiché est gardée sur l'appareil.
   useEffect(() => {
-    if (session) saveWorking(session);
+    if (!session) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- miroir du village dans le stockage local
+    setVillages((m) => {
+      const suivant = garderVillage(m, session);
+      ecrireVillages(suivant);
+      return suivant;
+    });
   }, [session]);
 
   // Mesure d'audience : chaque ouverture des résultats (sans aucune donnée du village).
@@ -80,53 +98,13 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
     if (phase === "travail" && onglet === "resultats") mesurer("resultats");
   }, [phase, onglet]);
 
-  // Compte connecté : à l'arrivée, on rouvre le village enregistré (une seule fois, et seulement si
-  // aucun village n'est déjà en cours dans cet onglet). Plus besoin de ressaisir son HDV.
-  const villageRepris = useRef(false);
-  useEffect(() => {
-    if (villageRepris.current || compte.chargement) return;
-    villageRepris.current = true;
-    if (compte.village && !loadWorking()) {
-      const v = compte.village;
-      /* eslint-disable react-hooks/set-state-in-effect -- reprise unique du village enregistré */
-      setSession(v);
-      setOnglet(v.items.some((i) => i.level === null && !i.ignored) ? "verifier" : "resultats");
-      setPhase("travail");
-      /* eslint-enable react-hooks/set-state-in-effect */
-    }
-  }, [compte.chargement, compte.village]);
-
-  // Compte connecté : enregistrement automatique du village (sans l'image), 800 ms après la dernière modification.
-  const connecte = compte.compte !== null;
-  const definirCompte = compte.definir;
-  useEffect(() => {
-    if (!connecte || !session) return;
-    // Modification non encore envoyée : on ne prétend pas qu'elle est enregistrée.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- état d'envoi lié à la modification
-    setEnregistrement("en-cours");
-    const t = setTimeout(async () => {
-      const { imageUrl: _image, ...village } = session;
-      try {
-        const r = await fetch("/api/compte/village", {
-          method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(village),
-        });
-        setEnregistrement(r.ok ? "ok" : "erreur");
-        if (r.ok) definirCompte({ village: { ...village, imageUrl: null } });
-      } catch {
-        setEnregistrement("erreur");
-      }
-    }, 800);
-    return () => clearTimeout(t);
-  }, [connecte, session, definirCompte]);
-
-  // HDV connu grâce au compte : pré-rempli pour une nouvelle analyse.
-  const hdvCompte = compte.village?.townHall ?? null;
-  const thEffectif = thHint || (hdvCompte ? String(hdvCompte) : "");
+  const thEffectif = thHint;
 
   // À chaque changement d'étape : retour en haut et focus sur le titre (lecteurs d'écran, clavier).
   const premierRendu = useRef(true);
   useEffect(() => {
     if (premierRendu.current) { premierRendu.current = false; return; }
+    if (ouvertureAuto.current) { ouvertureAuto.current = false; return; }
     window.scrollTo({ top: 0 });
     document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
   }, [phase]);
@@ -151,7 +129,6 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
       const taille = body.isDemo ? { width: 1600, height: 1000 } : { width: image?.width ?? 1, height: image?.height ?? 1 };
       let s = newSession(body, body.isDemo ? null : image?.dataUrl ?? null, taille);
       if (thHint && !body.isDemo) s = { ...s, townHall: Number(thHint), townHallConfirmed: true };
-      if (joueur && !body.isDemo) s = appliquerProfil(GAME_DATA, s, joueur);
       setSession(s);
       setOnglet("verifier");
       setPhase("travail");
@@ -170,64 +147,80 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
     setAnnonce(`HDV ${th} : la liste de tes bâtiments est prête. Renseigne leurs niveaux.`);
   };
 
-  /** Profil lu par tag : saisie à la main prête à l'HDV du joueur, héros et labo déjà remplis. */
-  const commencerAvecProfil = (p: ProfilJoueur) => {
-    if (p.townHall === null) return;
-    mesurer("tag");
-    mesurer("hdv", p.townHall);
-    const s = appliquerProfil(GAME_DATA, newManualSession(GAME_DATA, p.townHall), p, (t, items) => synchroniser(GAME_DATA, t, items));
-    setSession(s);
-    setOnglet("verifier");
-    setPhase("travail");
-    setAnnonce(`Profil importé : HDV ${p.townHall}, héros, laboratoire et familiers remplis. Il reste les bâtiments.`);
-  };
+  const fermerMenu = () => { if (menuRef.current) menuRef.current.open = false; };
 
   /**
-   * Export des données du village : tout est rempli (bâtiments compris). S'il ne reste rien à
-   * saisir, le joueur arrive directement sur ses résultats.
+   * Export des données du village. Même compte (tag) qu'un village gardé : il est mis à jour en
+   * gardant ses réglages. Sinon c'est un nouveau village. « Mettre à jour » un village saisi à la
+   * main le remplace. S'il ne reste rien à saisir, le joueur arrive sur ses résultats.
    */
-  const appliquerExport = (ex: ExportJeu): string => {
+  const appliquerExport = (ex: ExportJeu, mode: Collage = null): string => {
     mesurer("jeu");
     mesurer("hdv", ex.townHall!);
-    const bilan = sessionDepuisExport(GAME_DATA, ex, session ?? undefined);
+    const memeCompte = villages.villages.find((v) => ex.tag !== null && v.id === ex.tag)?.session;
+    const remplaceSaisie = mode === "maj" && session !== null && !session.tag;
+    const base = memeCompte ?? (remplaceSaisie ? session : undefined);
+    const bilan = sessionDepuisExport(GAME_DATA, ex, base ?? undefined);
     const resume = resumeImport(ex, bilan);
+    let m = villages;
+    if (remplaceSaisie && session) m = retirerVillage(m, idVillage(session));
+    m = garderVillage(m, bilan.session);
+    ecrireVillages(m);
+    setVillages(m);
     setSession(bilan.session);
     setOnglet(bilan.aCompleter === 0 ? "resultats" : "verifier");
     setPhase("travail");
-    setAnnonce(`Export importé. ${resume}`);
-    return resume;
+    setCollage(null);
+    const autreCompte = mode === "maj" && session?.tag && ex.tag && session.tag !== ex.tag;
+    const texte = memeCompte
+      ? `Village ${ex.tag} mis à jour. ${resume}`
+      : autreCompte ? `Ce n'est pas le même compte : ${ex.tag} a été ajouté à tes villages. ${resume}`
+        : `Village importé. ${resume}`;
+    setInfo(texte);
+    setAnnonce(texte);
+    return texte;
   };
 
-  const recommencer = () => {
-    clearWorking();
+  /** Ouvre un village gardé sur l'appareil. */
+  const ouvrirVillage = (id: string, base: MesVillages = villages) => {
+    const m = choisirVillage(base, id);
+    const v = m.villages.find((x) => x.id === id);
+    if (!v) return;
+    setVillages(m);
+    ecrireVillages(m);
+    setSession(v.session);
+    setOnglet(v.session.items.some((i) => i.level === null && !i.ignored) ? "verifier" : "resultats");
+    setPhase("travail");
+    setCollage(null);
+    setInfo(null);
+    fermerMenu();
+  };
+
+  /** Retour à l'accueil pour ajouter un village (export ou saisie à la main) ; rien n'est effacé. */
+  const nouveauVillage = () => {
     setSession(null);
     setImage(null);
-    setJoueur(null);
+    setCollage(null);
+    setInfo(null);
     setPhase("import");
+    fermerMenu();
+  };
+
+  const retirer = () => {
+    if (!session) return;
+    if (!window.confirm(`Retirer le village ${libelleVillage(session)} (HDV ${session.townHall ?? "?"}) de cet appareil ?`)) return;
+    const m = retirerVillage(villages, idVillage(session));
+    ecrireVillages(m);
+    setVillages(m);
+    fermerMenu();
+    const suivant = m.villages.find((v) => v.id === m.actif);
+    if (suivant) ouvrirVillage(suivant.id, m);
+    else { setSession(null); setPhase("import"); }
+    setAnnonce("Village retiré de cet appareil.");
   };
 
   const majItems = useCallback((items: ItemState[]) => setSession((s) => (s ? { ...s, items } : s)), []);
   const majZone = useCallback((villageZone: Box) => setSession((s) => (s ? { ...s, villageZone } : s)), []);
-
-  const exporter = () => {
-    if (!session) return;
-    mesurer("export");
-    const { imageUrl: _image, ...sansImage } = session;
-    const blob = new Blob([JSON.stringify(sansImage, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `clash-progress-hdv${session.townHall ?? "x"}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const sauvegarder = () => {
-    if (!session) return;
-    const ok = saveSaved(session);
-    setSauvegarde(ok ? session : sauvegarde);
-    setAnnonce(ok ? "Village sauvegardé sur cet appareil." : "Sauvegarde impossible : stockage du navigateur indisponible.");
-  };
 
   const manuel = session?.mode === "manuel";
   const restantes = useMemo(() => {
@@ -252,39 +245,25 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
                   {analyseImage
                     ? <>Deux façons de faire : importe une capture et laisse l&apos;IA lire tes niveaux, ou
                       saisis-les toi-même, gratuitement. Le site simule ensuite le travail de tes ouvriers.</>
-                    : <>Choisis ton Hôtel de Ville, indique le niveau de tes bâtiments, et le site simule le
-                      travail de tes ouvriers jusqu&apos;au dernier niveau. Gratuit, sans inscription.</>}
+                    : <>Colle l&apos;export de ton village : le site calcule le temps qu&apos;il te reste et te dit
+                      s&apos;il est temps de passer à l&apos;HDV suivant. Gratuit, sans inscription.</>}
                 </p>
-                {connecte && compte.village && (
-                  <div className="card resume">
-                    <p>
-                      Ton village enregistré : <strong>HDV {compte.village.townHall ?? "?"}</strong>
-                      {compte.village.mode === "manuel" ? ", saisi à la main." : ", analysé depuis une capture."}
-                    </p>
-                    <button type="button" className="btn btn-sm" onClick={() => {
-                      setSession(compte.village); setOnglet("resultats"); setPhase("travail");
-                    }}>Ouvrir mon village</button>
-                  </div>
-                )}
-                {!connecte && !compte.chargement && (
-                  <p className="small hero-note">
-                    <Link href="/compte">Crée un compte</Link> pour que ton HDV et tes niveaux restent en mémoire.
-                  </p>
-                )}
-                {!connecte && sauvegarde && (
-                  <div className="card resume">
-                    <p>
-                      Tu as une sauvegarde : HDV {sauvegarde.townHall ?? "?"}, du{" "}
-                      {new Date(sauvegarde.createdAt).toLocaleDateString("fr-FR")}.
-                    </p>
-                    <div className="row">
-                      <button type="button" className="btn btn-sm" onClick={() => { setSession(sauvegarde); setOnglet("resultats"); setPhase("travail"); }}>
-                        Reprendre
-                      </button>
-                      <button type="button" className="btn btn-sm btn-ghost" onClick={() => { deleteSaved(); setSauvegarde(null); }}>
-                        Supprimer
-                      </button>
-                    </div>
+                {villages.villages.length > 0 && (
+                  <div className="card resume stack-sm">
+                    <p><strong>{villages.villages.length > 1 ? "Tes villages" : "Ton village"}</strong> sur cet appareil :</p>
+                    <ul className="villages-liste">
+                      {villages.villages.map((v) => (
+                        <li key={v.id}>
+                          <button type="button" className="village-choix" onClick={() => ouvrirVillage(v.id)}>
+                            {v.session.townHall !== null && <EmblemeHdv th={v.session.townHall} taille={40} />}
+                            <span>
+                              <strong>HDV {v.session.townHall ?? "?"}</strong>
+                              <span className="small muted"> · {libelleVillage(v.session)}</span>
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
@@ -308,24 +287,19 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
               {!analyseImage || voie === "manuel" ? (
                 <div className="stack" {...(analyseImage ? { role: "tabpanel", id: "panneau-voie", "aria-labelledby": "voie-manuel" } : {})}>
                   <div className="card tag-rapide stack">
-                    <ImportExport onExport={appliquerExport} />
+                    <ImportExport onExport={(ex) => appliquerExport(ex, "ajout")}
+                      libelle={villages.villages.length > 0 ? "Ajoute un village : colle son export" : "Colle l'export de ton village"} />
                   </div>
-                  {hasTagApi && (
-                    <div className="card stack">
-                      <ImportTag libelle="Ou ton tag joueur : héros, labo et familiers" bouton="Importer"
-                        onProfil={commencerAvecProfil} />
-                    </div>
-                  )}
-                  <h2 className="h3">Ou choisis ton Hôtel de Ville et saisis tout à la main</h2>
+                  <h2 className="h3">Pas d&apos;export sous la main ? Choisis ton HDV et saisis tout à la main</h2>
                   <p className="small muted">
                     Le site affiche aussitôt les bâtiments de cet HDV, avec le bon nombre d&apos;exemplaires
                     et leur niveau maximum. Tu n&apos;as plus qu&apos;à saisir leurs niveaux.
                   </p>
                   <div className="th-grid">
                     {Array.from({ length: MAX_TH }, (_, i) => MAX_TH - i).map((n) => (
-                      <button key={n} type="button" className={`th-btn${n === hdvCompte ? " is-mine" : ""}`}
+                      <button key={n} type="button" className="th-btn"
                         onClick={() => commencerSaisie(n)}
-                        aria-label={`Hôtel de Ville ${n}${n === hdvCompte ? " (ton HDV enregistré)" : ""}`}>
+                        aria-label={`Hôtel de Ville ${n}`}>
                         <span className="th-btn-label" aria-hidden="true">HDV</span>
                         <span className="th-btn-num">{n}</span>
                       </button>
@@ -349,10 +323,6 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
                         ))}
                       </select>
                     </div>
-                    {hasTagApi && (
-                      <ImportTag compact libelle="Tag joueur" bouton="Lire" valeurInitiale={joueur?.tag ?? ""}
-                        onProfil={(p) => { setJoueur(p); if (p.townHall) setThHint(String(p.townHall)); }} />
-                    )}
                   </div>
                 </details>
                 {erreur && <p className="alert alert-warn" role="alert">{erreur}</p>}
@@ -392,36 +362,66 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
       {phase === "travail" && session && (
         <section className="container travail">
           <div className="travail-head">
-            <div>
-              <h1 className="h2" tabIndex={-1}>Ton village{session.townHall ? ` · HDV ${session.townHall}` : ""}</h1>
-              <p className="muted small">
-                {session.analysis.isDemo ? "Village de démonstration (données fictives). " : ""}
-                {manuel ? "Saisie manuelle · " : ""}
-                {session.items.filter((i) => !i.ignored).length} éléments
-                {restantes > 0 ? ` · ${restantes} ${manuel ? "à renseigner" : "à vérifier"}` : manuel ? " · tout est renseigné" : " · tout est vérifié"}
-              </p>
-              {session.analysis.cout && (
+            <div className="village-tete">
+              {session.townHall !== null && <EmblemeHdv th={session.townHall} />}
+              <div>
+                <h1 className="h2" tabIndex={-1}>Ton village{session.townHall ? ` · HDV ${session.townHall}` : ""}</h1>
                 <p className="muted small">
-                  Analyse par {session.analysis.cout.model} :{" "}
-                  {session.analysis.cout.dollars !== null ? `≈ ${session.analysis.cout.dollars.toFixed(2).replace(".", ",")} $` : "coût inconnu"}
-                  {" "}({session.analysis.cout.inputTokens.toLocaleString("fr-FR")} jetons lus, {session.analysis.cout.outputTokens.toLocaleString("fr-FR")} écrits)
-                  {session.analysis.archiveId ? " · archivée pour entraîner le détecteur" : ""}
+                  {session.analysis.isDemo ? "Village de démonstration (données fictives). " : ""}
+                  {session.tag ? <strong className="village-tag">{session.tag}</strong> : manuel ? "Saisie manuelle" : null}
+                  {session.exportLe ? ` · export du ${new Date(session.exportLe).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : ""}
+                  {restantes > 0 ? ` · ${restantes} ${manuel ? "à renseigner" : "à vérifier"}` : manuel ? " · tout est renseigné" : " · tout est vérifié"}
                 </p>
-              )}
+                {session.analysis.cout && (
+                  <p className="muted small">
+                    Analyse par {session.analysis.cout.model} :{" "}
+                    {session.analysis.cout.dollars !== null ? `≈ ${session.analysis.cout.dollars.toFixed(2).replace(".", ",")} $` : "coût inconnu"}
+                    {" "}({session.analysis.cout.inputTokens.toLocaleString("fr-FR")} jetons lus, {session.analysis.cout.outputTokens.toLocaleString("fr-FR")} écrits)
+                    {session.analysis.archiveId ? " · archivée pour entraîner le détecteur" : ""}
+                  </p>
+                )}
+              </div>
             </div>
-            <div className="row">
-              {connecte ? (
-                <span className="small enregistrement" role="status">
-                  {enregistrement === "erreur" ? "Échec de l'enregistrement"
-                    : enregistrement === "ok" ? "Enregistré sur ton compte ✓" : "Enregistrement…"}
-                </span>
-              ) : (
-                <button type="button" className="btn btn-sm" onClick={sauvegarder}>Sauvegarder</button>
-              )}
-              <button type="button" className="btn btn-sm" onClick={exporter}>Exporter</button>
-              <button type="button" className="btn btn-sm btn-ghost" onClick={recommencer}>{manuel ? "Recommencer" : "Nouvelle analyse"}</button>
+            <div className="row village-actions">
+              <button type="button" className="btn btn-sm btn-primary" aria-expanded={collage === "maj"}
+                onClick={() => { setCollage(collage === "maj" ? null : "maj"); setInfo(null); }}>
+                Mettre à jour
+              </button>
+              <details className="menu-villages" ref={menuRef}>
+                <summary className="btn btn-sm">Mes villages</summary>
+                <div className="menu-villages-liste card" role="group" aria-label="Mes villages">
+                  {villages.villages.map((v) => (
+                    <button key={v.id} type="button" className="village-choix" aria-current={v.id === idVillage(session) ? "true" : undefined}
+                      onClick={() => ouvrirVillage(v.id)}>
+                      {v.session.townHall !== null && <EmblemeHdv th={v.session.townHall} taille={32} />}
+                      <span><strong>HDV {v.session.townHall ?? "?"}</strong> <span className="small muted">{libelleVillage(v.session)}</span></span>
+                      {v.id === idVillage(session) && <span className="small village-actuel">affiché</span>}
+                    </button>
+                  ))}
+                  <hr />
+                  <button type="button" className="btn btn-sm btn-block" onClick={() => { setCollage("ajout"); setInfo(null); fermerMenu(); }}>
+                    Importer un autre compte
+                  </button>
+                  <button type="button" className="btn btn-sm btn-block btn-ghost" onClick={nouveauVillage}>Saisir un village à la main</button>
+                  <button type="button" className="btn btn-sm btn-block btn-ghost" onClick={retirer}>Retirer ce village</button>
+                </div>
+              </details>
             </div>
           </div>
+
+          {collage && (
+            <div className="card stack collage">
+              <ImportExport key={collage} onExport={(ex) => appliquerExport(ex, collage)}
+                libelle={collage === "maj" ? "Recolle ton export pour actualiser ton temps" : "Colle l'export de l'autre compte"} />
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => setCollage(null)}>Fermer</button>
+            </div>
+          )}
+          {info && (
+            <p className="alert alert-info collage-info">
+              {info}
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => setInfo(null)} aria-label="Fermer le message">×</button>
+            </p>
+          )}
 
           {[...session.analysis.warnings, ...session.analysis.imageIssues].length > 0 && (
             <div className="alert alert-warn">
@@ -442,10 +442,14 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
                   aria-selected={onglet === "resultats"} className="tab" onClick={() => setOnglet("resultats")}>
                   Résultats
                 </button>
+                <button type="button" role="tab" id="tab-conseil" aria-controls="panneau-conseil"
+                  aria-selected={onglet === "conseil"} className="tab tab-conseil" onClick={() => setOnglet("conseil")}>
+                  Prochain HDV
+                </button>
               </div>
               <div role="tabpanel" id="panneau-verifier" aria-labelledby="tab-verifier" hidden={onglet !== "verifier"}>
                 {manuel
-                  ? <SaisieManuelle session={session} hasTagApi={hasTagApi} onExport={appliquerExport} onChange={(patch) => setSession((s) => (s ? { ...s, ...patch } : s))}
+                  ? <SaisieManuelle session={session} onChange={(patch) => setSession((s) => (s ? { ...s, ...patch } : s))}
                       onDone={() => setOnglet("resultats")} />
                   : <Verification session={session} onItems={majItems} onZone={majZone} onDone={() => setOnglet("resultats")} />}
               </div>
@@ -460,6 +464,9 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasTagApi = f
                 )}
                 {/* Sous les résultats seulement : jamais pendant la saisie. */}
                 {onglet === "resultats" && pubs && <Pub client={pubs.client} slot={pubs.slotResultats} />}
+              </div>
+              <div role="tabpanel" id="panneau-conseil" aria-labelledby="tab-conseil" hidden={onglet !== "conseil"}>
+                {onglet === "conseil" && <ConseilHdv session={session} onVerifier={() => setOnglet("verifier")} />}
               </div>
               {!manuel && hasCollecte && <Contribution session={session} />}
             </>

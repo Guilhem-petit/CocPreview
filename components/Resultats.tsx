@@ -71,7 +71,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
                 ? <span className="chip rel-orange"><span className="chip-dot" aria-hidden="true" />Estimation partielle</span>
                 : <span className="chip rel-vert"><span className="chip-dot" aria-hidden="true" />Estimation complète</span>}
               {demo && <span className="chip rel-gris"><span className="chip-dot" aria-hidden="true" />Démonstration</span>}
-              {manuel && <span className="chip">Niveaux saisis à la main</span>}
+              {manuel && <span className="chip">{session.exportLe ? "Niveaux importés du jeu" : "Niveaux saisis à la main"}</span>}
               {!session.analysis.calibrated && !demo && !manuel && <span className="chip">Scores IA non calibrés</span>}
               <span className="chip">{main.remainingUpgrades} améliorations restantes</span>
             </div>
