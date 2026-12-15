@@ -43,6 +43,8 @@ export interface Session {
   tag?: string;
   /** Moment de l'export du jeu utilisé (ISO), pour afficher la fraîcheur des niveaux. */
   exportLe?: string;
+  /** Remparts lus dans l'export : nombre par niveau (clé = niveau). Absent en saisie à la main. */
+  remparts?: Record<string, number>;
   /** Zone du village recadrée par le joueur (normalisée) ; prime sur celle de l'analyse. */
   villageZone?: Box;
 }

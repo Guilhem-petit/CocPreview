@@ -1,7 +1,12 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: vues par catégorie dans le bloc des résultats** — boutons Tout,
+**Dernier commit : feat: onglet Remparts avec le prix en or / élixir** — l'export du jeu
+donne le nombre de remparts par niveau (gardé dans la session, `remparts`) ; nouvelle vue
+« Remparts » dans le bloc des résultats (`lib/remparts.ts`, `components/VueRemparts.tsx`) : prix
+total pour les maxer à l'HDV, part payable en or seulement, remparts au max, détail par niveau,
+prix non vérifiés signalés (niveau 20). Villages importés avant : « Mettre à jour » pour les voir.
+127 tests (6 sur les remparts) ; QA parcours 173/173. Avant : **feat: vues par catégorie dans le bloc des résultats** — boutons Tout,
 Bâtiments, Héros, Laboratoire et Familiers (familiers seulement dès l'HDV 14) en haut du bloc
 violet ; chaque vue montre son temps, sa date, sa progression et ses améliorations les plus
 longues. Remplace les tuiles « Le détail par catégorie » (`components/VueCategorie.tsx`). Avant :

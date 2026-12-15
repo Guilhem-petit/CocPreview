@@ -9,8 +9,9 @@
  * - `data` : identifiant du jeu (champ `gameId` de nos fichiers, issu des fichiers du jeu) ;
  * - `lvl` : niveau actuel ; `cnt` : nombre d'exemplaires à ce niveau (absent = 1) ;
  * - `timer` : amélioration vers le niveau suivant en cours, secondes restantes.
- * Les sections du village des ouvriers (`buildings2`…), les murs, les assistants et les
- * équipements ne servent pas au calcul et sont ignorés.
+ * Les remparts (sans durée) sont comptés à part, par niveau, pour l'onglet « Remparts ».
+ * Les sections du village des ouvriers (`buildings2`…), les assistants et les équipements ne
+ * servent pas au calcul et sont ignorés.
  */
 import type { BuildingData, GameData } from "./game-data/types";
 import { TOWN_HALL_ID } from "./game-data/rules";
@@ -46,6 +47,8 @@ export interface ExportJeu {
   /** Identifiants du jeu inconnus de notre base (nouveautés, décorations…). */
   inconnus: number[];
   enCours: number;
+  /** Remparts : nombre par niveau (vide si l'export n'en contient pas). */
+  remparts: Map<number, number>;
 }
 
 export type LectureExport = { ok: true; export: ExportJeu } | { ok: false; erreur: string };
@@ -89,6 +92,7 @@ export function lireExport(data: GameData, texte: string): LectureExport {
     sectionsLues: new Set(),
     inconnus: [],
     enCours: 0,
+    remparts: new Map(),
   };
 
   const lire = (section: string, recherche: boolean) => {
@@ -100,8 +104,12 @@ export function lireExport(data: GameData, texte: string): LectureExport {
       if (id === null) continue;
       const b = parGameId.get(id);
       if (!b) { if (!out.inconnus.includes(id)) out.inconnus.push(id); continue; }
-      if (b._recherche !== recherche || b.category === "mur") continue;
+      if (b._recherche !== recherche) continue;
       const level = entier(e.lvl, 0, 1000);
+      if (b.category === "mur") {
+        if (level !== null && level > 0) out.remparts.set(level, (out.remparts.get(level) ?? 0) + (entier(e.cnt, 1, 10_000) ?? 1));
+        continue;
+      }
       if (level === null) { out.sansNiveau.add(b.id); continue; }
       const timer = entier(e.timer, 0, 100_000_000);
       const n: NiveauExport = timer !== null ? { level, remainingSeconds: timer } : { level };
@@ -196,6 +204,7 @@ export function sessionDepuisExport(data: GameData, ex: ExportJeu, base?: Sessio
     settings,
     tag: ex.tag ?? base?.tag,
     exportLe: ex.exporteLe ?? new Date().toISOString(),
+    ...(ex.sectionsLues.has("buildings") ? { remparts: Object.fromEntries([...ex.remparts].map(([n, c]) => [String(n), c])) } : {}),
   };
   if (!session.tag) delete session.tag;
   const places = items.filter((i) => i.source === "export" && i.level !== null && i.level > 0).length;

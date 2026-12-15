@@ -522,3 +522,8 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 .vue-longues h3 { margin: 0; color: var(--violet-ink); }
 .vue-longues > p { margin: 0; }
 @media (max-width: 399px) { .res-vue { padding: 6px 11px; font-size: .9rem; } }
+.remparts-paiement { margin: 0 0 12px; padding-left: 1.2em; }
+.remparts-paiement li + li { margin-top: 4px; }
+.remparts-niveau { white-space: nowrap; }
+.parcat-table abbr { text-decoration: none; }
+.vue-categorie .progress-global + .goulot { margin-top: 12px; }

@@ -121,6 +121,12 @@ de vérifier que ce qui est incertain.
   **améliorations les plus longues** (niveau actuel → max, niveaux et travail restants).
 - « Familiers » n'apparaît qu'une fois leur maison débloquée (HDV 14), « Laboratoire » dès qu'il
   existe à cet HDV. Remplace les tuiles « Le détail par catégorie ».
+- **Remparts** (décision du 2026-12-15) : une vue de plus, avec le **prix en or / élixir** pour
+  monter tous les remparts au niveau maximum de l'HDV, le nombre déjà au max, et le détail par
+  niveau actuel. Les nombres viennent de l'export du jeu (sans export : invitation à « Mettre à
+  jour ») ; les prix de `data/game/` (niveaux 2 à 4 en or, ensuite or ou élixir au choix). Les
+  remparts pas encore achetés et les réductions d'événement ne sont pas comptés, et un prix non
+  vérifié est signalé. Les remparts n'ont pas de durée : le temps estimé ne change pas.
 
 ### F6 — Paramètres du joueur
 - Modifier ouvriers, Pass Or, boosts ; corriger les niveaux ; ajouter des bâtiments ; compléter

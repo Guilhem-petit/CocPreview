@@ -202,7 +202,13 @@ try {
     // Vues du bloc des résultats : une catégorie à la fois, plus longues améliorations d'abord.
     await page.getByRole("tab", { name: "Résultats" }).click();
     const vues = await page.locator(".res-vue").allTextContents();
-    ok(vues.join(",") === "Tout,Bâtiments,Héros,Laboratoire", `${largeur}px : vues proposées à l'HDV 12, sans familiers (${vues.join(", ")})`);
+    ok(vues.join(",") === "Tout,Bâtiments,Héros,Laboratoire,Remparts", `${largeur}px : vues proposées à l'HDV 12, sans familiers (${vues.join(", ")})`);
+    await page.locator(".res-vue", { hasText: "Remparts" }).click();
+    const prixMurs = await page.locator(".res-time").textContent();
+    ok(/\d/.test(prixMurs ?? "") && await page.getByText("d'or ou d'élixir").isVisible(), `${largeur}px : vue Remparts : prix en or / élixir (${prixMurs})`);
+    ok((await page.locator(".parcat-table tbody tr").count()) === 1, `${largeur}px : remparts : détail par niveau (200 remparts niveau 9)`);
+    ok((await debordementDe(page)) <= 0, `${largeur}px : vue Remparts sans défilement horizontal`);
+    if (largeur === 375) await page.locator(".res-hero").screenshot({ path: `${OUT}remparts-${largeur}.jpg`, type: "jpeg", quality: 80 });
     await page.locator(".res-vue", { hasText: "Bâtiments" }).click();
     ok(/\d/.test(await page.locator(".res-time").textContent() ?? "") && (await page.locator(".parcat-table tbody tr").count()) > 0,
       `${largeur}px : vue Bâtiments : temps et plus longues améliorations`);
