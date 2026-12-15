@@ -1,7 +1,13 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : fix: script AdSense dans le <head> du HTML serveur** — le robot de
+**Dernier commit : fix: barre de progression compacte pendant la saisie** — pendant la saisie
+des niveaux, seul un bandeau fin (compteur de niveaux, pourcentage, bouton « Voir les résultats »)
+reste collé sous les onglets ; le panneau complet (HDV, import par tag, « Mettre les cases vides au
+max ») défile avec la page au lieu d'occuper l'écran. Bandeau de 58 px sur téléphone, 62 px au-delà,
+sans débordement (375/768/1280 px). L'import par tag passe par le relais RoyaleAPI
+(`COC_API_BASE`) et fonctionne en production. QA 38/38, 146/146, 88/88 ; 111 tests. Avant :
+**fix: script AdSense dans le <head> du HTML serveur** — le robot de
 validation d'AdSense le trouve désormais sans exécuter de JavaScript (QA mise en ligne 88/88,
 v1 38/38). Compte AdSense créé, examen du site en cours. Avant :
 **docs: domaine clash-progress.fr en service** — le site répond sur

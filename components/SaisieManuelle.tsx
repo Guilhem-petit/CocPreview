@@ -86,13 +86,6 @@ export function SaisieManuelle({ session, onChange, onDone, hasTagApi = false }:
             {Array.from({ length: MAX_TH }, (_, i) => MAX_TH - i).map((n) => <option key={n} value={n}>HDV {n}</option>)}
           </select>
         </div>
-        <div>
-          <div className="score-head">
-            <span>{remplis} / {aSaisir.length} niveaux renseignés</span>
-            <span className="tabular">{Math.round(ratio * 100)} %</span>
-          </div>
-          <div className="bar gold" aria-hidden="true"><span style={{ width: `${ratio * 100}%` }} /></div>
-        </div>
         <p className="small muted">
           Ouvre chaque bâtiment dans le jeu et reporte son niveau. Astuce : si presque tout est au
           maximum, mets les cases vides au max puis baisse uniquement ce qui ne l&apos;est pas.
@@ -107,8 +100,20 @@ export function SaisieManuelle({ session, onChange, onDone, hasTagApi = false }:
           <button type="button" className="btn btn-sm" onClick={remplirVidesAuMax} disabled={remplis === aSaisir.length}>
             Mettre les cases vides au max
           </button>
-          <button type="button" className="btn btn-sm btn-primary" onClick={onDone}>Voir les résultats</button>
         </div>
+      </div>
+
+      {/* Seule cette barre fine reste visible en haut pendant le défilement : le panneau complet
+          au-dessus défile avec la page pour laisser la place aux bâtiments. */}
+      <div className="saisie-barre" role="region" aria-label="Progression de la saisie">
+        <div className="saisie-barre-score">
+          <div className="score-head">
+            <span>{remplis} / {aSaisir.length}<span className="saisie-barre-mots"> niveaux renseignés</span></span>
+            <span className="tabular">{Math.round(ratio * 100)} %</span>
+          </div>
+          <div className="bar gold" aria-hidden="true"><span style={{ width: `${ratio * 100}%` }} /></div>
+        </div>
+        <button type="button" className="btn btn-sm btn-primary" onClick={onDone}>Voir les résultats</button>
       </div>
 
       {ORDRE_CATEGORIES.filter((c) => groupes.has(c)).map((cat) => (
