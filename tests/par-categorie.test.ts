@@ -47,3 +47,18 @@ describe("détail par catégorie", () => {
     expect(r.main.upgrades.some((j) => j.queue === "lab")).toBe(false);
   });
 });
+
+describe("estimation partielle : éléments nommés", () => {
+  it("nomme les niveaux inconnus comme dans la saisie (« Canon n° 2 »)", async () => {
+    const { detailPartiel } = await import("@/lib/village");
+    const s = village();
+    const canons = s.items.filter((i) => i.buildingId === "cannon");
+    const items = s.items.map((i) => (i.uid === canons[1]!.uid || i.buildingId === "archer_queen" ? { ...i, level: null, confirmed: false } : i));
+    const session = { ...s, items };
+    const r = computeResults(GAME_DATA, session)!;
+    const d = detailPartiel(GAME_DATA, session, r.main);
+    expect(d.inconnus).toContain("Canon n° 2");
+    expect(d.inconnus.some((n) => !n.includes("n°"))).toBe(true);
+    expect(d.inconnus).toHaveLength(2);
+  });
+});

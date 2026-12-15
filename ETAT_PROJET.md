@@ -1,7 +1,12 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: détail des résultats par catégorie** — sous le total (inchangé), quatre
+**Dernier commit : feat: nomme les éléments qui rendent l'estimation partielle** — l'encadré
+« Ce que cette estimation ne couvre pas » (et le détail par catégorie) liste désormais les
+éléments concernés tels qu'ils apparaissent dans « Mes niveaux » (« Concernés : Canon n° 3,
+Mortier n° 2 ») : niveaux inconnus, exemplaires absents, troupes ou familiers sans niveau,
+niveaux au-dessus du max. 115 tests ; QA 38/38, 146/146, 88/88. Avant :
+**feat: détail des résultats par catégorie** — sous le total (inchangé), quatre
 tuiles Bâtiments, Héros, Laboratoire et Familiers, chacune calculée seule avec les réglages du
 joueur ; un clic ouvre la liste précise de ce qui reste (niveau actuel → max, niveaux à faire,
 temps de travail, « Voir les N autres ») et, pour les bâtiments, la progression par type. Remplace

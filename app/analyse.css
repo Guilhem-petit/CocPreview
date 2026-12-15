@@ -455,3 +455,4 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 .parcat-sous { display: block; font-weight: 400; font-size: .8rem; color: var(--text-muted); }
 .parcat-table th[scope="row"] { font-weight: 700; }
 @media (max-width: 599px) { .parcat-table th, .parcat-table td { padding: 7px 5px; } }
+.partiel-noms { display: block; margin-top: 2px; font-weight: 700; }

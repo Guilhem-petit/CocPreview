@@ -5,6 +5,7 @@
 import type { BuildingInstance, EngineResult, EngineSettings } from "./engine/types";
 import { simulate } from "./engine/simulate";
 import { jusquauMax, type ResultatJusquauMax } from "./engine/jusqua-max";
+import { findBuilding } from "./game-data/rules";
 import type { GameData } from "./game-data/types";
 import type { VerificationItem } from "./verification/priority";
 import type { Detection } from "./vision/types";
@@ -105,4 +106,41 @@ export function computeResults(data: GameData, s: Session): ResultSet | null {
     ["familiers", dispo.familiers, sc.pets],
   ] as const).filter(([, ok]) => ok).map(([cle, , inclus]) => ({ cle, inclus, result: run(reglagesCategorie(s.settings, cle)) }));
   return { main, withoutPass, withPass, byBuilders, jusquauMax: jusquauMax(data, s.townHall, main, s.settings), parCategorie };
+}
+
+/**
+ * Nom d'un exemplaire tel que la saisie l'affiche : « Canon n° 3 », ou « Reine des archers » quand
+ * il n'y en a qu'un. Le numéro suit l'ordre de la liste « Mes niveaux ».
+ */
+export function libelleExemplaire(data: GameData, s: Session, uid: string): string {
+  const item = s.items.find((i) => i.uid === uid);
+  if (!item?.buildingId) return uid;
+  const nom = findBuilding(data, item.buildingId)?.nameFr ?? item.buildingId;
+  const memes = s.items.filter((i) => i.buildingId === item.buildingId);
+  return memes.length > 1 ? `${nom} n° ${memes.indexOf(item) + 1}` : nom;
+}
+
+/** Ce qui rend l'estimation partielle, élément par élément, prêt à afficher. */
+export interface DetailPartiel {
+  inconnus: string[];
+  absents: string[];
+  rechercheAbsentes: { lab: string[]; pet: string[] };
+  auDessusDuMax: string[];
+}
+
+export function detailPartiel(data: GameData, s: Session, r: EngineResult): DetailPartiel {
+  const nom = (id: string) => findBuilding(data, id)?.nameFr ?? id;
+  const absents: string[] = [];
+  const rechercheAbsentes = { lab: [] as string[], pet: [] as string[] };
+  for (const m of r.missing) {
+    const recherche = data.research.find((x) => x.id === m.buildingId);
+    if (recherche && (recherche.queue === "lab" || recherche.queue === "pet")) rechercheAbsentes[recherche.queue].push(nom(m.buildingId));
+    else absents.push(m.count > 1 ? `${nom(m.buildingId)} ×${m.count}` : nom(m.buildingId));
+  }
+  return {
+    inconnus: r.unknownInstances.map((u) => libelleExemplaire(data, s, u)),
+    absents,
+    rechercheAbsentes,
+    auDessusDuMax: r.overMax.map((u) => libelleExemplaire(data, s, u)),
+  };
 }

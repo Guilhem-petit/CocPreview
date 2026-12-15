@@ -215,7 +215,7 @@ export function simulate(data: GameData, townHall: number, instances: BuildingIn
 
   // Transparence : raisons d'une estimation partielle.
   if (unknownInstances.length > 0)
-    partialReasons.push(`${unknownInstances.length} bâtiment(s) au niveau inconnu ne sont pas comptés dans l'estimation centrale.`);
+    partialReasons.push(`${unknownInstances.length} élément(s) au niveau inconnu ne sont pas comptés dans l'estimation centrale.`);
   const nbRecherches = recherchesManquantes.lab + recherchesManquantes.pet;
   const nbManquants = missing.reduce((a, m) => a + m.count, 0);
   if (recherchesManquantes.lab > 0)

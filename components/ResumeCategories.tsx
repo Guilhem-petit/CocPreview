@@ -9,7 +9,9 @@ import { GAME_DATA } from "@/lib/game-data";
 import { findBuilding } from "@/lib/game-data/rules";
 import type { EngineSettings, UpgradeJob } from "@/lib/engine/types";
 import { CATEGORY_LABEL, formatDuration, formatEta, formatPercent } from "@/lib/format";
+import type { Session } from "@/lib/session";
 import type { CleCategorie, ResultatCategorie } from "@/lib/village";
+import { RaisonsPartielles } from "./RaisonsPartielles";
 
 const NOM: Record<CleCategorie, string> = {
   batiments: "Bâtiments",
@@ -81,9 +83,9 @@ function explication(cle: CleCategorie, s: EngineSettings): string {
   }
 }
 
-export function ResumeCategories({ categories, settings }: {
+export function ResumeCategories({ categories, session }: {
   categories: ResultatCategorie[];
-  settings: EngineSettings;
+  session: Session;
 }) {
   const id = useId();
   const [ouvert, setOuvert] = useState<CleCategorie | null>(null);
@@ -131,15 +133,15 @@ export function ResumeCategories({ categories, settings }: {
       </div>
 
       <div id={detailId} role="region" aria-live="polite" aria-label={choisie ? `Détail : ${NOM[choisie.cle]}` : "Détail d'une catégorie"}>
-        {choisie && <Detail c={choisie} settings={settings} toutVoir={toutVoir} onToutVoir={() => setToutVoir(true)} />}
+        {choisie && <Detail c={choisie} session={session} toutVoir={toutVoir} onToutVoir={() => setToutVoir(true)} />}
       </div>
     </section>
   );
 }
 
-function Detail({ c, settings, toutVoir, onToutVoir }: {
+function Detail({ c, session, toutVoir, onToutVoir }: {
   c: ResultatCategorie;
-  settings: EngineSettings;
+  session: Session;
   toutVoir: boolean;
   onToutVoir: () => void;
 }) {
@@ -156,13 +158,13 @@ function Detail({ c, settings, toutVoir, onToutVoir }: {
     <div className="parcat-detail stack">
       <h3 className="h4">{NOM[c.cle]} : <span className="tabular">{!connu(c) ? "à compléter" : r.totalSeconds > 0 ? formatDuration(r.totalSeconds) : "rien à faire"}</span></h3>
       {r.totalSeconds > 0 && <p className="small">Fin estimée{r.partial ? " (partielle)" : ""} : <strong>{formatEta(r.totalSeconds)}</strong></p>}
-      <p className="small muted">{explication(c.cle, settings)}</p>
+      <p className="small muted">{explication(c.cle, session.settings)}</p>
       {!c.inclus && (
         <p className="small goulot">Cette catégorie n&apos;est pas comptée dans ton total : coche-la dans « Tes réglages » pour l&apos;ajouter.</p>
       )}
       {r.partial && (
         <ul className="small parcat-raisons">
-          {r.partialReasons.map((x) => <li key={x}>{x}</li>)}
+          <RaisonsPartielles session={session} result={r} />
         </ul>
       )}
 

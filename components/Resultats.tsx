@@ -12,6 +12,7 @@ import { formatDuration, formatEta, formatPercent } from "@/lib/format";
 import type { Session } from "@/lib/session";
 import { computeResults, toVerificationItems } from "@/lib/village";
 import { reliabilityOf } from "@/lib/verification/thresholds";
+import { RaisonsPartielles } from "./RaisonsPartielles";
 import { Reglages } from "./Reglages";
 import { ResumeCategories } from "./ResumeCategories";
 
@@ -120,14 +121,14 @@ export function Resultats({ session, onSettings, onVerifier }: {
         </aside>
 
         <div className="stack res-detail">
-          <ResumeCategories categories={r.parCategorie} settings={session.settings} />
+          <ResumeCategories categories={r.parCategorie} session={differe} />
 
           {(main.partial || nonVerifiesPrioritaires > 0) && (
             <section className="alert alert-warn" aria-labelledby="res-partiel">
               <h2 id="res-partiel" className="h4">Ce que cette estimation ne couvre pas</h2>
               <ul>
                 {nonVerifiesPrioritaires > 0 && <li>{nonVerifiesPrioritaires} élément(s) prioritaire(s) non vérifié(s) : le résultat peut encore bouger.</li>}
-                {main.partialReasons.map((x) => <li key={x}>{x}</li>)}
+                <RaisonsPartielles session={differe} result={main} />
               </ul>
               <button type="button" className="btn btn-sm" onClick={onVerifier}>{manuel ? "Compléter mes niveaux" : "Compléter la vérification"}</button>
             </section>
