@@ -114,7 +114,7 @@ export function VueRemparts({ session }: { session: Session }) {
           <p className="small">
             {b.reduction > 0
               ? `Prix du jeu avec le Pass Or (−${Math.round(b.reduction * 100)} %), sans réduction d'événement ni objet magique.`
-              : "Prix de base du jeu, sans Pass Or (coche-le dans « Tes réglages » : −20 %), ni réduction d'événement, ni objet magique."}{" "}
+              : "Prix de base du jeu, sans Pass Or (coche « Pass Or actif » dans tes réglages : −20 %), ni réduction d'événement, ni objet magique."}{" "}
             Chiffres en or ou en élixir :
             à partir du niveau 5, chaque amélioration se paie avec l&apos;un ou l&apos;autre.
           </p>

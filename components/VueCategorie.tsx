@@ -11,6 +11,7 @@ import type { EngineSettings, UpgradeJob } from "@/lib/engine/types";
 import { CATEGORY_LABEL, formatDuration, formatEta, formatPercent } from "@/lib/format";
 import type { Session } from "@/lib/session";
 import type { CleCategorie, ResultatCategorie } from "@/lib/village";
+import { IconeElement } from "./IconeElement";
 import { RaisonsPartielles } from "./RaisonsPartielles";
 
 const NOM: Record<CleCategorie, string> = {
@@ -69,8 +70,8 @@ function texteNiveau(l: Ligne): string {
   return `${depart} → ${l.cible}`;
 }
 
-function explication(cle: CleCategorie, s: EngineSettings): string {
-  const ouvriers = `${s.builders} ouvrier${s.builders > 1 ? "s" : ""}`;
+function explication(cle: CleCategorie, s: EngineSettings, nb = s.builders): string {
+  const ouvriers = `${nb} ouvrier${nb > 1 ? "s" : ""}`;
   switch (cle) {
     case "batiments":
       return `Temps si tes ${ouvriers} ne s'occupaient que des bâtiments.${s.scope.heroes ? " Dans le total, ils se partagent aussi les héros." : ""}`;
@@ -113,9 +114,9 @@ export function VueCategorie({ c, session }: { c: ResultatCategorie; session: Se
           {!c.inclus && <span className="chip">Pas compté dans le total</span>}
         </div>
       )}
-      <p className="small">{vide ? "Aucun niveau renseigné dans cette catégorie : complète-la dans « Mes niveaux »." : explication(c.cle, session.settings)}</p>
+      <p className="small">{vide ? "Aucun niveau renseigné dans cette catégorie : complète-la dans « Mes niveaux »." : explication(c.cle, session.settings, session.ouvriers)}</p>
       {!c.inclus && (
-        <p className="small goulot">Cette catégorie n&apos;est pas comptée dans ton total : coche-la dans « Tes réglages » pour l&apos;ajouter.</p>
+        <p className="small goulot">Cette catégorie n&apos;est pas comptée dans ton total : coche-la dans « Mes niveaux » (ou importe l&apos;export du jeu) pour l&apos;ajouter.</p>
       )}
       {r.partial && (
         <ul className="small parcat-raisons">
@@ -162,8 +163,13 @@ export function VueCategorie({ c, session }: { c: ResultatCategorie; session: Se
                 {affichees.map((l) => (
                   <tr key={l.id}>
                     <th scope="row">
-                      {l.nom}{l.exemplaires > 1 && <span className="muted"> ×{l.exemplaires}</span>}
-                      <span className="parcat-sous">{l.niveaux} niveau{l.niveaux > 1 ? "x" : ""} à faire</span>
+                      <span className="avec-icone">
+                        <IconeElement id={l.id} />
+                        <span>
+                          {l.nom}{l.exemplaires > 1 && <span className="muted"> ×{l.exemplaires}</span>}
+                          <span className="parcat-sous">{l.niveaux} niveau{l.niveaux > 1 ? "x" : ""} à faire</span>
+                        </span>
+                      </span>
                     </th>
                     <td className="tabular">{texteNiveau(l)}</td>
                     <td className="tabular">{formatDuration(l.secondes)}</td>

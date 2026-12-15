@@ -134,6 +134,12 @@ de vérifier que ce qui est incertain.
 - Modifier ouvriers, Pass Or, boosts ; corriger les niveaux ; ajouter des bâtiments ; compléter
   les informations invisibles ; recalcul instantané (côté client) ; sauvegarde locale
   (`localStorage`) et export JSON.
+- **Réglages simplifiés (2026-12-15)** : la carte « Tes réglages » ne garde que le **Pass Or** et
+  **« Ton rythme de jeu »**. Le nombre d'ouvriers est lu dans l'export du jeu (cabanes d'ouvrier,
+  plus B.O.B, 6 au plus) ; le sélecteur d'ouvriers ne reste que si ce nombre est inconnu (saisie
+  à la main, démonstration). Potions d'ouvrier, livres et cases « À inclure » sont retirés : le
+  détail par catégorie se consulte dans les vues du bloc des résultats ; bâtiments et héros sont
+  toujours comptés, le laboratoire et les familiers se cochent dans « Mes niveaux ».
 
 ### F7 — Version gratuite : saisie à la main (décision du 2026-12-07)
 - **v1 (2026-12-08) : seule voie proposée**, directement sous l'accroche ; la description qui
@@ -259,6 +265,12 @@ de vérifier que ce qui est incertain.
 - **Version 3** : accueil sur une vallée dessinée (îles flottantes, cascade, collines, sapins),
   reste du site sur une prairie, en-tête parchemin à lattes irrégulières, nouveau logo. Les
   troupes du jeu ne sont pas dessinées (propriété de Supercell) : décors et objets originaux.
+- **Images des bâtiments (décision du porteur du projet, 2026-12-15)** : une image par élément,
+  fournie par le porteur du projet, s'affiche à gauche de son nom dans toutes les listes
+  (`public/elements/<id>.webp`, liste dans `lib/images-elements.ts`). La politique de contenu de
+  fans de Supercell autorise en général l'usage des images du jeu par un site de fan gratuit qui
+  se déclare non officiel ; le porteur du projet la vérifie lui-même. Sans image, le nom s'affiche
+  seul. Les images sont décoratives (`alt` vide) : le nom reste toujours écrit à côté.
 
 ## 5. Contraintes techniques
 

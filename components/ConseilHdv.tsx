@@ -8,6 +8,7 @@ import { GAME_DATA } from "@/lib/game-data";
 import { findBuilding } from "@/lib/game-data/rules";
 import { conseilHdv, DEFENSES_CLES, familiersDebloques, libelleGroupe, POIDS, SEUILS, type Priorite, type Verdict } from "@/lib/conseil-hdv";
 import { formatDuration, formatPercent } from "@/lib/format";
+import { IconeElement } from "./IconeElement";
 import type { Session } from "@/lib/session";
 
 const LIGNES = 8;
@@ -106,7 +107,8 @@ export function ConseilHdv({ session, onVerifier }: { session: Session; onVerifi
               {affichees.map((p) => (
                 <li key={p.buildingId} className={`priorite priorite-${p.groupe}`}>
                   <span className="priorite-etiquette small">{p.groupe === "heros" ? "Héros" : p.groupe === "defenses" ? "Défense principale" : p.groupe === "labo" ? (GAME_DATA.research.find((r) => r.id === p.buildingId)?.queue === "pet" ? "Familier" : "Laboratoire") : "Autre"}</span>
-                  <span className="priorite-nom">
+                  <span className="priorite-nom avec-icone">
+                    <IconeElement id={p.buildingId} taille={36} />
                     {p.nom}{p.exemplaires > 1 && <span className="muted"> ×{p.exemplaires}</span>}
                   </span>
                   <span className="small muted priorite-detail">

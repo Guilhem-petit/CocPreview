@@ -111,8 +111,9 @@ Ordre de priorité design en cas de conflit : **DESIGN.md > anti-slop > les autr
    Une donnée incertaine → on demande au joueur.
 2. **Deux scores distincts** : confiance de reconnaissance ≠ confiance du niveau.
 3. **Données du jeu sourcées et versionnées** ; jamais supposées constantes après une mise à jour.
-4. **Contenu original** ; aucun asset officiel de Supercell. Mention « site de fan non affilié »
-   en pied de page.
+4. **Contenu original** ; aucun asset officiel de Supercell, **sauf** les images des bâtiments
+   fournies par le porteur du projet (décision du 2026-12-15, politique de contenu de fans de
+   Supercell : site gratuit et non officiel). Mention « site de fan non affilié » en pied de page.
 5. **Accessibilité** : contrastes AA, `alt`, clavier, focus visible ; la couleur n'est jamais
    seule porteuse d'information.
 6. **Petits commits** avec message clair en français (`feat: ajoute la vérification guidée`).

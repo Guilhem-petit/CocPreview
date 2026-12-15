@@ -95,3 +95,28 @@ describe("export des données du village", () => {
     expect(computeResults(GAME_DATA, session)!.main.partial).toBe(true);
   });
 });
+
+describe("export : nombre d'ouvriers", () => {
+  const gidB = (id: string) => findBuilding(GAME_DATA, id)!.gameId!;
+  const lire = (buildings: unknown[]) => {
+    const l = lireExport(GAME_DATA, JSON.stringify({ buildings: [{ data: gidB("town_hall"), lvl: 15 }, ...buildings] }));
+    if (!l.ok) throw new Error(l.erreur);
+    return l.export;
+  };
+  it("cabanes d'ouvrier + B.O.B", () => {
+    const ex = lire([{ data: gidB("builders_hut"), lvl: 4, cnt: 5 }, { data: gidB("bob_hut"), lvl: 1 }]);
+    expect(ex.ouvriers).toBe(6);
+    const { session } = sessionDepuisExport(GAME_DATA, ex);
+    expect(session.ouvriers).toBe(6);
+    expect(session.settings.builders).toBe(6);
+    expect(computeResults(GAME_DATA, session)!.main.assumptions.some((a) => a.startsWith("6 ouvrier"))).toBe(true);
+  });
+  it("sans B.O.B", () => {
+    expect(lire([{ data: gidB("builders_hut"), lvl: 1, cnt: 4 }]).ouvriers).toBe(4);
+  });
+  it("aucune cabane lue : nombre inconnu, jamais deviné", () => {
+    const ex = lire([]);
+    expect(ex.ouvriers).toBeNull();
+    expect(sessionDepuisExport(GAME_DATA, ex).session.ouvriers).toBeUndefined();
+  });
+});

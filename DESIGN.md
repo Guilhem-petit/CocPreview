@@ -97,5 +97,7 @@ animation en boucle (sauf l'indicateur d'analyse). Tout est coupé par `prefers-
 
 ## 7. À éviter
 
-Tout asset, police ou logo de Supercell ; texte fin sur violet ; contour noir sur du texte
+Tout asset, police ou logo de Supercell (seule exception : les images des bâtiments fournies par
+le porteur du projet, 40 px à gauche du nom, classe `.icone-element`, `alt` vide car le nom est
+écrit à côté) ; texte fin sur violet ; contour noir sur du texte
 courant (réservé aux titres) ; couleur seule porteuse d'information.

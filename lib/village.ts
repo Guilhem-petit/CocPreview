@@ -87,8 +87,17 @@ export function reglagesCategorie(s: EngineSettings, cle: CleCategorie): EngineS
   };
 }
 
-export function computeResults(data: GameData, s: Session): ResultSet | null {
-  if (s.townHall === null) return null;
+export function computeResults(data: GameData, session: Session): ResultSet | null {
+  if (session.townHall === null) return null;
+  // Réglages réduits au Pass Or et au rythme de jeu (2026-12-15) : bâtiments et héros sont
+  // toujours comptés, sans potions ni livres ; le nombre d'ouvriers vient de l'export s'il est connu.
+  const s: Session = { ...session, settings: {
+    ...session.settings,
+    builders: session.ouvriers ?? session.settings.builders,
+    builderPotions: 0,
+    booksOfBuilding: 0,
+    scope: { ...session.settings.scope, buildings: true, heroes: true },
+  } };
   const instances = toInstances(s);
   const run = (settings: EngineSettings) => simulate(data, s.townHall!, instances, settings);
   const main = run(s.settings);
@@ -108,7 +117,7 @@ export function computeResults(data: GameData, s: Session): ResultSet | null {
     ["labo", dispo.labo, sc.lab],
     ["familiers", dispo.familiers, sc.pets],
   ] as const).filter(([, ok]) => ok).map(([cle, , inclus]) => ({ cle, inclus, result: run(reglagesCategorie(s.settings, cle)) }));
-  return { main, withoutPass, withPass, byBuilders, jusquauMax: jusquauMax(data, s.townHall, main, s.settings), parCategorie };
+  return { main, withoutPass, withPass, byBuilders, jusquauMax: jusquauMax(data, session.townHall, main, s.settings), parCategorie };
 }
 
 /**

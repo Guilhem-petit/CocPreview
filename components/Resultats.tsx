@@ -13,6 +13,7 @@ import type { Session } from "@/lib/session";
 import { computeResults, toVerificationItems, type CleCategorie } from "@/lib/village";
 import { reliabilityOf } from "@/lib/verification/thresholds";
 import { RaisonsPartielles } from "./RaisonsPartielles";
+import { IconeElement } from "./IconeElement";
 import { Reglages } from "./Reglages";
 import { NOM_CATEGORIE, VueCategorie } from "./VueCategorie";
 import { VueRemparts } from "./VueRemparts";
@@ -131,7 +132,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
         </div>
 
         <aside className="res-side" aria-label="Réglages du calcul">
-          <Reglages settings={session.settings} onChange={onSettings} />
+          <Reglages settings={session.settings} onChange={onSettings} ouvriers={session.ouvriers} />
         </aside>
 
         <div className="stack res-detail">
@@ -213,7 +214,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
               <ol className="long-list">
                 {main.longestUpgrades.map((j) => (
                   <li key={`${j.instanceUid}-${j.toLevel}`}>
-                    <span>{nom(j.buildingId)} <span className="muted small">niv. {j.fromLevel} → {j.toLevel}</span></span>
+                    <span className="avec-icone"><IconeElement id={j.buildingId} taille={32} /><span>{nom(j.buildingId)} <span className="muted small">niv. {j.fromLevel} → {j.toLevel}</span></span></span>
                     <span className="tabular">{formatDuration(j.seconds)}</span>
                   </li>
                 ))}

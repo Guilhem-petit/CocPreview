@@ -10,6 +10,7 @@ import { maxLevelAt } from "@/lib/game-data/rules";
 import { CATEGORY_LABEL, GROUPE_LABEL } from "@/lib/format";
 import type { ItemState, Session } from "@/lib/session";
 import { aRenseigner, lignesSaisie, ORDRE_CATEGORIES, synchroniser, type LigneSaisie } from "@/lib/saisie";
+import { IconeElement } from "./IconeElement";
 import { recherchesDe } from "@/lib/profil";
 
 const MAX_TH = GAME_DATA.meta.maxTownHall;
@@ -117,7 +118,7 @@ export function SaisieManuelle({ session, onChange, onDone }: {
                 <li key={l.building.id} className={`saisie-item card${l.fusion ? " is-fusion" : ""}`}>
                   <div className="saisie-item-head">
                     <div>
-                      <h3 className="h4">{l.building.nameFr}</h3>
+                      <h3 className="h4 avec-icone"><IconeElement id={l.building.id} />{l.building.nameFr}</h3>
                       <p className="small muted">
                         {l.fusion ? `Fusion · jusqu'à ${l.attendus}` : `× ${l.attendus}`} · max niveau {l.max}
                       </p>
@@ -193,7 +194,8 @@ export function SaisieManuelle({ session, onChange, onDone }: {
                     const max = maxLevelAt(r, th);
                     return (
                       <li key={r.id} className="recherche-item">
-                        <label htmlFor={`${id}-${it.uid}`}>
+                        <label htmlFor={`${id}-${it.uid}`} className="avec-icone">
+                          <IconeElement id={r.id} taille={32} />
                           {r.nameFr}
                           {it.source === "api" && <span className="tag-api">profil</span>}
                           {it.remainingSeconds !== undefined && <span className="tag-api tag-en-cours">↑ en cours</span>}

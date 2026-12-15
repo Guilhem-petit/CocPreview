@@ -49,6 +49,8 @@ export interface ExportJeu {
   enCours: number;
   /** Remparts : nombre par niveau (vide si l'export n'en contient pas). */
   remparts: Map<number, number>;
+  /** Ouvriers : cabanes d'ouvrier lues, plus B.O.B s'il est débloqué ; null si aucune cabane lue. */
+  ouvriers: number | null;
 }
 
 export type LectureExport = { ok: true; export: ExportJeu } | { ok: false; erreur: string };
@@ -93,6 +95,7 @@ export function lireExport(data: GameData, texte: string): LectureExport {
     inconnus: [],
     enCours: 0,
     remparts: new Map(),
+    ouvriers: null,
   };
 
   const lire = (section: string, recherche: boolean) => {
@@ -129,6 +132,9 @@ export function lireExport(data: GameData, texte: string): LectureExport {
   for (const s of SECTIONS_BATIMENTS) lire(s, false);
   for (const s of SECTIONS_RECHERCHES) lire(s, true);
 
+  const cabanes = out.batiments.get("builders_hut")?.length ?? 0;
+  if (cabanes > 0) out.ouvriers = Math.min(data.bonuses.maxBuilders, cabanes + (out.batiments.has("bob_hut") ? 1 : 0));
+
   if (out.townHall === null || out.townHall < 1 || out.townHall > data.meta.maxTownHall) {
     return { ok: false, erreur: "Niveau de l'Hôtel de Ville introuvable dans ce texte : recopie l'export en entier." };
   }
@@ -157,6 +163,7 @@ export function sessionDepuisExport(data: GameData, ex: ExportJeu, base?: Sessio
   const aPets = [...ex.recherches.keys()].some((id) => data.research.find((r) => r.id === id)?.queue === "pet");
   const settings = { ...(base?.settings ?? vierge.settings) };
   settings.scope = { ...settings.scope, lab: settings.scope.lab || aLab, pets: settings.scope.pets || aPets };
+  if (ex.ouvriers !== null) settings.builders = ex.ouvriers;
 
   // Exemplaires lus, du plus haut niveau au plus bas (l'ordre n'a pas d'effet sur le calcul).
   const lus: ItemState[] = [];
@@ -204,6 +211,7 @@ export function sessionDepuisExport(data: GameData, ex: ExportJeu, base?: Sessio
     settings,
     tag: ex.tag ?? base?.tag,
     exportLe: ex.exporteLe ?? new Date().toISOString(),
+    ...(ex.ouvriers !== null ? { ouvriers: ex.ouvriers } : {}),
     ...(ex.sectionsLues.has("buildings") ? { remparts: Object.fromEntries([...ex.remparts].map(([n, c]) => [String(n), c])) } : {}),
   };
   if (!session.tag) delete session.tag;

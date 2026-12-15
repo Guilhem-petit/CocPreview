@@ -528,3 +528,7 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 .remparts-niveau { white-space: nowrap; }
 .parcat-table abbr { text-decoration: none; }
 .vue-categorie .progress-global + .goulot { margin-top: 12px; }
+
+/* ---------- Images des éléments, à gauche de leur nom ---------- */
+.avec-icone { display: inline-flex; align-items: center; gap: 10px; }
+.icone-element { flex: none; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(20,11,4,.35)); }

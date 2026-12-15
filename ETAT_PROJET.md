@@ -1,7 +1,15 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : style: en-tête du village centré avec un grand HDV, sans bandeau brun** —
+**Dernier commit : feat: réglages réduits au Pass Or et au rythme, emplacement des images des
+bâtiments** — la carte « Tes réglages » ne garde que le Pass Or et « Ton rythme de jeu » ; le
+nombre d'ouvriers est lu dans l'export (cabanes + B.O.B, `ouvriers` dans la session) et le
+sélecteur ne reste qu'en saisie à la main ; potions, livres et « À inclure » retirés (bâtiments et
+héros toujours comptés). Emplacement prêt pour une image à gauche de chaque nom (vues par
+catégorie, plus longues améliorations, priorités du prochain HDV, « Mes niveaux ») :
+`components/IconeElement.tsx`, `lib/images-elements.ts`, `public/elements/`. Aucune image encore :
+le porteur du projet les envoie une à une. 131 tests ; QA 175/175, 38/38, 88/88. Avant :
+**style: en-tête du village centré avec un grand HDV, sans bandeau brun** —
 le bandeau brun sous l'en-tête (« Le temps qu'il te reste… · estimation, pas garantie ») est
 retiré de toutes les pages ; l'en-tête du village suit le rendu B choisi parmi quatre maquettes :
 grand emblème de l'HDV centré, titre, tag et date centrés, boutons en dessous. QA 175/175,
