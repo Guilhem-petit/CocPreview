@@ -1,7 +1,12 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : fix: plus de blanc entre les fils de la bombe aérienne** — le détourage retire
+**Dernier commit : feat: images des troupes et des familiers** — 32 troupes et 12 familiers
+(dossiers `Troupes/` et `Animalerie/`, déjà détourés) convertis par
+`scripts/convertir-familiers-troupes.py` (cadrage, carré 96 px ; poussière isolée retirée sur
+L.A.S.S.I.). 106 éléments ont une image. Quand l'image manque (sorts, engins, brigades, Autel des
+gardiens), une place vide de même taille garde les noms alignés. Avant :
+**fix: plus de blanc entre les fils de la bombe aérienne** — le détourage retire
 aussi les poches de blanc pur enfermées dans l'image (entre les fils de la bombe aérienne, entre
 les jambes du Bûcheur), assez grandes pour ne pas être un reflet ; les autres images sont
 inchangées (comparées pixel à pixel). Avant : **feat: images des bâtiments restants** — 26 nouvelles images fournies par le
