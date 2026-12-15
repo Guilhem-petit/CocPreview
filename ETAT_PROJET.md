@@ -1,7 +1,9 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: publicités, mesure d'audience et préparation de la mise en ligne** —
+**Dernier commit : fix: retire l'instruction VOLUME du Dockerfile (refusée par Railway)** — le
+volume `/data` se déclare chez l'hébergeur. Commit précédent :
+**feat: publicités, mesure d'audience et préparation de la mise en ligne** —
 le site devient 100 % gratuit, financé par la publicité (Google AdSense, activée par variables
 d'environnement). Le propriétaire suit la fréquentation sur `/admin` (mesure faite par le site,
 sans cookie ni adresse IP). Pages Confidentialité et Mentions légales, `robots.txt`,
@@ -224,6 +226,8 @@ Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
    tous les niveaux.
 
 ## 🐞 Bugs connus
+- 2026-12-15 : premier déploiement Railway refusé (« The Dockerfile failed validation ») à cause
+  de l'instruction `VOLUME`. Corrigé : instruction retirée, volume déclaré dans Railway.
 - Limite connue (choix du 2026-12-08) : un code oublié ne peut pas être récupéré (aucun e-mail) ;
   le joueur crée un nouveau compte. Quelqu'un qui essaie volontairement des codes faux peut
   bloquer un compte quelques heures (prix à payer pour qu'on ne puisse pas deviner le code).

@@ -19,5 +19,6 @@ COPY --from=build --chown=node:node /app/public ./public
 RUN mkdir -p /data && chown node:node /data
 USER node
 EXPOSE 3000
-VOLUME ["/data"]
+# Pas d'instruction VOLUME : Railway la refuse ; le volume se déclare chez l'hébergeur
+# (ou avec « docker run -v clash-data:/data »).
 CMD ["node", "server.js"]
