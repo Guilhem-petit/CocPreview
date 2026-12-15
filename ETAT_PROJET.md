@@ -1,7 +1,15 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: réglages réduits au Pass Or et au rythme, emplacement des images des
+**Dernier commit : feat: images des bâtiments et des héros à côté de leur nom** — 36 images
+fournies par le porteur du projet (dossier `Batiments clash of clans/`) converties par
+`scripts/convertir-images-elements.py` (recadrage, carré 96 px, WebP, 184 Ko en tout) dans
+`public/elements/` : défenses principales, ressources, bâtiments d'armée, cabane d'ouvrier,
+laboratoire, château de clan, rempart, Giga Bombe et les 6 héros. Une image par élément, quel que
+soit son niveau. Sur téléphone, image 30 px et tableau resserré pour laisser la place au nom.
+Restent à fournir : troupes, sorts, familiers, tours fusionnées, pièges, autres bâtiments.
+131 tests ; QA 177/177 (image du canon vérifiée), 38/38, 88/88. Avant :
+**feat: réglages réduits au Pass Or et au rythme, emplacement des images des
 bâtiments** — la carte « Tes réglages » ne garde que le Pass Or et « Ton rythme de jeu » ; le
 nombre d'ouvriers est lu dans l'export (cabanes + B.O.B, `ouvriers` dans la session) et le
 sélecteur ne reste qu'en saisie à la main ; potions, livres et « À inclure » retirés (bâtiments et

@@ -532,3 +532,10 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 /* ---------- Images des éléments, à gauche de leur nom ---------- */
 .avec-icone { display: inline-flex; align-items: center; gap: 10px; }
 .icone-element { flex: none; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(20,11,4,.35)); }
+@media (max-width: 480px) {
+  .avec-icone { gap: 8px; }
+  .avec-icone .icone-element { width: 30px; height: 30px; }
+  .parcat-table { font-size: .84rem; }
+  .parcat-table th, .parcat-table td { padding: 7px 3px; }
+  .parcat-table th[scope="row"] { padding-left: 0; }
+}

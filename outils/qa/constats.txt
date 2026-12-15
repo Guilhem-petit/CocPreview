@@ -110,11 +110,20 @@ OK  375px : export : texte invalide refusé avec une explication
 OK  375px : export complet → résultats affichés directement
 OK  375px : export : HDV 12 lu
 OK  375px : export : niveau du canon lu
+OK  375px : image du canon affichée à côté de son nom
 OK  375px : export : l'amélioration en cours est signalée
 OK  375px : export : niveau du Roi lu
 OK  375px : export : emblème de l'HDV 12 en haut
 OK  375px : export : tag du village affiché
-OK  375px : jauge du prochain HDV affichée (5 %)
+OK  375px : vues proposées à l'HDV 12, sans familiers (Tout, Bâtiments, Héros, Laboratoire, Remparts)
+OK  375px : vue Remparts : prix en or / élixir (640 M)
+OK  375px : remparts : détail par niveau (200 remparts niveau 9)
+OK  375px : vue Remparts sans défilement horizontal
+OK  375px : remparts : le Pass Or baisse le prix de 20 % (640 M → 512 M)
+OK  375px : vue Bâtiments : temps et plus longues améliorations
+OK  375px : la vue choisie est signalée
+OK  375px : vue d'une catégorie sans défilement horizontal
+OK  375px : jauge du prochain HDV affichée (4 %)
 OK  375px : verdict affiché (Reste encore à l'HDV 12)
 OK  375px : conseils « à améliorer en priorité » listés
 OK  375px : les héros passent en premier
@@ -133,11 +142,20 @@ OK  1280px : export : texte invalide refusé avec une explication
 OK  1280px : export complet → résultats affichés directement
 OK  1280px : export : HDV 12 lu
 OK  1280px : export : niveau du canon lu
+OK  1280px : image du canon affichée à côté de son nom
 OK  1280px : export : l'amélioration en cours est signalée
 OK  1280px : export : niveau du Roi lu
 OK  1280px : export : emblème de l'HDV 12 en haut
 OK  1280px : export : tag du village affiché
-OK  1280px : jauge du prochain HDV affichée (5 %)
+OK  1280px : vues proposées à l'HDV 12, sans familiers (Tout, Bâtiments, Héros, Laboratoire, Remparts)
+OK  1280px : vue Remparts : prix en or / élixir (640 M)
+OK  1280px : remparts : détail par niveau (200 remparts niveau 9)
+OK  1280px : vue Remparts sans défilement horizontal
+OK  1280px : remparts : le Pass Or baisse le prix de 20 % (640 M → 512 M)
+OK  1280px : vue Bâtiments : temps et plus longues améliorations
+OK  1280px : la vue choisie est signalée
+OK  1280px : vue d'une catégorie sans défilement horizontal
+OK  1280px : jauge du prochain HDV affichée (4 %)
 OK  1280px : verdict affiché (Reste encore à l'HDV 12)
 OK  1280px : conseils « à améliorer en priorité » listés
 OK  1280px : les héros passent en premier

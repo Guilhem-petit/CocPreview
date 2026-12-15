@@ -194,6 +194,9 @@ try {
     ok(await page.getByRole("heading", { name: /HDV 12/ }).first().isVisible(), `${largeur}px : export : HDV 12 lu`);
     await page.getByRole("tab", { name: /Mes niveaux/ }).click();
     ok((await page.getByLabel("Canon n° 1 : niveau").inputValue()) === "10", `${largeur}px : export : niveau du canon lu`);
+    const icone = page.locator('img.icone-element[src="/elements/cannon.webp"]').first();
+    await icone.scrollIntoViewIfNeeded();
+    ok(await icone.evaluate((i) => i.decode().then(() => i.naturalWidth > 0, () => false)), `${largeur}px : image du canon affichée à côté de son nom`);
     ok((await page.locator(".tag-en-cours").count()) === 1, `${largeur}px : export : l'amélioration en cours est signalée`);
     ok((await page.getByLabel("Roi des barbares n° 1 : niveau").inputValue().catch(() => page.getByLabel(/Roi des barbares/).first().inputValue())) === "60", `${largeur}px : export : niveau du Roi lu`);
     ok(await page.getByRole("img", { name: "Hôtel de Ville 12" }).first().isVisible(), `${largeur}px : export : emblème de l'HDV 12 en haut`);
