@@ -102,7 +102,7 @@ export function jusquauMax(data: GameData, th: number, actuel: EngineResult, s: 
     partial: actuel.partial,
     assumptions: [
       "Chaque HDV est maxé avant de passer au suivant ; pendant l'amélioration de l'Hôtel de Ville, les nouveaux niveaux ne sont pas encore débloqués.",
-      "Mêmes réglages qu'aujourd'hui (ouvriers, Pass Or, rythme) pour tous les HDV suivants ; potions et livres comptés pour l'HDV actuel seulement.",
+      "Mêmes réglages qu'aujourd'hui (ouvriers, Pass Or, rythme) pour tous les HDV suivants.",
       `Les niveaux des prochains HDV viennent de la base ${data.meta.dataVersion} : une mise à jour du jeu peut les changer.`,
     ],
   };

@@ -271,6 +271,9 @@ de vérifier que ce qui est incertain.
   fans de Supercell autorise en général l'usage des images du jeu par un site de fan gratuit qui
   se déclare non officiel ; le porteur du projet la vérifie lui-même. Sans image, le nom s'affiche
   seul. Les images sont décoratives (`alt` vide) : le nom reste toujours écrit à côté.
+- **Emblème de l'HDV (2026-12-15)** : l'image réelle de l'Hôtel de Ville (HDV 3 à 19, fournie par
+  le porteur du projet, fond retiré) remplace le dessin original, pour que les joueurs s'y
+  retrouvent : en tête du village, dans « Mes villages » et dans le tableau « HDV par HDV ».
 
 ## 5. Contraintes techniques
 

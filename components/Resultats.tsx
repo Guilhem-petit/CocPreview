@@ -14,6 +14,7 @@ import { computeResults, toVerificationItems, type CleCategorie } from "@/lib/vi
 import { reliabilityOf } from "@/lib/verification/thresholds";
 import { RaisonsPartielles } from "./RaisonsPartielles";
 import { IconeElement } from "./IconeElement";
+import { EmblemeHdv } from "./EmblemeHdv";
 import { Reglages } from "./Reglages";
 import { NOM_CATEGORIE, VueCategorie } from "./VueCategorie";
 import { VueRemparts } from "./VueRemparts";
@@ -163,7 +164,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
                     return [...acc, { e, cumul: prec + e.thUpgradeSeconds + e.maxSeconds }];
                   }, []).map(({ e, cumul }) => (
                     <tr key={e.th} className={e.th === session.townHall ? "is-current" : ""}>
-                      <th scope="row">{e.th}{e.th === session.townHall ? " (actuel)" : ""}</th>
+                      <th scope="row"><span className="avec-icone"><EmblemeHdv th={e.th} taille={40} numero={false} />{e.th}{e.th === session.townHall ? " (actuel)" : ""}</span></th>
                       <td className="tabular">{e.thUpgradeSeconds > 0 ? formatDuration(e.thUpgradeSeconds) : "—"}</td>
                       <td className="tabular">{formatDuration(e.maxSeconds)}</td>
                       <td className="tabular"><strong>{formatDuration(cumul)}</strong></td>

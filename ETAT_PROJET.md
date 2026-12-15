@@ -1,7 +1,13 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: images des bâtiments et des héros à côté de leur nom** — 36 images
+**Dernier commit : feat: vraies images de l'Hôtel de Ville** — les images des HDV 3 à 19 fournies
+par le porteur du projet (`Hdv coc/`) sont détourées (fond clair retiré) par
+`scripts/detourer-hdv.py` dans `public/hdv/thN.webp` et remplacent le dessin de l'emblème : en
+tête du village (avec le numéro en médaillon), dans le menu « Mes villages » et dans chaque ligne
+du tableau « HDV par HDV ». HDV 1 et 2 : pas d'image fournie, le dessin reste. Note du tableau
+corrigée (plus de potions ni de livres). QA 177/177, 38/38, 88/88. Avant :
+**feat: images des bâtiments et des héros à côté de leur nom** — 36 images
 fournies par le porteur du projet (dossier `Batiments clash of clans/`) converties par
 `scripts/convertir-images-elements.py` (recadrage, carré 96 px, WebP, 184 Ko en tout) dans
 `public/elements/` : défenses principales, ressources, bâtiments d'armée, cabane d'ouvrier,

@@ -1,7 +1,10 @@
 /**
- * Emblème de l'Hôtel de Ville : dessin original du site (aucune image du jeu), une tour dont la
- * couleur change avec le niveau, et le numéro de l'HDV en médaillon.
+ * Emblème de l'Hôtel de Ville : l'image de l'HDV fournie par le porteur du projet (HDV 3 à 19,
+ * `public/hdv/thN.webp`, détourée par `scripts/detourer-hdv.py`), avec le numéro en médaillon.
+ * Sans image (HDV 1 et 2), un dessin original du site : une tour dont la couleur suit le niveau.
  */
+const AVEC_IMAGE = (th: number) => Number.isInteger(th) && th >= 3 && th <= 19;
+
 const TEINTES: Record<number, [string, string]> = {
   1: ["#b5793e", "#7a4c22"], 2: ["#b5793e", "#7a4c22"], 3: ["#b5793e", "#7a4c22"], 4: ["#b5793e", "#7a4c22"],
   5: ["#9aa0a8", "#5d636c"], 6: ["#9aa0a8", "#5d636c"], 7: ["#9aa0a8", "#5d636c"],
@@ -12,7 +15,17 @@ const TEINTES: Record<number, [string, string]> = {
   18: ["#2f8fa3", "#17525e"], 19: ["#9b3bb0", "#561d63"],
 };
 
-export function EmblemeHdv({ th, taille = 64 }: { th: number; taille?: number }) {
+export function EmblemeHdv({ th, taille = 64, numero = true }: { th: number; taille?: number; numero?: boolean }) {
+  if (AVEC_IMAGE(th)) {
+    return (
+      <span className="embleme-hdv embleme-hdv-image" style={{ width: taille, height: taille }}
+        {...(numero ? { role: "img", "aria-label": `Hôtel de Ville ${th}` } : { "aria-hidden": true })}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- petite image statique, déjà optimisée */}
+        <img src={`/hdv/th${th}.webp`} alt="" width={taille} height={taille} decoding="async" />
+        {numero && <span className="embleme-numero" aria-hidden="true">{th}</span>}
+      </span>
+    );
+  }
   const [clair, sombre] = TEINTES[th] ?? ["#9aa0a8", "#5d636c"];
   return (
     <svg className="embleme-hdv" width={taille} height={taille} viewBox="0 0 64 64" role="img" aria-label={`Hôtel de Ville ${th}`}>

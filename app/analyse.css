@@ -451,7 +451,13 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 /* ---------- Village : emblème, mise à jour, mes villages ---------- */
 .embleme-hdv { flex-shrink: 0; filter: drop-shadow(0 3px 0 rgba(20,11,4,.45)); }
 .village-tete { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
-.village-tete .embleme-hdv { width: clamp(120px, 36vw, 150px); height: auto; }
+.village-tete .embleme-hdv { width: clamp(120px, 36vw, 150px) !important; height: auto !important; aspect-ratio: 1; }
+.embleme-hdv-image { position: relative; display: inline-block; container-type: inline-size; }
+.embleme-hdv-image > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.embleme-numero { position: absolute; right: -4%; bottom: -2%; min-width: 34%; aspect-ratio: 1; padding: 0 3%;
+  display: grid; place-items: center; border-radius: 999px; background: #ffd34d; color: #140b04;
+  border: max(1.5px, 2cqi) solid #140b04; font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800; font-size: 20cqi; line-height: 1; }
 .village-tete > div { min-width: 0; }
 .village-tag { font-weight: 700; letter-spacing: .03em; }
 .village-actions { align-items: center; justify-content: center; }
