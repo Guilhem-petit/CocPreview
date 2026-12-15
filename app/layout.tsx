@@ -3,7 +3,6 @@ import Link from "next/link";
 import { BoutonCompte, CompteProvider } from "@/components/CompteProvider";
 import { analyseImageActive } from "@/lib/options";
 import { MesureAudience } from "@/components/MesureAudience";
-import Script from "next/script";
 import { configPubs } from "@/lib/pubs";
 import { urlSite } from "@/lib/site";
 // Police libre (OFL) auto-hébergée : aucun appel à un service externe.
@@ -64,12 +63,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const pubs = configPubs();
   return (
     <html lang="fr">
-      <body>
-        {pubs && (
-          // Script AdSense : il affiche aussi le message de consentement (RGPD) configuré dans AdSense.
-          <Script async strategy="afterInteractive" crossOrigin="anonymous"
+      {pubs && (
+        <head>
+          {/* Script AdSense dans le <head> du HTML envoyé par le serveur, comme le demande Google (le
+              robot de validation ne l'y trouverait pas s'il était injecté après coup). Il affiche
+              aussi le message de consentement (RGPD) configuré dans AdSense. */}
+          <script async crossOrigin="anonymous"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pubs.client}`} />
-        )}
+        </head>
+      )}
+      <body>
         <CompteProvider>
         <MesureAudience />
         <a className="skip-link" href="#contenu">Aller au contenu</a>

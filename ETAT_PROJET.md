@@ -1,7 +1,10 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : docs: domaine clash-progress.fr en service** — le site répond sur
+**Dernier commit : fix: script AdSense dans le <head> du HTML serveur** — le robot de
+validation d'AdSense le trouve désormais sans exécuter de JavaScript (QA mise en ligne 88/88,
+v1 38/38). Compte AdSense créé, examen du site en cours. Avant :
+**docs: domaine clash-progress.fr en service** — le site répond sur
 **https://www.clash-progress.fr** (domaine acheté chez IONOS, CNAME `www` vers Railway,
 `clash-progress.fr` redirigé vers le `www` par IONOS). Prochaine étape : AdSense. Avant :
 **docs: pièges de la première mise en ligne sur Railway** — **le site est en
