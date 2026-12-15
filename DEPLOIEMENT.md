@@ -83,6 +83,19 @@ option payante chez certains hébergeurs) ou un relais déclaré dans `COC_API_B
   le registraire l'enregistrement DNS qu'il indique. Le HTTPS s'active tout seul.
 - Mets ensuite `SITE_URL` à jour avec l'adresse définitive.
 
+**Chez IONOS** (cas réel, `clash-progress.fr`) : IONOS ne permet pas de faire pointer la racine du
+domaine vers Railway. Le site est donc servi sur `www.clash-progress.fr` :
+
+1. Railway → *Custom Domain* → `www.clash-progress.fr` ; Railway donne un CNAME et un TXT.
+2. IONOS → *Domaines & SSL* → le domaine → *DNS* → ajouter le CNAME `www` et le TXT
+   `_railway-verify.www` (sans rien supprimer : les lignes « Mail » et « Default Site » restent).
+3. IONOS → *Modifier le type d'utilisation* → *Rediriger le domaine* → destination
+   `https://www.clash-progress.fr`, **redirection HTTP**, et **décocher** « Configurer également
+   pour les sous-domaines www » (sinon le `www` serait redirigé vers lui-même).
+4. Attribuer le certificat SSL gratuit d'IONOS à `clash-progress.fr` (sinon « Non sécurisé » sur
+   l'adresse sans `www`).
+5. `SITE_URL=https://www.clash-progress.fr`, puis **Deploy**.
+
 ## 3. Les publicités (Google AdSense)
 
 1. Crée un compte sur adsense.google.com avec l'adresse de ton site. Il faut avoir 18 ans,

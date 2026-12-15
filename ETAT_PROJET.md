@@ -1,7 +1,10 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : docs: pièges de la première mise en ligne sur Railway** — **le site est en
+**Dernier commit : docs: domaine clash-progress.fr en service** — le site répond sur
+**https://www.clash-progress.fr** (domaine acheté chez IONOS, CNAME `www` vers Railway,
+`clash-progress.fr` redirigé vers le `www` par IONOS). Prochaine étape : AdSense. Avant :
+**docs: pièges de la première mise en ligne sur Railway** — **le site est en
 ligne** sur Railway (adresse provisoire en `.up.railway.app`), avec volume `/data`, comptes
 fonctionnels et tableau de bord `/admin` ouvert par le porteur du projet. Restent : nom de
 domaine, AdSense, Search Console. Avant : **fix: retire l'instruction VOLUME du Dockerfile** — le
@@ -203,8 +206,8 @@ domaine et le compte AdSense, qui dépendent du porteur du projet)
 ## ⏳ Reste à faire (par priorité)
 v1 (saisie des bâtiments) :
 1. [S] **Porteur du projet** : ~~hébergeur~~ (fait : Railway, essai de 30 jours, passer en
-   Hobby avant la fin) ; acheter un nom de domaine sans marque Supercell (AdSense n'accepte pas
-   une adresse `.up.railway.app`), renseigner `CONTACT`, vérifier la région EU West, créer le
+   Hobby avant la fin) ; ~~nom de domaine~~ (fait : `clash-progress.fr`, renouvellement IONOS à
+   vérifier avant le 16/01/2027), renseigner `CONTACT`, vérifier la région EU West, créer le
    compte AdSense et publier le message RGPD ; suivre `DEPLOIEMENT.md`.
 2. [M] Campagne de promotion : liens `?utm_source=…` par canal, suivi dans `/admin`.
 3. [M] AI SEO (seo-marketing) : `llms.txt`, image Open Graph originale (canvas-design),
@@ -251,6 +254,10 @@ Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
   artificière, rôle exact des ouvriers pour les héros.
 
 ## 📝 Choix faits sans te demander
+- **Domaine `clash-progress.fr`** (choix du porteur du projet, 2026-12-15) : cohérent avec le nom
+  du site ; risque accepté que Supercell conteste le mot « Clash » (dans ce cas, nouveau domaine
+  et redirection de l'ancien). Le site est servi sur le `www` : IONOS ne sait pas faire pointer la
+  racine du domaine vers Railway, il la redirige.
 - **Mesure d'audience faite par le site** plutôt qu'un outil tiers (Google Analytics…) : pas de
   cookie, pas de bandeau supplémentaire, données gardées chez toi. Contrepartie : un visiteur
   est compté une fois par jour (pas de suivi sur plusieurs jours), et ceux qui activent « Do Not
