@@ -1,7 +1,9 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : fix: nouveaux poids de la jauge du prochain HDV** — défenses principales
+**Dernier commit : fix: ajuste les poids de la jauge du prochain HDV** — défenses principales
+40 %, héros 35 %, laboratoire et familiers 15 %, autres défenses et pièges 10 %. Avant :
+**fix: nouveaux poids de la jauge du prochain HDV** — défenses principales
 35 %, héros 30 %, laboratoire et familiers 25 % (familiers dès l'HDV 14, sinon labo seul), autres
 défenses et pièges 10 %. Les troupes, sorts, engins et familiers entrent dans la jauge et dans
 « À améliorer en priorité » (après les défenses principales). 121 tests. Avant :
@@ -305,8 +307,8 @@ Analyse de capture (EN PAUSE, `ANALYSE_IMAGE=1` pour la reprendre) :
   artificière, rôle exact des ouvriers pour les héros.
 
 ## 📝 Choix faits sans te demander
-- **Jauge du prochain HDV** (2026-12-15) : poids défenses principales 35 %, héros 30 %,
-  laboratoire et familiers 25 %, reste 10 % (choix du porteur du projet), seuils 85 % / 60 % (avec un minimum pour les héros), liste des 14 défenses principales :
+- **Jauge du prochain HDV** (2026-12-15) : poids défenses principales 40 %, héros 35 %,
+  laboratoire et familiers 15 %, reste 10 % (choix du porteur du projet), seuils 85 % / 60 % (avec un minimum pour les héros), liste des 14 défenses principales :
   choix éditoriaux, à ajuster dans `lib/conseil-hdv.ts` si tu veux un conseil plus ou moins strict.
 - **Comptes supprimés avec leurs données** (2026-12-15) : les joueurs qui en avaient un recollent
   leur export ; leurs villages ne sont plus synchronisés entre appareils.

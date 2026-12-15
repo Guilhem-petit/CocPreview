@@ -185,10 +185,10 @@ de vérifier que ce qui est incertain.
 - Une **jauge** (0 à 100 %) mesure l'avancement dans l'HDV actuel, pondéré par le temps de
   travail : pour chaque élément, la part faite entre le max de l'HDV précédent et le max de
   l'HDV actuel. Poids (choix du porteur du projet, 2026-12-15, modifiables dans
-  `lib/conseil-hdv.ts`) : **défenses principales 35 %** (Aigle artilleur, Tour de l'enfer, Arc-X,
+  `lib/conseil-hdv.ts`) : **défenses principales 40 %** (Aigle artilleur, Tour de l'enfer, Arc-X,
   Catapulte erratique, Monolithe, Tour runique, Tour multi-équipée, Cracheur de feu, Tour
   multi-archères, Canon à ricochet, Tour de super sorciers, Tour vengeuse, Tour artificière, Tour
-  à piques), **héros 30 %**, **laboratoire et familiers 25 %** (les familiers seulement une fois
+  à piques), **héros 35 %**, **laboratoire et familiers 15 %** (les familiers seulement une fois
   leur maison débloquée, à l'HDV 14 ; avant, le laboratoire seul), **autres défenses et pièges
   10 %**. Un groupe sans aucun niveau renseigné sort du calcul ; les autres se partagent la jauge.
 - Verdict : « Prêt pour l'HDV suivant » (≥ 85 % et héros ≥ 75 %), « Presque prêt » (≥ 60 % et

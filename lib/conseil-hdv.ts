@@ -2,9 +2,9 @@
  * Conseil « passer ou non à l'HDV suivant » : une jauge et la liste des priorités.
  *
  * C'est un repère éditorial du site, pas une règle du jeu ni une probabilité mesurée :
- * - défenses principales (35 %) : la liste DEFENSES_CLES ci-dessous ;
- * - héros (30 %) ;
- * - laboratoire et familiers (25 %) : troupes, sorts, engins, brigades, et les familiers dès que
+ * - défenses principales (40 %) : la liste DEFENSES_CLES ci-dessous ;
+ * - héros (35 %) ;
+ * - laboratoire et familiers (15 %) : troupes, sorts, engins, brigades, et les familiers dès que
  *   l'HDV a débloqué la maison des familiers (sinon le laboratoire seul) ;
  * - le reste des défenses et les pièges (10 %).
  * Un groupe sans aucun niveau connu (ex. labo non renseigné) sort du calcul ; les autres poids
@@ -26,7 +26,7 @@ export const DEFENSES_CLES = [
 
 export type GroupeConseil = "heros" | "defenses" | "labo" | "autres";
 
-export const POIDS: Record<GroupeConseil, number> = { heros: 0.3, defenses: 0.35, labo: 0.25, autres: 0.1 };
+export const POIDS: Record<GroupeConseil, number> = { heros: 0.35, defenses: 0.4, labo: 0.15, autres: 0.1 };
 
 export const LIBELLE_GROUPE: Record<GroupeConseil, string> = {
   heros: "Héros",

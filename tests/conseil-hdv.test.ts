@@ -44,16 +44,16 @@ describe("conseil pour passer à l'HDV suivant", () => {
     expect(c.verdict).toBe("rester");
   });
 
-  it("poids : défenses principales 35 %, héros 30 %, labo et familiers 25 %, reste 10 %", () => {
-    expect(POIDS).toEqual({ heros: 0.3, defenses: 0.35, labo: 0.25, autres: 0.1 });
+  it("poids : défenses principales 40 %, héros 35 %, labo et familiers 15 %, reste 10 %", () => {
+    expect(POIDS).toEqual({ heros: 0.35, defenses: 0.4, labo: 0.15, autres: 0.1 });
     expect(Object.values(POIDS).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 10);
   });
 
-  it("le labo et les familiers comptent pour 25 %", () => {
+  it("le labo et les familiers comptent pour 15 %", () => {
     const estLabo = (id: string) => GAME_DATA.research.some((r) => r.id === id);
     const c = conseilHdv(GAME_DATA, village(16, (id, max, prec) => (estLabo(id) ? Math.min(max, prec) : max)))!;
     expect(c.parts.find((p) => p.groupe === "labo")!.avancement).toBe(0);
-    expect(c.score).toBeCloseTo(0.75, 5);
+    expect(c.score).toBeCloseTo(0.85, 5);
     expect(c.priorites.some((p) => p.groupe === "labo")).toBe(true);
   });
 
@@ -71,13 +71,13 @@ describe("conseil pour passer à l'HDV suivant", () => {
   it("sans labo renseigné, les autres groupes se partagent la jauge", () => {
     const c = conseilHdv(GAME_DATA, village(16, (id, max, prec) => (estHeros(id) ? prec : max), false))!;
     expect(c.parts.find((p) => p.groupe === "labo")!.avancement).toBeNull();
-    expect(c.score).toBeCloseTo(1 - 0.3 / 0.75, 5);
+    expect(c.score).toBeCloseTo(1 - 0.35 / 0.85, 5);
   });
 
   it("des héros en retard bloquent le passage", () => {
     const sansHeros = conseilHdv(GAME_DATA, village(16, (id, max, prec) => (estHeros(id) ? prec : max)))!;
     expect(sansHeros.parts.find((p) => p.groupe === "heros")!.avancement).toBe(0);
-    expect(sansHeros.score).toBeCloseTo(0.7, 5);
+    expect(sansHeros.score).toBeCloseTo(0.65, 5);
     expect(sansHeros.verdict).toBe("rester");
     expect(sansHeros.priorites[0]!.groupe).toBe("heros");
     expect(sansHeros.priorites.every((p) => p.groupe === "heros")).toBe(true);
