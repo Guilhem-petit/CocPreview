@@ -1,4 +1,4 @@
-# Entraîner le détecteur propre à TimeToMax
+# Entraîner le détecteur propre à Clash Progress
 
 Le site sait déjà **utiliser** un détecteur maison (`VISION_PROVIDER=detecteur` ou `hybride`).
 Ce dossier sert à le **fabriquer** à partir des captures que les joueurs ont vérifiées et

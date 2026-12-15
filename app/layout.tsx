@@ -10,12 +10,12 @@ import "./globals.css";
 import "./analyse.css";
 
 const BASE: Metadata = {
-  title: "TimeToMax — Temps pour maxer ton HDV sur Clash of Clans",
+  title: "Clash Progress — Temps pour maxer ton HDV",
   description:
     "Choisis ton Hôtel de Ville, indique le niveau de tes bâtiments et obtiens le temps estimé pour maxer ton HDV dans Clash of Clans, avec tes ouvriers, le Pass Or, les potions et les livres.",
-  applicationName: "TimeToMax",
+  applicationName: "Clash Progress",
   openGraph: {
-    title: "TimeToMax — Combien de temps pour maxer ton HDV ?",
+    title: "Clash Progress — Combien de temps pour maxer ton HDV ?",
     description: "Tes niveaux, tes ouvriers, le Pass Or : une estimation réaliste du temps restant avant le max de ton HDV.",
     locale: "fr_FR",
     type: "website",
@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#contenu">Aller au contenu</a>
         <header className="site-header">
           <div className="container">
-            <Link href="/" className="logo" aria-label="TimeToMax, accueil"><Logo /><span className="logo-texte">TimeToMax</span></Link>
+            <Link href="/" className="logo" aria-label="Clash Progress, accueil"><Logo /><span className="logo-texte">Clash Progress</span></Link>
           </div>
         </header>
         <div className="bandeau">
@@ -86,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-footer">
           <div className="container">
             <p>
-              TimeToMax est un site de fan non officiel. Il n&apos;est ni affilié à Supercell, ni
+              Clash Progress est un site de fan non officiel. Il n&apos;est ni affilié à Supercell, ni
               approuvé, sponsorisé ou spécifiquement validé par Supercell, qui n&apos;en est pas responsable.
               Clash of Clans est une marque de Supercell.
             </p>
@@ -94,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Tous les temps affichés sont des estimations calculées à partir de données de jeu versionnées ;
               ils peuvent changer à chaque mise à jour du jeu.{analyseImageActive() && <>{" "}Ta capture est analysée par le
               détecteur du site ou transmise au service d&apos;analyse d&apos;image (Anthropic) le temps de
-              l&apos;analyse ; TimeToMax ne la conserve pas, sauf si tu choisis de la donner, vérifiée, pour
+              l&apos;analyse ; Clash Progress ne la conserve pas, sauf si tu choisis de la donner, vérifiée, pour
               entraîner son détecteur (retrait possible à tout moment avec ton code de suppression).</>}{" "}Ton
               village reste dans ton navigateur, sur ton appareil : il n&apos;est jamais envoyé au site.
             </p>

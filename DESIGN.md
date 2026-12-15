@@ -1,4 +1,4 @@
-# DESIGN.md — TimeToMax
+# DESIGN.md — Clash Progress
 
 Référence visuelle unique du site. Ordre de priorité : **ce fichier > anti-slop > autres skills**.
 
@@ -27,7 +27,7 @@ progression blanche, nom en blanc cerné. Tous les décors sont des dessins orig
 troupe de Supercell n'est reproduit ; les « éléments Clash » sont des objets génériques
 (marteau d'ouvrier, potion, sablier, palissade, tour, sapins).
 
-Le site reste **TimeToMax**, site de fan non affilié (mention en pied de page), avec son
+Le site reste **Clash Progress**, site de fan non affilié (mention en pied de page), avec son
 propre logo (blason et flèche de progression) et une police libre (Lilita One, licence OFL).
 
 ## 1. Atmosphère

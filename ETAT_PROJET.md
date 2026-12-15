@@ -1,13 +1,10 @@
-# État du projet — TimeToMax
+# État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: le site s'appelle désormais TimeToMax** — un site américain utilisait
-déjà « Clash Progress ». Nom changé partout où il se voit (en-tête, titres, pied de page, pages
-légales, données structurées, documents du projet). Inchangés exprès : clés du stockage local
-(`clash-progress:villages:v1`), fichier de la base et signature du code admin, pour ne rien
-perdre. **À faire par le porteur du projet** : acheter le domaine, le brancher, changer
-`SITE_URL`, rediriger l'ancien domaine, ajouter le site dans AdSense et la Search Console
-(étapes dans `DEPLOIEMENT.md`). Avant : fix: le Pass Or réduit aussi le prix des remparts** — avec le Pass Or coché,
+**Dernier commit : revert: retour au nom Clash Progress** — le passage à TimeToMax est annulé
+pour le moment (pas de nouveau domaine) : nom, titres, pages et documents redeviennent « Clash
+Progress » sur `www.clash-progress.fr`. L'étude du changement de nom reste possible plus tard
+(un site américain utilise aussi « Clash Progress »). Avant : **fix: le Pass Or réduit aussi le prix des remparts** — avec le Pass Or coché,
 l'onglet Remparts applique −20 % à chaque prix (`builderCostReduction`) et rappelle le prix sans
 Pass Or. 128 tests ; QA parcours 175/175. Avant : **feat: onglet Remparts avec le prix en or / élixir** — l'export du jeu
 donne le nombre de remparts par niveau (gardé dans la session, `remparts`) ; nouvelle vue

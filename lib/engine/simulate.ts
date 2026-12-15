@@ -1,5 +1,5 @@
 /**
- * Moteur de calcul de TimeToMax : temps estimé restant avant de maxer l'HDV actuel.
+ * Moteur de calcul de Clash Progress : temps estimé restant avant de maxer l'HDV actuel.
  *
  * Étapes :
  * 1. Pour chaque exemplaire connu : chaîne d'améliorations de son niveau actuel au maximum de l'HDV.

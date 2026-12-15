@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Entraîne les deux réseaux du détecteur propre à TimeToMax et produit le paquet
+Entraîne les deux réseaux du détecteur propre à Clash Progress et produit le paquet
 `modeles/detecteur/` lu par le site (lib/vision/detecteur/modele.ts) :
 
   detection.onnx  repère chaque bâtiment et son type (YOLO, sortie [1, 4 + C, N])

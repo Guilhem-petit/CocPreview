@@ -1,4 +1,4 @@
-# AGENTS.md — TimeToMax
+# AGENTS.md — Clash Progress
 
 Calculateur intelligent de progression Clash of Clans : le joueur importe **une capture** de
 son village, une IA de vision détecte les bâtiments et estime leurs niveaux avec **deux scores

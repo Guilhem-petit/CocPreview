@@ -120,7 +120,7 @@ describe("publicités et informations du site", () => {
     expect(ligneAdsTxt("ca-pub-1234567890123456")).toBe("google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0");
   });
   it("adresse du site et mentions", () => {
-    expect(urlSite({ SITE_URL: "https://timetomax.fr/" })).toBe("https://timetomax.fr");
+    expect(urlSite({ SITE_URL: "https://clashprogress.fr/" })).toBe("https://clashprogress.fr");
     expect(urlSite({ SITE_URL: "pas une url" })).toBeNull();
     expect(mentions({ EDITEUR: " Moi " })).toEqual({ editeur: "Moi", contact: null, hebergeur: null });
   });

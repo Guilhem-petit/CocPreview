@@ -1,4 +1,4 @@
-# Mettre TimeToMax en ligne
+# Mettre Clash Progress en ligne
 
 Ce guide part de zéro : héberger le site, lui donner un nom de domaine, activer les
 publicités, suivre la fréquentation, puis préparer la promotion. Compte une heure pour la
@@ -93,26 +93,6 @@ domaine vers Railway. Le site est donc servi sur `www.clash-progress.fr` :
 4. Attribuer le certificat SSL gratuit d'IONOS à `clash-progress.fr` (sinon « Non sécurisé » sur
    l'adresse sans `www`).
 5. `SITE_URL=https://www.clash-progress.fr`, puis **Deploy**.
-
-### Changer de nom de domaine (passage à TimeToMax, décembre 2026)
-
-Le site s'appelle désormais **TimeToMax** (un site américain utilisait déjà « Clash Progress »).
-Pour passer au nouveau domaine sans perdre les visiteurs ni le référencement :
-
-1. Acheter le nouveau domaine (ex. `timetomax.fr`) et le brancher comme ci-dessus : CNAME `www`
-   et TXT de Railway, redirection de la racine vers `https://www.timetomax.fr`, certificat SSL.
-2. Dans Railway, **garder** l'ancien domaine `www.clash-progress.fr` à côté du nouveau le temps
-   de la bascule.
-3. `SITE_URL=https://www.timetomax.fr`, puis **Deploy** : liens canoniques, sitemap et partages
-   pointent vers le nouveau nom.
-4. Chez IONOS, rediriger ensuite **tout** l'ancien domaine (racine et `www`) vers
-   `https://www.timetomax.fr` (redirection permanente 301), et retirer l'ancien domaine de
-   Railway. Garder l'ancien domaine au moins un an pour que la redirection serve.
-5. **AdSense** : un site validé l'est pour son domaine. Ajouter `timetomax.fr` dans AdSense →
-   *Sites*, puis attendre une nouvelle validation (même balise et même `ads.txt`, servis par le
-   site). **Search Console** : ajouter le nouveau domaine et utiliser « Changement d'adresse ».
-6. Les villages des joueurs sont gardés dans leur navigateur, **par domaine** : un joueur qui
-   arrive sur le nouveau domaine devra recoller son export une fois.
 
 ## 3. Les publicités (Google AdSense)
 

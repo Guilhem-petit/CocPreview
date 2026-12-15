@@ -1,4 +1,4 @@
-# TimeToMax
+# Clash Progress
 
 Calculateur intelligent de progression Clash of Clans : importe une capture de ton village,
 l'IA détecte les bâtiments et estime leurs niveaux, tu vérifies d'abord ce qui est incertain,

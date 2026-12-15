@@ -2,7 +2,7 @@
 """Génère les schémas de docs/ (HTML autonome + SVG en ligne), selon les principes du skill
 diagram-design : densité ~4/10, 1 à 2 nœuds focaux (accent), chaque flèche porte une information.
 
-Habillage « TimeToMax » (choix fait : jetons collés, option (d) de l'onboarding diagram-design) :
+Habillage « Clash Progress » (choix fait : jetons collés, option (d) de l'onboarding diagram-design) :
 papier crème, encre brun foncé, accent or assombri pour passer 4,5:1 en texte.
 
 Usage : python3 scripts/generer-schemas.py   → écrit docs/architecture.html,
@@ -76,7 +76,7 @@ def page(titre, note, largeur, hauteur, contenu):
             f'fill="{JETONS["muted"]}"/></marker></defs>')
     return (f'<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{html.escape(titre)} — TimeToMax</title><style>{CSS}</style></head>'
+            f'<title>{html.escape(titre)} — Clash Progress</title><style>{CSS}</style></head>'
             f'<body><figure><figcaption>{html.escape(titre)}</figcaption>'
             f'<p class="note">{html.escape(note)}</p>'
             f'<svg viewBox="0 0 {largeur} {hauteur}" role="img" aria-label="{html.escape(titre)}">'
