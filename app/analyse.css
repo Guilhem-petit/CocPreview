@@ -520,6 +520,7 @@ select.lvl.is-max { border-color: rgba(92,196,106,.6); }
 .priorite-etiquette { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; color: var(--gold); }
 .priorite-heros { border-left: 6px solid var(--gold); }
 .priorite-defenses { border-left: 6px solid #f08a5d; }
+.priorite-labo { border-left: 6px solid var(--violet-1); }
 .priorite-nom { font-weight: 700; }
 .priorite-detail { grid-column: 2; }
 .tab-conseil { white-space: nowrap; }

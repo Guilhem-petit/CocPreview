@@ -2,9 +2,13 @@
  * Conseil « passer ou non à l'HDV suivant » : une jauge et la liste des priorités.
  *
  * C'est un repère éditorial du site, pas une règle du jeu ni une probabilité mesurée :
- * - héros (50 %) : leur maxage à l'HDV actuel compte le plus ;
  * - défenses principales (35 %) : la liste DEFENSES_CLES ci-dessous ;
- * - le reste des défenses et les pièges (15 %).
+ * - héros (30 %) ;
+ * - laboratoire et familiers (25 %) : troupes, sorts, engins, brigades, et les familiers dès que
+ *   l'HDV a débloqué la maison des familiers (sinon le laboratoire seul) ;
+ * - le reste des défenses et les pièges (10 %).
+ * Un groupe sans aucun niveau connu (ex. labo non renseigné) sort du calcul ; les autres poids
+ * sont alors ramenés à 100 %.
  * Dans chaque groupe, l'avancement est pondéré par le temps d'amélioration, sur la plage de
  * niveaux propre à l'HDV actuel (du maximum de l'HDV précédent au maximum de l'HDV actuel).
  * Un niveau inconnu n'est jamais deviné : il est exclu et signalé.
@@ -20,15 +24,26 @@ export const DEFENSES_CLES = [
   "revenge_tower", "firecracker_tower", "spiky_tower",
 ] as const;
 
-export type GroupeConseil = "heros" | "defenses" | "autres";
+export type GroupeConseil = "heros" | "defenses" | "labo" | "autres";
 
-export const POIDS: Record<GroupeConseil, number> = { heros: 0.5, defenses: 0.35, autres: 0.15 };
+export const POIDS: Record<GroupeConseil, number> = { heros: 0.3, defenses: 0.35, labo: 0.25, autres: 0.1 };
 
 export const LIBELLE_GROUPE: Record<GroupeConseil, string> = {
   heros: "Héros",
   defenses: "Défenses principales",
+  labo: "Laboratoire et familiers",
   autres: "Autres défenses et pièges",
 };
+
+/** Libellé du groupe à cet HDV : sans maison des familiers, le groupe labo est le laboratoire seul. */
+export function libelleGroupe(g: GroupeConseil, data: GameData, th: number): string {
+  if (g === "labo" && !familiersDebloques(data, th)) return "Laboratoire";
+  return LIBELLE_GROUPE[g];
+}
+
+export function familiersDebloques(data: GameData, th: number): boolean {
+  return data.research.some((r) => r.queue === "pet" && maxLevelAt(r, th) > 0);
+}
 
 export interface PartConseil {
   groupe: GroupeConseil;
@@ -76,6 +91,7 @@ export const SEUILS = { presque: 0.6, pret: 0.85, herosMinPret: 0.75, herosMinPr
 
 function groupeDe(b: BuildingData): GroupeConseil | null {
   if (b.category === "heros") return "heros";
+  if (b.category === "recherche" || b.category === "familier") return "labo";
   if ((DEFENSES_CLES as readonly string[]).includes(b.id)) return "defenses";
   if (b.category === "defense" || b.category === "piege") return "autres";
   return null;
@@ -99,6 +115,7 @@ export function conseilHdv(data: GameData, s: Session): ConseilHdv | null {
   const sommes: Record<GroupeConseil, { fait: number; total: number; connus: number; restant: number }> = {
     heros: { fait: 0, total: 0, connus: 0, restant: 0 },
     defenses: { fait: 0, total: 0, connus: 0, restant: 0 },
+    labo: { fait: 0, total: 0, connus: 0, restant: 0 },
     autres: { fait: 0, total: 0, connus: 0, restant: 0 },
   };
   const parId = new Map<string, Priorite & { fait: number; total: number }>();
@@ -106,7 +123,7 @@ export function conseilHdv(data: GameData, s: Session): ConseilHdv | null {
 
   for (const i of s.items) {
     if (i.ignored || !i.buildingId || i.buildingId === TOWN_HALL_ID) continue;
-    const b = data.buildings.find((x) => x.id === i.buildingId);
+    const b = data.buildings.find((x) => x.id === i.buildingId) ?? data.research.find((x) => x.id === i.buildingId);
     if (!b || maxLevelAt(b, th) === 0) continue;
     const g = groupeDe(b);
     if (!g) continue;
@@ -152,7 +169,9 @@ export function conseilHdv(data: GameData, s: Session): ConseilHdv | null {
     else if (score >= SEUILS.presque && heros >= SEUILS.herosMinPresque) verdict = "presque";
   }
 
-  const ordre: GroupeConseil[] = ["heros", "defenses", "autres"];
+  // Ordre des conseils : héros d'abord (ils servent en attaque comme en défense), puis défenses
+  // principales, laboratoire et familiers, et le reste.
+  const ordre: GroupeConseil[] = ["heros", "defenses", "labo", "autres"];
   const rangCle = (id: string) => (DEFENSES_CLES as readonly string[]).indexOf(id);
   const priorites = [...parId.values()]
     .filter((e) => e.exemplaires > 0)

@@ -6,7 +6,7 @@
 import { useMemo, useState } from "react";
 import { GAME_DATA } from "@/lib/game-data";
 import { findBuilding } from "@/lib/game-data/rules";
-import { conseilHdv, DEFENSES_CLES, LIBELLE_GROUPE, SEUILS, type Priorite, type Verdict } from "@/lib/conseil-hdv";
+import { conseilHdv, DEFENSES_CLES, familiersDebloques, libelleGroupe, POIDS, SEUILS, type Priorite, type Verdict } from "@/lib/conseil-hdv";
 import { formatDuration, formatPercent } from "@/lib/format";
 import type { Session } from "@/lib/session";
 
@@ -77,7 +77,7 @@ export function ConseilHdv({ session, onVerifier }: { session: Session; onVerifi
           {c.parts.map((p) => (
             <li key={p.groupe}>
               <div className="score-head">
-                <span>{LIBELLE_GROUPE[p.groupe]} <span className="small">(compte pour {Math.round(p.poids * 100)} %)</span></span>
+                <span>{libelleGroupe(p.groupe, GAME_DATA, c.th)} <span className="small">(compte pour {Math.round(p.poids * 100)} %)</span></span>
                 <span className="tabular">{p.avancement === null ? "non renseigné" : formatPercent(p.avancement)}</span>
               </div>
               <div className="bar gold" aria-hidden="true"><span style={{ width: `${Math.round((p.avancement ?? 0) * 100)}%` }} /></div>
@@ -105,7 +105,7 @@ export function ConseilHdv({ session, onVerifier }: { session: Session; onVerifi
             <ol className="priorites">
               {affichees.map((p) => (
                 <li key={p.buildingId} className={`priorite priorite-${p.groupe}`}>
-                  <span className="priorite-etiquette small">{p.groupe === "heros" ? "Héros" : p.groupe === "defenses" ? "Défense principale" : "Autre"}</span>
+                  <span className="priorite-etiquette small">{p.groupe === "heros" ? "Héros" : p.groupe === "defenses" ? "Défense principale" : p.groupe === "labo" ? (GAME_DATA.research.find((r) => r.id === p.buildingId)?.queue === "pet" ? "Familier" : "Laboratoire") : "Autre"}</span>
                   <span className="priorite-nom">
                     {p.nom}{p.exemplaires > 1 && <span className="muted"> ×{p.exemplaires}</span>}
                   </span>
@@ -126,7 +126,12 @@ export function ConseilHdv({ session, onVerifier }: { session: Session; onVerifi
         <summary><h2 className="h4 inline">Comment la jauge est calculée</h2></summary>
         <ul className="small">
           <li>C&apos;est un repère du site, pas une règle du jeu ni une probabilité mesurée.</li>
-          <li>Héros : 50 % de la jauge. Défenses principales : 35 %. Autres défenses et pièges : 15 %.</li>
+          <li>
+            Défenses principales : {Math.round(POIDS.defenses * 100)} % de la jauge. Héros : {Math.round(POIDS.heros * 100)} %.{" "}
+            {familiersDebloques(GAME_DATA, c.th) ? "Laboratoire et familiers" : "Laboratoire (les familiers arrivent avec leur maison)"} : {Math.round(POIDS.labo * 100)} %.{" "}
+            Autres défenses et pièges : {Math.round(POIDS.autres * 100)} %.
+          </li>
+          <li>Un groupe dont aucun niveau n&apos;est renseigné (par exemple le laboratoire) est laissé de côté : les autres se partagent la jauge.</li>
           <li>
             Dans chaque groupe, l&apos;avancement se mesure sur les niveaux propres à ton HDV (du maximum de
             l&apos;HDV précédent au maximum de ton HDV), pondéré par le temps d&apos;amélioration.

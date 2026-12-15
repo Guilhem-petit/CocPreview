@@ -184,17 +184,18 @@ de vérifier que ce qui est incertain.
 ### F13 — Onglet « Prochain HDV » : faut-il passer à l'HDV suivant ? (décision du 2026-12-15)
 - Une **jauge** (0 à 100 %) mesure l'avancement dans l'HDV actuel, pondéré par le temps de
   travail : pour chaque élément, la part faite entre le max de l'HDV précédent et le max de
-  l'HDV actuel. Poids (choix éditorial, modifiable dans `lib/conseil-hdv.ts`) :
-  **héros 50 %**, **défenses principales 35 %** (Aigle artilleur, Tour de l'enfer, Arc-X,
+  l'HDV actuel. Poids (choix du porteur du projet, 2026-12-15, modifiables dans
+  `lib/conseil-hdv.ts`) : **défenses principales 35 %** (Aigle artilleur, Tour de l'enfer, Arc-X,
   Catapulte erratique, Monolithe, Tour runique, Tour multi-équipée, Cracheur de feu, Tour
   multi-archères, Canon à ricochet, Tour de super sorciers, Tour vengeuse, Tour artificière, Tour
-  à piques),
-  **autres défenses et pièges 15 %**.
+  à piques), **héros 30 %**, **laboratoire et familiers 25 %** (les familiers seulement une fois
+  leur maison débloquée, à l'HDV 14 ; avant, le laboratoire seul), **autres défenses et pièges
+  10 %**. Un groupe sans aucun niveau renseigné sort du calcul ; les autres se partagent la jauge.
 - Verdict : « Prêt pour l'HDV suivant » (≥ 85 % et héros ≥ 75 %), « Presque prêt » (≥ 60 % et
   héros ≥ 50 %), sinon « Reste encore » ; à l'HDV maximum, pas de passage possible. Le texte
   explique pourquoi (« rusher » affaiblit le village face aux adversaires du niveau suivant).
 - Sous la jauge, **« À améliorer en priorité »** : héros d'abord, puis défenses principales,
-  puis le reste, du moins avancé au plus avancé (niveau actuel → cible, niveaux et temps de
+  laboratoire et familiers, puis le reste, du moins avancé au plus avancé (niveau actuel → cible, niveaux et temps de
   travail restants). La durée de l'amélioration de l'HDV suivant est rappelée.
 - Les niveaux inconnus ne sont jamais devinés : ils sont exclus du calcul et le joueur est
   invité à les compléter. C'est un conseil, pas une règle du jeu.
