@@ -1,7 +1,10 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : feat: vraies images de l'Hôtel de Ville** — les images des HDV 3 à 19 fournies
+**Dernier commit : style: plus de numéro sur l'image de l'HDV en tête du village** — l'image
+suffit à reconnaître le niveau (le titre « Ton village · HDV N » reste) ; l'image garde son nom
+« Hôtel de Ville N » pour les lecteurs d'écran (`decoratif` séparé de `numero`). Avant :
+**feat: vraies images de l'Hôtel de Ville** — les images des HDV 3 à 19 fournies
 par le porteur du projet (`Hdv coc/`) sont détourées (fond clair retiré) par
 `scripts/detourer-hdv.py` dans `public/hdv/thN.webp` et remplacent le dessin de l'emblème : en
 tête du village (avec le numéro en médaillon), dans le menu « Mes villages » et dans chaque ligne

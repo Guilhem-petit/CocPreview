@@ -99,6 +99,6 @@ animation en boucle (sauf l'indicateur d'analyse). Tout est coupé par `prefers-
 
 Tout asset, police ou logo de Supercell (seule exception : les images des bâtiments fournies par
 le porteur du projet, 40 px à gauche du nom, classe `.icone-element`, `alt` vide car le nom est
-écrit à côté ; et les images des Hôtels de Ville, `public/hdv/thN.webp`, médaillon doré du numéro
-en tête du village) ; texte fin sur violet ; contour noir sur du texte
+écrit à côté ; et les images des Hôtels de Ville, `public/hdv/thN.webp`, sans médaillon
+de numéro) ; texte fin sur violet ; contour noir sur du texte
 courant (réservé aux titres) ; couleur seule porteuse d'information.

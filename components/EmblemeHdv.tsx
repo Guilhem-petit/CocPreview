@@ -1,6 +1,7 @@
 /**
  * Emblème de l'Hôtel de Ville : l'image de l'HDV fournie par le porteur du projet (HDV 3 à 19,
- * `public/hdv/thN.webp`, détourée par `scripts/detourer-hdv.py`), avec le numéro en médaillon.
+ * `public/hdv/thN.webp`, détourée par `scripts/detourer-hdv.py`) ; le médaillon du numéro est
+ * facultatif (`numero`), et `decoratif` la cache aux lecteurs d'écran quand le numéro est écrit à côté.
  * Sans image (HDV 1 et 2), un dessin original du site : une tour dont la couleur suit le niveau.
  */
 const AVEC_IMAGE = (th: number) => Number.isInteger(th) && th >= 3 && th <= 19;
@@ -15,11 +16,12 @@ const TEINTES: Record<number, [string, string]> = {
   18: ["#2f8fa3", "#17525e"], 19: ["#9b3bb0", "#561d63"],
 };
 
-export function EmblemeHdv({ th, taille = 64, numero = true }: { th: number; taille?: number; numero?: boolean }) {
+export function EmblemeHdv({ th, taille = 64, numero = true, decoratif = false }:
+  { th: number; taille?: number; numero?: boolean; decoratif?: boolean }) {
   if (AVEC_IMAGE(th)) {
     return (
       <span className="embleme-hdv embleme-hdv-image" style={{ width: taille, height: taille }}
-        {...(numero ? { role: "img", "aria-label": `Hôtel de Ville ${th}` } : { "aria-hidden": true })}>
+        {...(decoratif ? { "aria-hidden": true } : { role: "img", "aria-label": `Hôtel de Ville ${th}` })}>
         {/* eslint-disable-next-line @next/next/no-img-element -- petite image statique, déjà optimisée */}
         <img src={`/hdv/th${th}.webp`} alt="" width={taille} height={taille} decoding="async" />
         {numero && <span className="embleme-numero" aria-hidden="true">{th}</span>}

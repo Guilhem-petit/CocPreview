@@ -255,7 +255,7 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasCollecte =
                       {villages.villages.map((v) => (
                         <li key={v.id}>
                           <button type="button" className="village-choix" onClick={() => ouvrirVillage(v.id)}>
-                            {v.session.townHall !== null && <EmblemeHdv th={v.session.townHall} taille={40} numero={false} />}
+                            {v.session.townHall !== null && <EmblemeHdv th={v.session.townHall} taille={40} numero={false} decoratif />}
                             <span>
                               <strong>HDV {v.session.townHall ?? "?"}</strong>
                               <span className="small muted"> · {libelleVillage(v.session)}</span>
@@ -363,7 +363,7 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasCollecte =
         <section className="container travail">
           <div className="travail-head">
             <div className="village-tete">
-              {session.townHall !== null && <EmblemeHdv th={session.townHall} taille={150} />}
+              {session.townHall !== null && <EmblemeHdv th={session.townHall} taille={150} numero={false} />}
               <div>
                 <h1 className="h2" tabIndex={-1}>Ton village{session.townHall ? ` · HDV ${session.townHall}` : ""}</h1>
                 <p className="muted small">
@@ -393,7 +393,7 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasCollecte =
                   {villages.villages.map((v) => (
                     <button key={v.id} type="button" className="village-choix" aria-current={v.id === idVillage(session) ? "true" : undefined}
                       onClick={() => ouvrirVillage(v.id)}>
-                      {v.session.townHall !== null && <EmblemeHdv th={v.session.townHall} taille={32} numero={false} />}
+                      {v.session.townHall !== null && <EmblemeHdv th={v.session.townHall} taille={32} numero={false} decoratif />}
                       <span><strong>HDV {v.session.townHall ?? "?"}</strong> <span className="small muted">{libelleVillage(v.session)}</span></span>
                       {v.id === idVillage(session) && <span className="small village-actuel">affiché</span>}
                     </button>
