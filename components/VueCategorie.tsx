@@ -1,10 +1,10 @@
 "use client";
 /**
- * Résumé par grande catégorie (bâtiments, héros, laboratoire, familiers), chacune calculée seule
- * avec les réglages du joueur. Une tuile par catégorie ; un clic ouvre le détail élément par élément.
- * Le total affiché au-dessus reste le calcul de référence : ces temps ne s'additionnent pas.
+ * Vue d'une grande catégorie (bâtiments, héros, laboratoire, familiers), calculée seule avec les
+ * réglages du joueur, pour les onglets du bloc violet des résultats. Le total (« Tout ») reste le
+ * calcul de référence : les temps des catégories ne s'additionnent pas.
  */
-import { useId, useState } from "react";
+import { useState } from "react";
 import { GAME_DATA } from "@/lib/game-data";
 import { findBuilding } from "@/lib/game-data/rules";
 import type { EngineSettings, UpgradeJob } from "@/lib/engine/types";
@@ -83,69 +83,12 @@ function explication(cle: CleCategorie, s: EngineSettings): string {
   }
 }
 
-export function ResumeCategories({ categories, session }: {
-  categories: ResultatCategorie[];
-  session: Session;
-}) {
-  const id = useId();
-  const [ouvert, setOuvert] = useState<CleCategorie | null>(null);
+/** Une catégorie seule, affichée dans le bloc violet des résultats : temps, date, plus longues améliorations. */
+export function VueCategorie({ c, session }: { c: ResultatCategorie; session: Session }) {
   const [toutVoir, setToutVoir] = useState(false);
-  const detailId = `${id}-detail`;
-  const choisie = categories.find((c) => c.cle === ouvert) ?? null;
-
-  const basculer = (cle: CleCategorie) => {
-    setOuvert((o) => (o === cle ? null : cle));
-    setToutVoir(false);
-  };
-
-  return (
-    <section className="card stack" aria-labelledby={`${id}-titre`}>
-      <h2 id={`${id}-titre`} className="h3">Le détail par catégorie</h2>
-      <p className="small muted parcat-intro">Touche une catégorie pour voir ce qu&apos;il te reste, élément par élément.</p>
-      <div className="parcat-grid">
-        {categories.map((c) => {
-          const r = c.result;
-          const vide = !connu(c);
-          const maxe = r.totalSeconds === 0 && !r.partial && r.remainingUpgrades === 0;
-          return (
-            <button key={c.cle} type="button" className={`parcat-tuile${ouvert === c.cle ? " is-open" : ""}`}
-              aria-expanded={ouvert === c.cle} aria-controls={detailId} onClick={() => basculer(c.cle)}>
-              <span className="parcat-nom">{NOM[c.cle]}</span>
-              {vide ? (
-                <>
-                  <span className="parcat-temps parcat-vide">À compléter</span>
-                  <span className="parcat-meta small">Aucun niveau renseigné</span>
-                </>
-              ) : (
-                <>
-                  <span className="parcat-temps tabular">{maxe ? "Maxé" : formatDuration(r.totalSeconds)}</span>
-                  <span className="bar gold" aria-hidden="true"><span style={{ width: `${Math.round(r.progress * 100)}%` }} /></span>
-                  <span className="parcat-meta small">
-                    {formatPercent(r.progress)} · {r.remainingUpgrades} restante{r.remainingUpgrades > 1 ? "s" : ""}
-                  </span>
-                  {r.partial && <span className="parcat-note small">Estimation partielle</span>}
-                </>
-              )}
-              {!c.inclus && <span className="parcat-note small">Pas compté dans le total</span>}
-            </button>
-          );
-        })}
-      </div>
-
-      <div id={detailId} role="region" aria-live="polite" aria-label={choisie ? `Détail : ${NOM[choisie.cle]}` : "Détail d'une catégorie"}>
-        {choisie && <Detail c={choisie} session={session} toutVoir={toutVoir} onToutVoir={() => setToutVoir(true)} />}
-      </div>
-    </section>
-  );
-}
-
-function Detail({ c, session, toutVoir, onToutVoir }: {
-  c: ResultatCategorie;
-  session: Session;
-  toutVoir: boolean;
-  onToutVoir: () => void;
-}) {
   const r = c.result;
+  const vide = !connu(c);
+  const maxe = r.totalSeconds === 0 && !r.partial && r.remainingUpgrades === 0;
   const avecDuree = r.upgrades.filter((j) => j.queue !== "none");
   const murs = r.upgrades.filter((j) => j.queue === "none").length;
   const liste = lignes(avecDuree);
@@ -155,10 +98,22 @@ function Detail({ c, session, toutVoir, onToutVoir }: {
     : [];
 
   return (
-    <div className="parcat-detail stack">
-      <h3 className="h4">{NOM[c.cle]} : <span className="tabular">{!connu(c) ? "à compléter" : r.totalSeconds > 0 ? formatDuration(r.totalSeconds) : "rien à faire"}</span></h3>
-      {r.totalSeconds > 0 && <p className="small">Fin estimée{r.partial ? " (partielle)" : ""} : <strong>{formatEta(r.totalSeconds)}</strong></p>}
-      <p className="small muted">{explication(c.cle, session.settings)}</p>
+    <div className="vue-categorie">
+      <p className="eyebrow">{NOM[c.cle]} · pour maxer ton HDV {session.townHall}</p>
+      <p className="res-time tabular">{vide ? "À compléter" : maxe ? "Maxé" : formatDuration(r.totalSeconds)}</p>
+      {!vide && r.totalSeconds > 0 && (
+        <p className="res-date">Fin estimée{r.partial ? " (partielle)" : ""} : <strong>{formatEta(r.totalSeconds)}</strong></p>
+      )}
+      {!vide && (
+        <div className="row res-chips">
+          {r.partial
+            ? <span className="chip rel-orange"><span className="chip-dot" aria-hidden="true" />Estimation partielle</span>
+            : <span className="chip rel-vert"><span className="chip-dot" aria-hidden="true" />Estimation complète</span>}
+          <span className="chip">{r.remainingUpgrades} amélioration{r.remainingUpgrades > 1 ? "s" : ""} restante{r.remainingUpgrades > 1 ? "s" : ""}</span>
+          {!c.inclus && <span className="chip">Pas compté dans le total</span>}
+        </div>
+      )}
+      <p className="small">{vide ? "Aucun niveau renseigné dans cette catégorie : complète-la dans « Mes niveaux »." : explication(c.cle, session.settings)}</p>
       {!c.inclus && (
         <p className="small goulot">Cette catégorie n&apos;est pas comptée dans ton total : coche-la dans « Tes réglages » pour l&apos;ajouter.</p>
       )}
@@ -168,8 +123,17 @@ function Detail({ c, session, toutVoir, onToutVoir }: {
         </ul>
       )}
 
+      {!vide && (
+        <div className="progress-global">
+          <div className="score-head"><span>Progression</span><span className="tabular">{formatPercent(r.progress)}</span></div>
+          <div className="bar gold" role="img" aria-label={`Progression ${NOM[c.cle].toLowerCase()} : ${formatPercent(r.progress)}`}>
+            <span style={{ width: `${Math.round(r.progress * 100)}%` }} />
+          </div>
+        </div>
+      )}
+
       {sousCategories.length > 1 && (
-        <ul className="cat-list" aria-label="Progression par type de bâtiment">
+        <ul className="cat-list vue-sous" aria-label="Progression par type de bâtiment">
           {sousCategories.map((x) => {
             const ratio = x.doneSeconds / x.totalSeconds;
             return (
@@ -185,11 +149,12 @@ function Detail({ c, session, toutVoir, onToutVoir }: {
         </ul>
       )}
 
-      {liste.length > 0 ? (
-        <>
-          <div className="table-defile" role="region" aria-label={`Ce qu'il reste : ${NOM[c.cle]}`} tabIndex={0}>
+      {liste.length > 0 && (
+        <div className="vue-longues stack-sm">
+          <h3 className="h4">Les plus longues à faire</h3>
+          <div className="table-defile" role="region" aria-label={`Améliorations les plus longues : ${NOM[c.cle]}`} tabIndex={0}>
             <table className="parcat-table">
-              <caption className="visually-hidden">Améliorations restantes, {NOM[c.cle].toLowerCase()}</caption>
+              <caption className="visually-hidden">Améliorations restantes, {NOM[c.cle].toLowerCase()}, de la plus longue à la plus courte</caption>
               <thead>
                 <tr><th scope="col">Élément</th><th scope="col">Niveau</th><th scope="col">Travail</th></tr>
               </thead>
@@ -208,18 +173,19 @@ function Detail({ c, session, toutVoir, onToutVoir }: {
             </table>
           </div>
           {!toutVoir && liste.length > LIGNES && (
-            <button type="button" className="btn btn-sm" onClick={onToutVoir}>Voir les {liste.length - LIGNES} autres</button>
+            <button type="button" className="btn btn-sm btn-ghost" onClick={() => setToutVoir(true)}>Voir les {liste.length - LIGNES} autres</button>
           )}
-          <p className="small muted">
+          <p className="small">
             {c.cle === "batiments" || c.cle === "heros"
               ? "Travail : somme des durées restantes de l'élément, après réductions. Tes ouvriers travaillent en parallèle, donc le temps réel est plus court que la somme."
               : "Travail : somme des durées restantes de l'élément, après réductions. Ces améliorations se font l'une après l'autre."}
           </p>
-        </>
-      ) : (
-        r.totalSeconds === 0 && !r.partial && <p className="small">Tout est au maximum de ton HDV. Bravo !</p>
+        </div>
       )}
-      {murs > 0 && <p className="small muted">Murs : {murs} niveau{murs > 1 ? "x" : ""} à monter, sans durée (limités par les ressources).</p>}
+      {!vide && maxe && <p className="small">Tout est au maximum de ton HDV. Bravo !</p>}
+      {murs > 0 && <p className="small">Murs : {murs} niveau{murs > 1 ? "x" : ""} à monter, sans durée (limités par les ressources).</p>}
     </div>
   );
 }
+
+export const NOM_CATEGORIE = NOM;

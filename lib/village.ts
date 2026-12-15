@@ -5,7 +5,7 @@
 import type { BuildingInstance, EngineResult, EngineSettings } from "./engine/types";
 import { simulate } from "./engine/simulate";
 import { jusquauMax, type ResultatJusquauMax } from "./engine/jusqua-max";
-import { findBuilding } from "./game-data/rules";
+import { findBuilding, maxLevelAt } from "./game-data/rules";
 import type { GameData } from "./game-data/types";
 import type { VerificationItem } from "./verification/priority";
 import type { Detection } from "./vision/types";
@@ -98,7 +98,9 @@ export function computeResults(data: GameData, s: Session): ResultSet | null {
     builders,
     result: builders === s.settings.builders ? main : run({ ...s.settings, builders }),
   }));
-  const dispo = { labo: data.research.some((r) => r.queue === "lab"), familiers: data.research.some((r) => r.queue === "pet") };
+  // Onglets proposés selon l'HDV : les familiers n'existent qu'avec leur maison (HDV 14).
+  const debloque = (q: "lab" | "pet") => data.research.some((r) => r.queue === q && maxLevelAt(r, s.townHall!) > 0);
+  const dispo = { labo: debloque("lab"), familiers: debloque("pet") };
   const sc = s.settings.scope;
   const parCategorie = ([
     ["batiments", true, true],

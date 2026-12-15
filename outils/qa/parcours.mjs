@@ -199,6 +199,17 @@ try {
     ok(await page.getByRole("img", { name: "Hôtel de Ville 12" }).first().isVisible(), `${largeur}px : export : emblème de l'HDV 12 en haut`);
     ok(await page.getByText("#2PP8Y0LQ").first().isVisible(), `${largeur}px : export : tag du village affiché`);
 
+    // Vues du bloc des résultats : une catégorie à la fois, plus longues améliorations d'abord.
+    await page.getByRole("tab", { name: "Résultats" }).click();
+    const vues = await page.locator(".res-vue").allTextContents();
+    ok(vues.join(",") === "Tout,Bâtiments,Héros,Laboratoire", `${largeur}px : vues proposées à l'HDV 12, sans familiers (${vues.join(", ")})`);
+    await page.locator(".res-vue", { hasText: "Bâtiments" }).click();
+    ok(/\d/.test(await page.locator(".res-time").textContent() ?? "") && (await page.locator(".parcat-table tbody tr").count()) > 0,
+      `${largeur}px : vue Bâtiments : temps et plus longues améliorations`);
+    ok((await page.locator(".res-vue[aria-pressed=true]").textContent()) === "Bâtiments", `${largeur}px : la vue choisie est signalée`);
+    ok((await debordementDe(page)) <= 0, `${largeur}px : vue d'une catégorie sans défilement horizontal`);
+    await page.locator(".res-vue", { hasText: "Tout" }).click();
+
     // Onglet « Prochain HDV » : jauge, verdict et priorités.
     await page.getByRole("tab", { name: "Prochain HDV" }).click();
     const score = await page.locator(".conseil-score").textContent();

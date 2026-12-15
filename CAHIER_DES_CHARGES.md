@@ -114,6 +114,14 @@ de vérifier que ce qui est incertain.
 - Hypothèses, données manquantes et limites affichées à côté du résultat.
 - Toujours formulé comme une **estimation**, jamais comme une date garantie.
 
+### F5 bis — Vues par catégorie dans le bloc des résultats (décision du 2026-12-15)
+- En haut du bloc violet, des boutons **Tout · Bâtiments · Héros · Laboratoire · Familiers** :
+  « Tout » garde le résultat de référence (temps pour maxer l'HDV, puis jusqu'au dernier HDV).
+  Chaque catégorie affiche son temps seule, sa date, sa progression et, en défilant, ses
+  **améliorations les plus longues** (niveau actuel → max, niveaux et travail restants).
+- « Familiers » n'apparaît qu'une fois leur maison débloquée (HDV 14), « Laboratoire » dès qu'il
+  existe à cet HDV. Remplace les tuiles « Le détail par catégorie ».
+
 ### F6 — Paramètres du joueur
 - Modifier ouvriers, Pass Or, boosts ; corriger les niveaux ; ajouter des bâtiments ; compléter
   les informations invisibles ; recalcul instantané (côté client) ; sauvegarde locale

@@ -1,7 +1,11 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : fix: ajuste les poids de la jauge du prochain HDV** — défenses principales
+**Dernier commit : feat: vues par catégorie dans le bloc des résultats** — boutons Tout,
+Bâtiments, Héros, Laboratoire et Familiers (familiers seulement dès l'HDV 14) en haut du bloc
+violet ; chaque vue montre son temps, sa date, sa progression et ses améliorations les plus
+longues. Remplace les tuiles « Le détail par catégorie » (`components/VueCategorie.tsx`). Avant :
+**fix: ajuste les poids de la jauge du prochain HDV** — défenses principales
 40 %, héros 35 %, laboratoire et familiers 15 %, autres défenses et pièges 10 %. Avant :
 **fix: nouveaux poids de la jauge du prochain HDV** — défenses principales
 35 %, héros 30 %, laboratoire et familiers 25 % (familiers dès l'HDV 14, sinon labo seul), autres

@@ -4,17 +4,17 @@
  * (Pass Or, nombre d'ouvriers), hypothèses et limites. Recalcul immédiat à chaque réglage.
  * Une estimation partielle est toujours annoncée comme telle, avec ses raisons.
  */
-import { useDeferredValue, useMemo } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { GAME_DATA } from "@/lib/game-data";
 import { findBuilding } from "@/lib/game-data/rules";
 import type { EngineSettings } from "@/lib/engine/types";
 import { formatDuration, formatEta, formatPercent } from "@/lib/format";
 import type { Session } from "@/lib/session";
-import { computeResults, toVerificationItems } from "@/lib/village";
+import { computeResults, toVerificationItems, type CleCategorie } from "@/lib/village";
 import { reliabilityOf } from "@/lib/verification/thresholds";
 import { RaisonsPartielles } from "./RaisonsPartielles";
 import { Reglages } from "./Reglages";
-import { ResumeCategories } from "./ResumeCategories";
+import { NOM_CATEGORIE, VueCategorie } from "./VueCategorie";
 
 const nom = (id: string) => findBuilding(GAME_DATA, id)?.nameFr ?? id;
 
@@ -24,6 +24,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
   onVerifier: () => void;
 }) {
   const differe = useDeferredValue(session);
+  const [vue, setVue] = useState<"tout" | CleCategorie>("tout");
   const r = useMemo(() => computeResults(GAME_DATA, differe), [differe]);
   const enCours = differe !== session;
 
@@ -59,10 +60,21 @@ export function Resultats({ session, onSettings, onVerifier }: {
       <div className="res-grid">
         <div className="stack res-main">
           <section className="card panneau-violet res-hero" aria-labelledby="res-titre">
+            <h2 id="res-titre" className="visually-hidden">Temps restant</h2>
+            <div className="res-vues" role="group" aria-label="Voir le temps restant pour">
+              {(["tout", ...r.parCategorie.map((c) => c.cle)] as const).map((v) => (
+                <button key={v} type="button" className="res-vue" aria-pressed={vue === v} onClick={() => setVue(v)}>
+                  {v === "tout" ? "Tout" : NOM_CATEGORIE[v]}
+                </button>
+              ))}
+            </div>
+            {vue !== "tout" && r.parCategorie.some((c) => c.cle === vue)
+              ? <VueCategorie key={vue} c={r.parCategorie.find((c) => c.cle === vue)!} session={differe} />
+              : <>
             <p className="eyebrow">Pour maxer ton HDV {session.townHall}</p>
-            <h2 id="res-titre" className="res-time tabular">
+            <p className="res-time tabular">
               {main.totalSeconds === 0 && !main.partial ? "Déjà maxé" : formatDuration(main.totalSeconds)}
-            </h2>
+            </p>
             {main.totalSeconds > 0 && (
               <p className="res-date">Fin estimée : <strong>{formatEta(main.totalSeconds)}</strong></p>
             )}
@@ -112,6 +124,7 @@ export function Resultats({ session, onSettings, onVerifier }: {
               </div>
               <p className="small muted">Pondérée par le temps d&apos;amélioration, sur les niveaux connus.</p>
             </div>
+              </>}
           </section>
 
         </div>
@@ -121,8 +134,6 @@ export function Resultats({ session, onSettings, onVerifier }: {
         </aside>
 
         <div className="stack res-detail">
-          <ResumeCategories categories={r.parCategorie} session={differe} />
-
           {(main.partial || nonVerifiesPrioritaires > 0) && (
             <section className="alert alert-warn" aria-labelledby="res-partiel">
               <h2 id="res-partiel" className="h4">Ce que cette estimation ne couvre pas</h2>
