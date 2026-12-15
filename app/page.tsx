@@ -20,7 +20,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 const FAQ_CAPTURE = [
   {
     q: "Comment le temps pour maxer mon HDV est-il calculé ?",
-    r: "Pour chaque bâtiment, Clash Progress additionne les améliorations restantes jusqu'au niveau maximum de ton Hôtel de Ville, d'après une base de données du jeu datée et sourcée. Il répartit ensuite ce travail entre tes ouvriers en commençant par les chaînes les plus longues, applique le Pass Or, les livres et les potions, puis ton rythme de jeu.",
+    r: "Pour chaque bâtiment, TimeToMax additionne les améliorations restantes jusqu'au niveau maximum de ton Hôtel de Ville, d'après une base de données du jeu datée et sourcée. Il répartit ensuite ce travail entre tes ouvriers en commençant par les chaînes les plus longues, applique le Pass Or, les livres et les potions, puis ton rythme de jeu.",
   },
   {
     q: "L'IA peut-elle se tromper sur mes niveaux ?",
@@ -40,7 +40,7 @@ const FAQ_CAPTURE = [
   },
   {
     q: "Ce site est-il officiel ?",
-    r: "Non. Clash Progress est un site de fan, sans lien avec Supercell. Les estimations peuvent changer à chaque mise à jour du jeu.",
+    r: "Non. TimeToMax est un site de fan, sans lien avec Supercell. Les estimations peuvent changer à chaque mise à jour du jeu.",
   },
 ];
 
@@ -54,11 +54,11 @@ const ETAPES_CAPTURE = [
 const FAQ_SAISIE = [
   {
     q: "Comment importer mon village ?",
-    r: "Dans le jeu, ouvre les Réglages (roue dentée), puis Plus de réglages, et touche Exporter les données du village : le texte est copié. Colle-le sur Clash Progress : ton HDV, tes bâtiments, tes héros, ton laboratoire et tes familiers sont remplis d'un coup, améliorations en cours comprises.",
+    r: "Dans le jeu, ouvre les Réglages (roue dentée), puis Plus de réglages, et touche Exporter les données du village : le texte est copié. Colle-le sur TimeToMax : ton HDV, tes bâtiments, tes héros, ton laboratoire et tes familiers sont remplis d'un coup, améliorations en cours comprises.",
   },
   {
     q: "Comment le temps pour maxer mon HDV est-il calculé ?",
-    r: "Pour chaque élément, Clash Progress additionne les améliorations restantes jusqu'au niveau maximum de ton Hôtel de Ville, d'après une base de données du jeu datée et sourcée. Il répartit ce travail entre tes ouvriers en commençant par les chaînes les plus longues, compte le laboratoire et les familiers en parallèle, applique le Pass Or, les livres et les potions, puis ton rythme de jeu.",
+    r: "Pour chaque élément, TimeToMax additionne les améliorations restantes jusqu'au niveau maximum de ton Hôtel de Ville, d'après une base de données du jeu datée et sourcée. Il répartit ce travail entre tes ouvriers en commençant par les chaînes les plus longues, compte le laboratoire et les familiers en parallèle, applique le Pass Or, les livres et les potions, puis ton rythme de jeu.",
   },
   {
     q: "Dois-je passer à l'HDV suivant ?",
@@ -74,7 +74,7 @@ const FAQ_SAISIE = [
   },
   {
     q: "Ce site est-il officiel ?",
-    r: "Non. Clash Progress est un site de fan, sans lien avec Supercell. Les estimations peuvent changer à chaque mise à jour du jeu.",
+    r: "Non. TimeToMax est un site de fan, sans lien avec Supercell. Les estimations peuvent changer à chaque mise à jour du jeu.",
   },
 ];
 
@@ -94,7 +94,7 @@ export default function Accueil() {
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "Clash Progress",
+        name: "TimeToMax",
         applicationCategory: "GameApplication",
         operatingSystem: "Web",
         inLanguage: "fr",

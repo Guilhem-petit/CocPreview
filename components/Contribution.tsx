@@ -100,7 +100,7 @@ export function Contribution({ session }: { session: Session }) {
         </p>
       )}
       <p className="muted">
-        Clash Progress entraîne son propre détecteur de bâtiments. Tes corrections sont exactement ce qui lui
+        TimeToMax entraîne son propre détecteur de bâtiments. Tes corrections sont exactement ce qui lui
         manque : chaque capture vérifiée le rend plus juste pour tout le monde.
       </p>
       <p className="small">
@@ -129,7 +129,7 @@ export function Contribution({ session }: { session: Session }) {
           <label className="check check-haut">
             <input type="checkbox" checked={accord} onChange={(e) => setAccord(e.target.checked)} />
             <span>
-              J&apos;accepte que Clash Progress conserve cette capture et mes corrections pour entraîner son détecteur.
+              J&apos;accepte que TimeToMax conserve cette capture et mes corrections pour entraîner son détecteur.
               Elle peut montrer mon pseudo et mon clan ; elle n&apos;est ni publiée ni revendue, et je peux la retirer
               à tout moment.
             </span>

@@ -5,9 +5,9 @@ import { mentions } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Confidentialité — Clash Progress",
+  title: "Confidentialité — TimeToMax",
   alternates: { canonical: "/confidentialite" },
-  description: "Ce que Clash Progress conserve (presque rien), la mesure d'audience sans cookie et les publicités.",
+  description: "Ce que TimeToMax conserve (presque rien), la mesure d'audience sans cookie et les publicités.",
 };
 
 export default function Confidentialite() {
@@ -17,7 +17,7 @@ export default function Confidentialite() {
     <section className="container section legal stack">
       <div className="card stack">
         <h1 className="h2">Confidentialité</h1>
-        <p>Clash Progress conserve le moins possible : ni adresse e-mail, ni nom réel, ni adresse IP.</p>
+        <p>TimeToMax conserve le moins possible : ni adresse e-mail, ni nom réel, ni adresse IP.</p>
 
         <h2 className="h3">Ton village</h2>
         <p>

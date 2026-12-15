@@ -10,7 +10,7 @@ import { baseDeDonnees } from "@/lib/serveur/base";
 import { mesure } from "@/lib/stats/mesure";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Tableau de bord — Clash Progress", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Tableau de bord — TimeToMax", robots: { index: false, follow: false } };
 
 const nombre = (n: number) => n.toLocaleString("fr-FR");
 const pct = (n: number, total: number) => (total > 0 ? `${Math.round((n / total) * 100)} %` : "—");

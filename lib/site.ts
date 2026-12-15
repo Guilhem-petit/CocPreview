@@ -1,7 +1,7 @@
 /**
  * Informations du site en ligne (côté serveur), lues dans les variables d'environnement.
  *
- * SITE_URL           adresse publique, ex. https://clashprogress.fr (liens canoniques, sitemap)
+ * SITE_URL           adresse publique, ex. https://timetomax.fr (liens canoniques, sitemap)
  * EDITEUR            qui publie le site, ex. un pseudonyme ou « Particulier (site non professionnel) »
  * CONTACT            adresse de contact (e-mail dédié au site conseillé)
  * HEBERGEUR          nom, adresse et téléphone de l'hébergeur (obligatoire en France)

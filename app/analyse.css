@@ -1,4 +1,4 @@
-/* Clash Progress — styles du parcours d'analyse. Référence : DESIGN.md. */
+/* TimeToMax — styles du parcours d'analyse. Référence : DESIGN.md. */
 
 .h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
 .h3 { font-size: 1.3rem; margin: 0 0 .4em; font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; }

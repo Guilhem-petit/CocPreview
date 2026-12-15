@@ -1,14 +1,20 @@
-# Cahier des charges — Clash Progress
+# Cahier des charges — TimeToMax
 
 > Version vivante du cahier des charges. Source d'origine : `docs/cahier-initial-clash-progress.txt`.
 > Méthode de travail (agents, outillage, rapports) : héritée de `PROMPT.md` (Projet HG).
 > Dernière mise à jour : 2026-12-08.
 
+> **Décision du 2026-12-15 — nouveau nom : TimeToMax.** Un site américain s'appelle déjà
+> « Clash Progress » et fait la même chose : le site est renommé **TimeToMax**, avec un nouveau
+> domaine (au choix du porteur du projet, ex. `timetomax.fr`). L'ancien domaine redirige vers le
+> nouveau. Les identifiants internes (stockage local, base) gardent l'ancien nom pour que
+> personne ne perde son village.
+
 ## 1. Contexte
 
 Les joueurs de Clash of Clans veulent savoir combien de temps il leur reste avant d'avoir
 « maxé » leur Hôtel de Ville (HDV). Les calculateurs existants obligent à saisir chaque bâtiment
-à la main. Clash Progress part d'**une seule capture d'écran** du village et ne demande au joueur
+à la main. TimeToMax part d'**une seule capture d'écran** du village et ne demande au joueur
 de vérifier que ce qui est incertain.
 
 ## 2. Cible
@@ -284,7 +290,7 @@ de vérifier que ce qui est incertain.
 ## 7. Règles de contenu
 
 - Français, tutoiement, ton clair et direct.
-- Mention : « Clash Progress est un site de fan non officiel, ni affilié à Supercell, ni
+- Mention : « TimeToMax est un site de fan non officiel, ni affilié à Supercell, ni
   approuvé par Supercell. » (politique de contenu de fans de Supercell).
 - Aucune statistique de précision non mesurée ; aucun faux témoignage.
 

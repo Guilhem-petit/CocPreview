@@ -1,6 +1,6 @@
 ---
 name: seo-marketing
-description: Rédacteur et SEO de Clash Progress. À utiliser pour les textes de l'interface, les accroches, les boutons, la FAQ, les balises title/meta, l'Open Graph, les données structurées et l'optimisation pour les moteurs IA.
+description: Rédacteur et SEO de TimeToMax. À utiliser pour les textes de l'interface, les accroches, les boutons, la FAQ, les balises title/meta, l'Open Graph, les données structurées et l'optimisation pour les moteurs IA.
 tools: Read, Glob, Grep, Write, Edit
 model: sonnet
 effort: medium

@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-/** Configuration Next.js de Clash Progress. */
+/** Configuration Next.js de TimeToMax. */
 const config: NextConfig = {
   reactStrictMode: true,
   // Image Docker (Dockerfile) : serveur autonome et léger, sans les dépendances de développement.

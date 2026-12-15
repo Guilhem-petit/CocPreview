@@ -1,6 +1,6 @@
 ---
 name: designer-ui
-description: Designer UI/UX de Clash Progress. À utiliser pour DESIGN.md, la charte, la structure des pages, le parcours (import → vérification → résultats), les tokens CSS et les visuels statiques.
+description: Designer UI/UX de TimeToMax. À utiliser pour DESIGN.md, la charte, la structure des pages, le parcours (import → vérification → résultats), les tokens CSS et les visuels statiques.
 tools: Read, Glob, Grep, Write, Edit, Bash
 model: sonnet
 effort: medium

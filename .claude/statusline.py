@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Status line Claude Code de Clash Progress.
+"""Status line Claude Code de TimeToMax.
 
 Affiche deux barres de consommation de tokens (jour et semaine), le modèle et l'agent actif :
 
