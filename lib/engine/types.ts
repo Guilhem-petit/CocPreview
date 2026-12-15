@@ -16,8 +16,11 @@ export interface BuildingInstance {
 }
 
 export interface Scope {
-  /** Bâtiments (défenses, ressources, armée, utilitaires, pièges). Toujours inclus. */
-  buildings: true;
+  /**
+   * Bâtiments (défenses, ressources, armée, utilitaires, pièges). Toujours inclus dans les réglages
+   * du joueur ; false seulement pour les calculs internes « une seule catégorie ».
+   */
+  buildings: boolean;
   heroes: boolean;
   /** Laboratoire : troupes et sorts. */
   lab: boolean;
@@ -88,6 +91,8 @@ export interface EngineResult {
   progress: number;
   byCategory: CategoryProgress[];
   longestUpgrades: UpgradeJob[];
+  /** Toutes les améliorations restantes de l'estimation centrale (niveaux connus), murs compris. */
+  upgrades: UpgradeJob[];
   /** true si une partie du village n'a pas pu être prise en compte. */
   partial: boolean;
   /** Raisons de l'estimation partielle, en français, prêtes à afficher. */

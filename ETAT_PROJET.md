@@ -1,7 +1,13 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : fix: barre de progression compacte pendant la saisie** — pendant la saisie
+**Dernier commit : feat: détail des résultats par catégorie** — sous le total (inchangé), quatre
+tuiles Bâtiments, Héros, Laboratoire et Familiers, chacune calculée seule avec les réglages du
+joueur ; un clic ouvre la liste précise de ce qui reste (niveau actuel → max, niveaux à faire,
+temps de travail, « Voir les N autres ») et, pour les bâtiments, la progression par type. Remplace
+l'ancienne carte « Progression par catégorie ». Le temps du laboratoire en surbrillance dans la
+carte violette passe du doré au violet foncé (contraste insuffisant). 114 tests ; QA 38/38,
+146/146, 88/88. Avant : **fix: barre de progression compacte pendant la saisie** — pendant la saisie
 des niveaux, seul un bandeau fin (compteur de niveaux, pourcentage, bouton « Voir les résultats »)
 reste collé sous les onglets ; le panneau complet (HDV, import par tag, « Mettre les cases vides au
 max ») défile avec la page au lieu d'occuper l'écran. Bandeau de 58 px sur téléphone, 62 px au-delà,

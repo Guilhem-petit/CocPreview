@@ -26,7 +26,7 @@ function inScope(category: Category, queue: Queue, s: EngineSettings): boolean {
   if (category === "mur") return s.scope.walls;
   if (queue === "lab") return s.scope.lab;
   if (queue === "pet") return s.scope.pets;
-  return true;
+  return s.scope.buildings;
 }
 
 /** Réduction du Pass Or applicable à une file. */
@@ -292,6 +292,7 @@ export function simulate(data: GameData, townHall: number, instances: BuildingIn
     progress: tot > 0 ? done / tot : 1,
     byCategory,
     longestUpgrades: [...timed].sort((a, b) => b.baseSeconds - a.baseSeconds).slice(0, 8),
+    upgrades: jobs,
     partial: partialReasons.length > 0,
     partialReasons,
     assumptions,

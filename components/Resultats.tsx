@@ -8,11 +8,12 @@ import { useDeferredValue, useMemo } from "react";
 import { GAME_DATA } from "@/lib/game-data";
 import { findBuilding } from "@/lib/game-data/rules";
 import type { EngineSettings } from "@/lib/engine/types";
-import { CATEGORY_LABEL, formatDuration, formatEta, formatPercent } from "@/lib/format";
+import { formatDuration, formatEta, formatPercent } from "@/lib/format";
 import type { Session } from "@/lib/session";
 import { computeResults, toVerificationItems } from "@/lib/village";
 import { reliabilityOf } from "@/lib/verification/thresholds";
 import { Reglages } from "./Reglages";
+import { ResumeCategories } from "./ResumeCategories";
 
 const nom = (id: string) => findBuilding(GAME_DATA, id)?.nameFr ?? id;
 
@@ -119,6 +120,8 @@ export function Resultats({ session, onSettings, onVerifier }: {
         </aside>
 
         <div className="stack res-detail">
+          <ResumeCategories categories={r.parCategorie} settings={session.settings} />
+
           {(main.partial || nonVerifiesPrioritaires > 0) && (
             <section className="alert alert-warn" aria-labelledby="res-partiel">
               <h2 id="res-partiel" className="h4">Ce que cette estimation ne couvre pas</h2>
@@ -158,24 +161,6 @@ export function Resultats({ session, onSettings, onVerifier }: {
               <ul className="small muted">{jm.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
             </section>
           )}
-
-          <section className="card stack" aria-labelledby="res-cat">
-            <h2 id="res-cat" className="h3">Progression par catégorie</h2>
-            <ul className="cat-list">
-              {main.byCategory.filter((c) => c.totalSeconds > 0 || c.remainingUpgrades > 0).map((c) => {
-                const ratio = c.totalSeconds > 0 ? c.doneSeconds / c.totalSeconds : 1;
-                return (
-                  <li key={c.category}>
-                    <div className="score-head">
-                      <span>{CATEGORY_LABEL[c.category] ?? c.category}</span>
-                      <span className="tabular">{formatPercent(ratio)} · {c.remainingUpgrades} restantes</span>
-                    </div>
-                    <div className="bar gold" aria-hidden="true"><span style={{ width: `${Math.round(ratio * 100)}%` }} /></div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
 
           <section className="card stack" aria-labelledby="res-comp">
             <h2 id="res-comp" className="h3">Et si…</h2>

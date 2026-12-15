@@ -101,6 +101,13 @@ de vérifier que ce qui est incertain.
 - **Deux temps** (décision du 2026-12-07) : le temps pour maxer l'HDV actuel, puis le temps pour
   tout maxer jusqu'au dernier HDV de la base (HDV 19 aujourd'hui), avec le détail HDV par HDV
   (amélioration de l'HDV, tout maxer, cumul) et ses hypothèses.
+- **Détail par catégorie** (décision du 2026-12-15) : le total reste le résultat principal ; en
+  dessous, une tuile par grande catégorie (Bâtiments, Héros, Laboratoire, Familiers) donne le temps
+  de cette catégorie calculée seule, sa progression et ses améliorations restantes. Un clic ouvre le
+  détail élément par élément (niveau actuel → maximum, niveaux à faire, temps de travail) et, pour
+  les bâtiments, la progression par type. Ces temps ne s'additionnent pas (ouvriers partagés entre
+  bâtiments et héros, laboratoire et familiers en parallèle) : c'est écrit à côté. Une catégorie
+  sans aucun niveau renseigné affiche « À compléter », jamais 0 ni 100 %.
 - Quand un ouvrier de plus ne raccourcit pas le temps (un bâtiment dont les niveaux s'enchaînent
   dépasse le reste du travail), le résultat le dit en nommant ce bâtiment.
 - Hypothèses, données manquantes et limites affichées à côté du résultat.

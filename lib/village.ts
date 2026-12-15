@@ -57,6 +57,32 @@ export interface ResultSet {
   byBuilders: { builders: number; result: EngineResult }[];
   /** Temps pour tout maxer jusqu'au dernier HDV du jeu, avec les réglages du joueur. */
   jusquauMax: ResultatJusquauMax;
+  /** Chaque grande catégorie calculée seule, avec les mêmes réglages. */
+  parCategorie: ResultatCategorie[];
+}
+
+export type CleCategorie = "batiments" | "heros" | "labo" | "familiers";
+
+export interface ResultatCategorie {
+  cle: CleCategorie;
+  /** La catégorie est-elle comptée dans le total (case cochée dans les réglages) ? */
+  inclus: boolean;
+  /** Calcul où seule cette catégorie est prise en compte. */
+  result: EngineResult;
+}
+
+/** Réglages où une seule catégorie est comptée ; les murs suivent les bâtiments. */
+export function reglagesCategorie(s: EngineSettings, cle: CleCategorie): EngineSettings {
+  return {
+    ...s,
+    scope: {
+      buildings: cle === "batiments",
+      heroes: cle === "heros",
+      lab: cle === "labo",
+      pets: cle === "familiers",
+      walls: cle === "batiments" && s.scope.walls,
+    },
+  };
 }
 
 export function computeResults(data: GameData, s: Session): ResultSet | null {
@@ -70,5 +96,13 @@ export function computeResults(data: GameData, s: Session): ResultSet | null {
     builders,
     result: builders === s.settings.builders ? main : run({ ...s.settings, builders }),
   }));
-  return { main, withoutPass, withPass, byBuilders, jusquauMax: jusquauMax(data, s.townHall, main, s.settings) };
+  const dispo = { labo: data.research.some((r) => r.queue === "lab"), familiers: data.research.some((r) => r.queue === "pet") };
+  const sc = s.settings.scope;
+  const parCategorie = ([
+    ["batiments", true, true],
+    ["heros", true, sc.heroes],
+    ["labo", dispo.labo, sc.lab],
+    ["familiers", dispo.familiers, sc.pets],
+  ] as const).filter(([, ok]) => ok).map(([cle, , inclus]) => ({ cle, inclus, result: run(reglagesCategorie(s.settings, cle)) }));
+  return { main, withoutPass, withPass, byBuilders, jusquauMax: jusquauMax(data, s.townHall, main, s.settings), parCategorie };
 }
