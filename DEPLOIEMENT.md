@@ -44,6 +44,19 @@ Les prix changent : vérifie-les sur le site de l'hébergeur avant de t'engager.
 6. **Settings → Networking → Generate domain** te donne une adresse provisoire en
    `.up.railway.app` pour vérifier que tout fonctionne.
 
+**Pièges rencontrés lors de la première mise en ligne (2026-12-15)** :
+
+- Railway garde chaque changement « en attente » (*Staged*) : il faut cliquer sur **Deploy** à
+  côté du compteur pour l'appliquer. « Redeploy » sur un ancien déploiement relance l'ancienne
+  configuration.
+- Une variable peut exister avec une valeur vide (`<empty string>`) : vérifie chaque valeur avec
+  l'icône en forme d'œil.
+- Les variables se mettent dans l'onglet **Variables du service** CocPreview, pas dans les
+  *Shared Variables* du projet.
+- Le Dockerfile ne doit pas contenir d'instruction `VOLUME` : Railway la refuse.
+- La région se choisit dans **Settings → Regions & Replicas** ; garde **1** réplique (la base
+  SQLite ne se partage pas entre plusieurs copies).
+
 Pour générer `ADMIN_CODE` (au moins 16 caractères), sur ton ordinateur :
 
 ```bash

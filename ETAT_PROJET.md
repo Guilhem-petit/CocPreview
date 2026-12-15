@@ -1,7 +1,10 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : fix: retire l'instruction VOLUME du Dockerfile (refusée par Railway)** — le
+**Dernier commit : docs: pièges de la première mise en ligne sur Railway** — **le site est en
+ligne** sur Railway (adresse provisoire en `.up.railway.app`), avec volume `/data`, comptes
+fonctionnels et tableau de bord `/admin` ouvert par le porteur du projet. Restent : nom de
+domaine, AdSense, Search Console. Avant : **fix: retire l'instruction VOLUME du Dockerfile** — le
 volume `/data` se déclare chez l'hébergeur. Commit précédent :
 **feat: publicités, mesure d'audience et préparation de la mise en ligne** —
 le site devient 100 % gratuit, financé par la publicité (Google AdSense, activée par variables
@@ -199,9 +202,10 @@ domaine et le compte AdSense, qui dépendent du porteur du projet)
 
 ## ⏳ Reste à faire (par priorité)
 v1 (saisie des bâtiments) :
-1. [S] **Porteur du projet** : choisir l'hébergeur (Railway conseillé), acheter un nom de domaine
-   sans marque Supercell, créer le compte AdSense et publier le message RGPD ; suivre
-   `DEPLOIEMENT.md`.
+1. [S] **Porteur du projet** : ~~hébergeur~~ (fait : Railway, essai de 30 jours, passer en
+   Hobby avant la fin) ; acheter un nom de domaine sans marque Supercell (AdSense n'accepte pas
+   une adresse `.up.railway.app`), renseigner `CONTACT`, vérifier la région EU West, créer le
+   compte AdSense et publier le message RGPD ; suivre `DEPLOIEMENT.md`.
 2. [M] Campagne de promotion : liens `?utm_source=…` par canal, suivi dans `/admin`.
 3. [M] AI SEO (seo-marketing) : `llms.txt`, image Open Graph originale (canvas-design),
    relecture des textes.
