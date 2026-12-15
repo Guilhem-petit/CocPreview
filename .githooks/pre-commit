@@ -1,0 +1,11 @@
+#!/bin/sh
+# Hook git de Clash Progress : refuse tout commit qui n'inclut pas ETAT_PROJET.md.
+# Activation (une fois par clone) : git config core.hooksPath .githooks
+# Règle décrite dans AGENTS.md (« Rapport d'état à chaque commit »).
+
+if ! git diff --cached --name-only | grep -qx "ETAT_PROJET.md"; then
+  echo "❌ Commit refusé : ETAT_PROJET.md doit être mis à jour et inclus dans chaque commit."
+  echo "   Mets à jour la date, le résumé du commit et l'avancement, puis : git add ETAT_PROJET.md"
+  exit 1
+fi
+exit 0

@@ -1,0 +1,88 @@
+OK  robots.txt exclut /admin et /api/
+OK  robots.txt indique le plan du site
+OK  sitemap.xml liste les pages publiques
+OK  sitemap.xml ne liste ni /admin ni /compte
+OK  ads.txt conforme
+OK  /api/stats répond 204 sans rien révéler (robot, DNT, requête invalide)
+OK  375px : le script AdSense est demandé quand ADSENSE_CLIENT est renseigné
+OK  375px : balise google-adsense-account
+OK  375px : lien canonique de l'accueil
+OK  375px : un emplacement publicitaire sur l'accueil
+OK  375px : l'annonce est signalée « Publicité »
+OK  375px : bloc d'annonce de l'accueil
+OK  375px : la publicité vient après l'outil
+OK  375px : pas de défilement horizontal sur l'accueil
+OK  375px : liens légaux en pied de page
+OK  375px : /confidentialite a son titre
+OK  375px : /confidentialite a son propre lien canonique
+OK  375px : pas de défilement horizontal sur /confidentialite
+OK  375px : /mentions-legales a son titre
+OK  375px : /mentions-legales a son propre lien canonique
+OK  375px : pas de défilement horizontal sur /mentions-legales
+OK  375px : les mentions légales affichent l'hébergeur
+OK  375px : la confidentialité décrit les publicités
+OK  375px : /admin n'est pas indexé
+OK  375px : pas de publicité sur /admin
+OK  375px : un mauvais code n'ouvre pas le tableau de bord
+OK  375px : la source utm_source de la visite apparaît
+OK  375px : les visites de robots ne sont pas comptées
+OK  375px : pas de défilement horizontal sur /admin
+OK  375px : bouton pour fermer le tableau de bord
+OK  375px : cookie admin httpOnly et SameSite strict
+OK  375px : le tableau de bord se referme
+OK  375px : aucune erreur JavaScript
+OK  768px : le script AdSense est demandé quand ADSENSE_CLIENT est renseigné
+OK  768px : balise google-adsense-account
+OK  768px : lien canonique de l'accueil
+OK  768px : un emplacement publicitaire sur l'accueil
+OK  768px : l'annonce est signalée « Publicité »
+OK  768px : bloc d'annonce de l'accueil
+OK  768px : la publicité vient après l'outil
+OK  768px : pas de défilement horizontal sur l'accueil
+OK  768px : liens légaux en pied de page
+OK  768px : /confidentialite a son titre
+OK  768px : /confidentialite a son propre lien canonique
+OK  768px : pas de défilement horizontal sur /confidentialite
+OK  768px : /mentions-legales a son titre
+OK  768px : /mentions-legales a son propre lien canonique
+OK  768px : pas de défilement horizontal sur /mentions-legales
+OK  768px : les mentions légales affichent l'hébergeur
+OK  768px : la confidentialité décrit les publicités
+OK  768px : /admin n'est pas indexé
+OK  768px : pas de publicité sur /admin
+OK  768px : un mauvais code n'ouvre pas le tableau de bord
+OK  768px : la source utm_source de la visite apparaît
+OK  768px : les visites de robots ne sont pas comptées
+OK  768px : pas de défilement horizontal sur /admin
+OK  768px : bouton pour fermer le tableau de bord
+OK  768px : cookie admin httpOnly et SameSite strict
+OK  768px : le tableau de bord se referme
+OK  768px : aucune erreur JavaScript
+OK  1280px : le script AdSense est demandé quand ADSENSE_CLIENT est renseigné
+OK  1280px : balise google-adsense-account
+OK  1280px : lien canonique de l'accueil
+OK  1280px : un emplacement publicitaire sur l'accueil
+OK  1280px : l'annonce est signalée « Publicité »
+OK  1280px : bloc d'annonce de l'accueil
+OK  1280px : la publicité vient après l'outil
+OK  1280px : pas de défilement horizontal sur l'accueil
+OK  1280px : liens légaux en pied de page
+OK  1280px : /confidentialite a son titre
+OK  1280px : /confidentialite a son propre lien canonique
+OK  1280px : pas de défilement horizontal sur /confidentialite
+OK  1280px : /mentions-legales a son titre
+OK  1280px : /mentions-legales a son propre lien canonique
+OK  1280px : pas de défilement horizontal sur /mentions-legales
+OK  1280px : les mentions légales affichent l'hébergeur
+OK  1280px : la confidentialité décrit les publicités
+OK  1280px : /admin n'est pas indexé
+OK  1280px : pas de publicité sur /admin
+OK  1280px : un mauvais code n'ouvre pas le tableau de bord
+OK  1280px : la source utm_source de la visite apparaît
+OK  1280px : les visites de robots ne sont pas comptées
+OK  1280px : pas de défilement horizontal sur /admin
+OK  1280px : bouton pour fermer le tableau de bord
+OK  1280px : cookie admin httpOnly et SameSite strict
+OK  1280px : le tableau de bord se referme
+OK  1280px : aucune erreur JavaScript
+OK  connexion admin refusée depuis une autre origine

@@ -1,0 +1,247 @@
+PROJET : CLASH PROGRESS Cahier des charges — Calculateur intelligent de
+progression Clash of Clans
+
+1.  PRÉSENTATION DU PROJET
+
+Créer un site web moderne permettant aux joueurs de Clash of Clans
+d’estimer le temps nécessaire pour maxer leur Hôtel de Ville (HDV).
+
+Le principe est simple : le joueur importe une seule capture d’écran de
+son village principal. Une intelligence artificielle analyse l’image,
+détecte les bâtiments visibles et estime leurs niveaux. Le joueur
+vérifie en priorité les éléments incertains, renseigne son nombre
+d’ouvriers et indique s’il possède le Pass Or. Le site calcule ensuite
+le temps estimé avant de maxer son HDV.
+
+L’objectif est de rendre l’expérience rapide, intuitive et aussi fiable
+que possible, sans obliger le joueur à renseigner manuellement tous ses
+bâtiments.
+
+2.  PARCOURS UTILISATEUR
+
+ÉTAPE 1 — IMPORTER UNE CAPTURE
+
+Sur la page d’accueil, le joueur doit pouvoir : - Importer une image
+depuis son appareil. - Glisser-déposer une image. - Prendre une photo
+directement depuis son téléphone. - Ajouter facultativement son tag de
+joueur si cela permet de récupérer des informations publiques utiles.
+
+Afficher des conseils pour obtenir une bonne analyse : - Utiliser une
+capture du village principal. - Dézoomer suffisamment pour montrer le
+village entier. - Faire en sorte que les bâtiments soient visibles et
+non masqués par les menus. - Utiliser une image nette et de bonne
+qualité.
+
+ÉTAPE 2 — ANALYSE PAR IA
+
+Une IA de vision doit analyser la capture et essayer de : - Détecter
+chaque bâtiment visible. - Identifier le type de bâtiment. - Localiser
+le bâtiment sur l’image. - Estimer son niveau. - Attribuer un score de
+confiance distinct à l’identification du bâtiment et à l’estimation de
+son niveau.
+
+L’analyse doit couvrir autant que possible les défenses, bâtiments
+économiques, bâtiments militaires, bâtiments utilitaires et autres
+éléments pertinents du village.
+
+La liste des bâtiments et les niveaux maximums proposés doivent être
+cohérents avec l’HDV du joueur. Si le niveau d’HDV ne peut pas être
+déterminé de manière fiable, demander au joueur de le confirmer.
+
+IMPORTANT : ne jamais inventer un niveau. Si un bâtiment est masqué,
+trop petit, flou ou impossible à identifier, le marquer comme « À
+vérifier » ou « Non reconnu ».
+
+Une seule capture ne permet pas nécessairement de connaître tous les
+niveaux. Certains bâtiments peuvent être cachés ou avoir des apparences
+très proches selon leur niveau. Le site doit signaler ces limites au
+lieu de produire de fausses certitudes.
+
+ÉTAPE 3 — VÉRIFICATION GUIDÉE PAR FIABILITÉ
+
+C’est l’une des fonctionnalités les plus importantes du projet.
+
+Chaque bâtiment détecté doit avoir DEUX scores distincts :
+
+A. CONFIANCE DE RECONNAISSANCE Ce score indique si l’IA pense avoir
+correctement identifié le type de bâtiment. Exemple : 99 % de confiance
+qu’il s’agit d’un canon.
+
+B. CONFIANCE DU NIVEAU Ce score indique si l’IA pense avoir correctement
+estimé le niveau du bâtiment. Exemple : 42 % de confiance sur le niveau
+du canon.
+
+Ne jamais confondre ces deux scores. L’IA peut reconnaître parfaitement
+un canon tout en hésitant entre deux niveaux.
+
+SEUILS VISUELS PROPOSÉS
+
+-   VERT : 90 à 100 % — niveau probablement correct, prévalidé mais
+    toujours modifiable.
+-   ORANGE : 65 à 89 % — vérification conseillée.
+-   ROUGE : 0 à 64 % — vérification prioritaire.
+-   GRIS : bâtiment non reconnu ou niveau inconnu — intervention du
+    joueur nécessaire.
+
+Ces seuils sont des valeurs initiales d’interface. Ils devront être
+ajustés après des tests. Un score affiché comme 90 % doit être calibré
+sur des exemples vérifiés : il doit correspondre à une fréquence de
+réussite réellement mesurée, et non à une simple impression du modèle.
+
+ORDRE DE VÉRIFICATION INTELLIGENT
+
+Le site doit automatiquement classer les bâtiments du moins fiable au
+plus fiable afin que le joueur vérifie d’abord les éléments les plus
+douteux.
+
+Exemple fictif : 1. Tour de l’enfer — niveau estimé 8 — confiance 31 %.
+2. Tour de sorciers — niveau estimé 12 — confiance 63 %. 3. Mortier —
+niveau estimé 13 — confiance 87 %. 4. Tour d’archers — niveau estimé 19
+— confiance 94 %. 5. Canon — niveau estimé 18 — confiance 98 %.
+
+Les chiffres sont des exemples de présentation, pas des performances
+garanties.
+
+La priorité ne doit pas dépendre uniquement du score de confiance. Elle
+doit aussi tenir compte de l’impact potentiel d’une erreur sur le calcul
+final : un bâtiment très incertain qui représente beaucoup de temps
+d’amélioration doit remonter dans la liste.
+
+Pour chaque élément à vérifier, afficher : - Un recadrage de la capture
+originale centré sur le bâtiment. - Le type de bâtiment détecté. - Le
+niveau estimé. - Le score de confiance du niveau. - Si possible, les
+deux niveaux alternatifs les plus probables. - Une liste pour
+sélectionner le bon niveau. - Un bouton « Confirmer » et un bouton «
+Modifier ».
+
+Le joueur doit également pouvoir cliquer directement sur un bâtiment
+dans l’image du village pour ouvrir sa fiche et corriger son niveau.
+
+Les éléments verts peuvent être prévalidés pour accélérer le parcours,
+mais doivent rester modifiables. Les éléments rouges, orange et inconnus
+doivent être présentés en premier.
+
+ÉTAPE 4 — CALCUL DU TEMPS RESTANT
+
+Après validation des informations nécessaires, calculer le temps estimé
+pour maxer le HDV actuel.
+
+Le calcul doit prendre en compte : - Les niveaux actuels des
+bâtiments. - Les niveaux maximums autorisés par l’HDV. - Les
+améliorations restantes. - Les durées et prérequis de chaque
+amélioration. - Le nombre d’ouvriers disponibles. - Le Pass Or et les
+réductions de durée applicables. - Les boosts de construction déclarés
+par le joueur. - Les améliorations pouvant être effectuées
+simultanément. - Les autres catégories choisies : héros, troupes, sorts,
+familiers et murs, si les données nécessaires sont disponibles.
+
+Ne pas simplement additionner toutes les durées. Le calculateur doit
+simuler la répartition des travaux entre les ouvriers, tenir compte des
+prérequis et organiser les améliorations de façon à estimer le temps
+total de manière réaliste.
+
+Les données de niveaux, durées, coûts, prérequis et bonus doivent
+provenir d’une base de données fiable, versionnée et actualisée selon
+les règles du jeu. Ne pas supposer que les durées ou bonus restent
+constants après une mise à jour.
+
+Le site doit clairement préciser ce qui est inclus dans le calcul :
+bâtiments uniquement ou village complet. Si certaines informations sont
+absentes de la capture, demander au joueur de les compléter ou afficher
+une estimation partielle clairement identifiée. Ne jamais présenter une
+estimation partielle comme un maxage complet.
+
+ÉTAPE 5 — RÉSULTATS
+
+Après validation, afficher un tableau de bord contenant : - Le temps
+restant estimé. - La date prévisionnelle du maxage. - Le niveau d’HDV. -
+Le nombre d’ouvriers. - Le statut du Pass Or. - Le nombre
+d’améliorations restantes. - Une barre de progression globale. - La
+progression par catégorie. - Les améliorations les plus longues. - Une
+comparaison avec et sans Pass Or. - Une simulation avec différents
+nombres d’ouvriers, par exemple 2, 5 ou 6.
+
+Tous les résultats doivent être présentés comme des estimations et non
+comme des dates garanties. Afficher les hypothèses, les informations
+manquantes et les limites qui peuvent influencer le résultat.
+
+3.  PARAMÈTRES DU JOUEUR
+
+Permettre au joueur de : - Modifier le nombre d’ouvriers. - Activer ou
+désactiver le Pass Or. - Déclarer ses boosts actifs. - Corriger les
+niveaux détectés. - Ajouter les bâtiments non reconnus. - Compléter les
+informations invisibles sur la capture. - Relancer le calcul
+instantanément. - Sauvegarder son analyse s’il le souhaite.
+
+4.  DESIGN ET EXPÉRIENCE UTILISATEUR
+
+Créer une interface moderne, professionnelle et adaptée aux ordinateurs
+comme aux téléphones.
+
+Direction artistique : - Univers visuel inspiré de Clash of Clans. -
+Couleurs principales : or, marron, vert et gris foncé. - Cartes
+arrondies et interface aérée. - Animations discrètes et fluides. -
+Barres de progression lisibles. - Couleurs de fiabilité faciles à
+comprendre. - Boutons suffisamment grands sur mobile.
+
+La page d’accueil doit être simple, avec un bouton principal très
+visible : « ANALYSER MON VILLAGE »
+
+5.  FIABILITÉ, TESTS ET LIMITES
+
+Le système doit être conçu pour éviter les faux résultats.
+
+Prévoir : - La détection des bâtiments partiellement cachés. - La
+gestion des bâtiments non reconnus. - La détection des captures floues
+ou de mauvaise qualité. - La vérification de compatibilité entre HDV,
+bâtiment et niveau. - La possibilité de corriger manuellement chaque
+résultat. - Une base de données de jeu actualisable. - Des tests sur un
+ensemble important de captures annotées manuellement.
+
+Pour améliorer la fiabilité, constituer un jeu de données de captures de
+villages où le type et le niveau de chaque bâtiment ont été vérifiés.
+Mesurer séparément la précision de détection des bâtiments et la
+précision d’estimation des niveaux. Calibrer les scores de confiance sur
+ces résultats.
+
+Si l’IA hésite entre plusieurs niveaux, elle doit l’indiquer et demander
+au joueur de choisir. Si un bâtiment est invisible ou impossible à
+distinguer, elle ne doit pas deviner.
+
+6.  TECHNOLOGIES ENVISAGEABLES
+
+-   Front-end : Next.js ou une technologie web moderne équivalente.
+-   Analyse d’image : modèle de vision ou système de détection d’objets
+    entraîné et évalué sur des captures Clash of Clans.
+-   Back-end : API pour traiter les images, les résultats et les
+    calculs.
+-   Base de données : niveaux, durées, prérequis et règles de
+    progression, avec date de mise à jour.
+-   Moteur de calcul : simulation des améliorations et de leur
+    répartition entre les ouvriers.
+
+L’architecture exacte pourra être choisie par l’équipe de développement,
+mais elle doit permettre de remplacer ou d’améliorer le modèle IA sans
+refaire tout le site.
+
+7.  OBJECTIF FINAL
+
+Créer un calculateur de progression Clash of Clans simple, rapide et
+fiable.
+
+L’expérience idéale : 1. Le joueur arrive sur le site. 2. Il importe une
+capture de son village. 3. L’IA détecte les bâtiments et estime leurs
+niveaux. 4. Le site classe les résultats selon leur fiabilité et leur
+impact potentiel. 5. Le joueur vérifie en priorité les éléments les
+moins sûrs. 6. Il indique son nombre d’ouvriers et s’il possède le Pass
+Or. 7. Le site calcule et affiche le temps estimé avant de maxer son
+HDV.
+
+Priorités absolues : - Reconnaissance IA aussi fiable que possible. -
+Vérification guidée qui fait gagner du temps au joueur. - Calcul
+réaliste des durées avec les ouvriers et le Pass Or. - Transparence sur
+les incertitudes et les données manquantes. - Interface simple et
+agréable à utiliser.
+
+Le site ne doit jamais afficher une précision fictive. Lorsqu’une donnée
+est incertaine, il doit demander confirmation au joueur.
