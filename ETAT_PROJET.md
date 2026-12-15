@@ -1,7 +1,11 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : revert: retour au nom Clash Progress** — le passage à TimeToMax est annulé
+**Dernier commit : style: en-tête du village centré avec un grand HDV, sans bandeau brun** —
+le bandeau brun sous l'en-tête (« Le temps qu'il te reste… · estimation, pas garantie ») est
+retiré de toutes les pages ; l'en-tête du village suit le rendu B choisi parmi quatre maquettes :
+grand emblème de l'HDV centré, titre, tag et date centrés, boutons en dessous. QA 175/175,
+38/38, 88/88. Avant : **revert: retour au nom Clash Progress** — le passage à TimeToMax est annulé
 pour le moment (pas de nouveau domaine) : nom, titres, pages et documents redeviennent « Clash
 Progress » sur `www.clash-progress.fr`. L'étude du changement de nom reste possible plus tard
 (un site américain utilise aussi « Clash Progress »). Avant : **fix: le Pass Or réduit aussi le prix des remparts** — avec le Pass Or coché,

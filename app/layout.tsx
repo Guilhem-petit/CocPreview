@@ -79,9 +79,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="logo" aria-label="Clash Progress, accueil"><Logo /><span className="logo-texte">Clash Progress</span></Link>
           </div>
         </header>
-        <div className="bandeau">
-          <p>Le temps qu&apos;il te reste pour maxer ton Hôtel de Ville<span className="sep" aria-hidden="true">·</span>estimation, pas garantie</p>
-        </div>
         <main id="contenu">{children}</main>
         <footer className="site-footer">
           <div className="container">

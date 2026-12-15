@@ -363,7 +363,7 @@ export function Analyseur({ children, hasAi, analyseImage = false, hasCollecte =
         <section className="container travail">
           <div className="travail-head">
             <div className="village-tete">
-              {session.townHall !== null && <EmblemeHdv th={session.townHall} />}
+              {session.townHall !== null && <EmblemeHdv th={session.townHall} taille={150} />}
               <div>
                 <h1 className="h2" tabIndex={-1}>Ton village{session.townHall ? ` · HDV ${session.townHall}` : ""}</h1>
                 <p className="muted small">

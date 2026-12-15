@@ -84,8 +84,10 @@ d'une forme (pastille pleine, demi-pleine, vide, pointillée).
 ## 5. Mise en page
 
 - Mobile d'abord ; ruptures 768 et 1024 px ; largeur max 1120 px.
-- En-tête parchemin (logo, bouton de compte en pilule) → bandeau brun (promesse + « estimation,
-  pas garantie ») → héros (titre cerné + panneau violet de l'outil) → étapes → conseils → FAQ →
+- Village ouvert : grand emblème de l'HDV centré (120 à 150 px), titre, tag et date centrés en
+  dessous, puis « Mettre à jour » et « Mes villages » (rendu B choisi le 2026-12-15).
+- En-tête parchemin (logo) → héros (le bandeau brun sous l'en-tête est retiré le 2026-12-15)
+  → (titre cerné + panneau violet de l'outil) → étapes → conseils → FAQ →
   pied de page bleu-vert.
 
 ## 6. Mouvement
