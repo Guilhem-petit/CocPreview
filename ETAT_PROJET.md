@@ -1,7 +1,13 @@
 # État du projet — Clash Progress
 
 **Dernière mise à jour : 2026-12-15**
-**Dernier commit : style: plus de numéro sur l'image de l'HDV en tête du village** — l'image
+**Dernier commit : feat: images des bâtiments restants** — 26 nouvelles images fournies par le
+porteur du projet (`Batiment_restant/`), détourées par `scripts/detourer-elements.py` (fond blanc,
+gris, noir ou faux damier retiré, petits morceaux détachés supprimés) : tours fusionnées et
+défenses des HDV 15 à 19, gardiens (Artilleuse, Destructeur, Bûcheur), les 7 pièges, Cabane de
+B.O.B, Hall des héros, Forgeron, Cabane des assistants, Animalerie, Caserne des brigades.
+62 éléments ont maintenant une image ; il manque l'Autel des gardiens, puis troupes, sorts et
+familiers. Avant : **style: plus de numéro sur l'image de l'HDV en tête du village** — l'image
 suffit à reconnaître le niveau (le titre « Ton village · HDV N » reste) ; l'image garde son nom
 « Hôtel de Ville N » pour les lecteurs d'écran (`decoratif` séparé de `numero`). Avant :
 **feat: vraies images de l'Hôtel de Ville** — les images des HDV 3 à 19 fournies

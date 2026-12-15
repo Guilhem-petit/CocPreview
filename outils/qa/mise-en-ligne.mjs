@@ -103,7 +103,8 @@ try {
     ok((await page.locator('aside[aria-label="Publicité"]').count()) === 0, `${largeur}px : pas de publicité sur /admin`);
     await page.getByLabel("Code d'accès").fill("mauvais-code-mauvais-code");
     await page.getByRole("button", { name: "Ouvrir" }).click();
-    await page.getByRole("alert").waitFor();
+    // p[role=alert] : pas l'annonceur de route de Next, qui porte aussi le rôle « alert ».
+    await page.locator("p[role=alert]").waitFor();
     ok((await page.locator(".admin-chiffres").count()) === 0, `${largeur}px : un mauvais code n'ouvre pas le tableau de bord`);
     await page.getByLabel("Code d'accès").fill(CODE);
     await page.getByRole("button", { name: "Ouvrir" }).click();
